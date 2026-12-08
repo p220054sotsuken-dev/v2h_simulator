@@ -8,9 +8,6 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
-        html {
-            scroll-behavior: smooth;
-        }
         body {
             font-family: 'Inter', 'Noto Sans JP', sans-serif;
             background-color: #f8fafc;
@@ -98,7 +95,7 @@
                 <span class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-gradient-to-br from-blue-500 to-emerald-500 flex items-center justify-center text-[11px] sm:text-xs font-black tracking-tight shadow-sm group-hover:scale-105 transition">V2H</span>
                 <div class="min-w-0">
                     <div class="text-xs sm:text-sm md:text-base font-bold tracking-tight leading-tight truncate">
-                        <span class="sm:hidden">V2H解析</span>
+                        <span class="hidden min-[390px]:inline sm:hidden">V2H解析</span>
                         <span class="hidden sm:inline">北海道8都市 V2H 統合シミュレーション</span>
                     </div>
                     <div class="text-[11px] text-slate-400 hidden md:block">Hokkaido 8-City Cold-Climate V2H Research Suite (2020–2025)</div>
@@ -295,7 +292,7 @@
                         </div>
 
                         <div class="grid grid-cols-2 gap-2 mb-2.5">
-                            <select id="surv-city-select" class="text-xs font-bold border border-slate-300 rounded-lg px-2.5 py-2 bg-slate-50 text-slate-800">
+                            <select id="surv-city-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 rounded-lg px-2.5 py-2 bg-slate-50 text-slate-800">
                                 <option value="kushiro">釧路</option>
                                 <option value="sapporo">札幌</option>
                                 <option value="asahikawa">旭川</option>
@@ -305,7 +302,7 @@
                                 <option value="tomakomai">苫小牧</option>
                                 <option value="hakodate">函館</option>
                             </select>
-                            <select id="surv-year-select" class="text-xs font-bold border border-slate-300 rounded-lg px-2.5 py-2 bg-slate-50 text-slate-800">
+                            <select id="surv-year-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 rounded-lg px-2.5 py-2 bg-slate-50 text-slate-800">
                                 <option value="2025">2025年冬 (実測)</option>
                                 <option value="2024">2024年冬 (実測)</option>
                                 <option value="2023">2023年冬 (実測)</option>
@@ -623,7 +620,7 @@
 
                         <!-- Built-in City & Year Selectors (Shared for Winter & Summer) -->
                         <div class="grid grid-cols-2 gap-2 mb-2.5">
-                            <select id="eco-city-select" class="text-xs font-bold border border-slate-300 rounded-lg px-2.5 py-2 bg-slate-50 text-slate-800">
+                            <select id="eco-city-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 rounded-lg px-2.5 py-2 bg-slate-50 text-slate-800">
                                 <option value="kushiro">釧路</option>
                                 <option value="sapporo">札幌</option>
                                 <option value="asahikawa">旭川</option>
@@ -633,7 +630,7 @@
                                 <option value="tomakomai">苫小牧</option>
                                 <option value="hakodate">函館</option>
                             </select>
-                            <select id="eco-year-select" class="text-xs font-bold border border-slate-300 rounded-lg px-2.5 py-2 bg-slate-50 text-slate-800">
+                            <select id="eco-year-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 rounded-lg px-2.5 py-2 bg-slate-50 text-slate-800">
                                 <option value="2025">2025年冬 (実測)</option>
                                 <option value="2024">2024年冬 (実測)</option>
                                 <option value="2023">2023年冬 (実測)</option>
@@ -688,7 +685,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
                             <div>
                                 <label for="eco-household-select" class="block text-xs font-bold text-slate-700 mb-1">世帯構成（生活電力）</label>
-                                <select id="eco-household-select" class="w-full text-xs font-bold border border-slate-300 rounded-lg px-2 py-2 bg-slate-50 text-slate-800">
+                                <select id="eco-household-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 rounded-lg px-2 py-2 bg-slate-50 text-slate-800">
                                     <option value="family4">4人世帯 (標準 ×1.00)</option>
                                     <option value="couple2">2人世帯 (×0.85)</option>
                                     <option value="single1">単身世帯 (×0.60)</option>
@@ -696,7 +693,7 @@
                             </div>
                             <div>
                                 <label for="eco-ev-schedule-select" class="block text-xs font-bold text-slate-700 mb-1">平日EV在宅パターン</label>
-                                <select id="eco-ev-schedule-select" class="w-full text-xs font-bold border border-slate-300 rounded-lg px-2 py-2 bg-slate-50 text-slate-800">
+                                <select id="eco-ev-schedule-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 rounded-lg px-2 py-2 bg-slate-50 text-slate-800">
                                     <option value="commute">通勤 (8-18時不在 / 10kWh)</option>
                                     <option value="short_out">短時間外出 (10-15時不在 / 6kWh)</option>
                                     <option value="wfh">在宅ワーク (終日在宅 / 0kWh)</option>
@@ -719,22 +716,22 @@
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
                                         <label for="eco-price-night" class="block text-xs font-semibold text-slate-700 mb-1">夜間 (22-8時)</label>
-                                        <input type="number" id="eco-price-night" value="22" step="1" min="1" max="100"
+                                        <input type="number" id="eco-price-night" value="22" step="1" min="0" max="500"
                                             class="w-full text-sm font-bold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50">
                                     </div>
                                     <div>
                                         <label for="eco-price-day" class="block text-xs font-semibold text-slate-700 mb-1">昼間 (8-16時)</label>
-                                        <input type="number" id="eco-price-day" value="35" step="1" min="1" max="100"
+                                        <input type="number" id="eco-price-day" value="35" step="1" min="0" max="500"
                                             class="w-full text-sm font-bold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50">
                                     </div>
                                     <div>
                                         <label for="eco-price-peak" class="block text-xs font-semibold text-slate-700 mb-1">夕方ピーク (16-22時)</label>
-                                        <input type="number" id="eco-price-peak" value="42" step="1" min="1" max="120"
+                                        <input type="number" id="eco-price-peak" value="42" step="1" min="0" max="500"
                                             class="w-full text-sm font-bold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50">
                                     </div>
                                     <div>
                                         <label for="eco-price-sell" class="block text-xs font-semibold text-slate-700 mb-1">売電単価 (卒FIT)</label>
-                                        <input type="number" id="eco-price-sell" value="8" step="1" min="0" max="50"
+                                        <input type="number" id="eco-price-sell" value="8" step="1" min="0" max="500"
                                             class="w-full text-sm font-bold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50">
                                     </div>
                                 </div>
@@ -994,11 +991,11 @@
                         <thead>
                             <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
                                 <th class="py-2.5 px-3 text-left font-bold sticky left-0 bg-slate-100 z-10 whitespace-nowrap">項目</th>
-                                <th class="py-2.5 px-3 font-bold">V2Hなし (kWh)</th>
-                                <th class="py-2.5 px-3 font-bold">V2Hなし (円)</th>
-                                <th class="py-2.5 px-3 font-bold">V2Hあり (kWh)</th>
-                                <th class="py-2.5 px-3 font-bold">V2Hあり (円)</th>
-                                <th class="py-2.5 px-3 font-bold">差額 (円)</th>
+                                <th class="py-2.5 px-3 font-bold whitespace-nowrap">V2Hなし (kWh)</th>
+                                <th class="py-2.5 px-3 font-bold whitespace-nowrap">V2Hなし (円)</th>
+                                <th class="py-2.5 px-3 font-bold whitespace-nowrap">V2Hあり (kWh)</th>
+                                <th class="py-2.5 px-3 font-bold whitespace-nowrap">V2Hあり (円)</th>
+                                <th class="py-2.5 px-3 font-bold whitespace-nowrap">差額 (円)</th>
                             </tr>
                         </thead>
                         <tbody id="eco-breakdown-tbody" class="divide-y divide-slate-100">
@@ -1082,15 +1079,19 @@
             const pendingFetches = {};
 
             function decodePayload(cityMeta, payload) {
+                if (!payload || typeof payload.tempStr !== "string" || payload.tempStr.trim() === "") {
+                    throw new Error(`${cityMeta.name} の気象データが空または不正です`);
+                }
                 const temps = payload.tempStr.split(",").map(Number);
-                const snows = payload.snowStr.split("").map(c => parseInt(c, 36));
-                const suns  = payload.sunStr.split("").map(c => parseInt(c, 36) / 10.0);
-                const hasRad = !!payload.hasRad && payload.radStr && payload.radStr.length >= temps.length * 2;
-                const radStr = payload.radStr || "";
+                const snows = (typeof payload.snowStr === "string" ? payload.snowStr : "").split("").map(c => parseInt(c, 36));
+                const suns  = (typeof payload.sunStr === "string" ? payload.sunStr : "").split("").map(c => parseInt(c, 36) / 10.0);
+                const radStr = (typeof payload.radStr === "string") ? payload.radStr : "";
+                const hasRad = Boolean(payload.hasRad && radStr.length >= temps.length * 2);
 
                 const arr = new Array(temps.length);
                 const startMonthIdx = (payload.startMonth ? payload.startMonth : 12) - 1;
                 const startMs = Date.UTC(payload.startYear, startMonthIdx, 1, 0, 0, 0);
+                let sumT = 0.0, minT = Infinity, maxT = -Infinity, sumSnow = 0.0;
                 for (let i = 0; i < temps.length; i++) {
                     const dt = new Date(startMs + i * 3600 * 1000);
                     let radVal = NaN;
@@ -1105,41 +1106,46 @@
                             }
                         }
                     }
+                    const tVal = Number.isFinite(temps[i]) ? temps[i] : 0.0;
+                    const snVal = Number.isFinite(snows[i]) ? Math.max(0.0, snows[i]) : 0.0;
+                    const suVal = Number.isFinite(suns[i]) ? Math.max(0.0, suns[i]) : 0.0;
+                    sumT += tVal;
+                    if (tVal < minT) minT = tVal;
+                    if (tVal > maxT) maxT = tVal;
+                    sumSnow += snVal;
                     arr[i] = {
                         datetime: dt,
-                        temp: Number.isFinite(temps[i]) ? temps[i] : 0.0,
-                        snow: Number.isFinite(snows[i]) ? snows[i] : 0.0,
-                        sunshine: Number.isFinite(suns[i]) ? suns[i] : 0.0,
+                        temp: tVal,
+                        snow: snVal,
+                        sunshine: suVal,
                         solar_rad: radVal,
                         solar_rad_is_missing: radMiss
                     };
                 }
 
-                if (arr.length === 0) {
-                    throw new Error(`${cityMeta.name} の気象データが空です`);
-                }
                 const endDt = arr[arr.length - 1].datetime;
                 const endY = endDt.getUTCFullYear();
                 const endM = String(endDt.getUTCMonth() + 1).padStart(2, '0');
                 const endD = String(endDt.getUTCDate()).padStart(2, '0');
                 const sLabel = (payload.season === "summer") ? "夏" : "冬";
                 const startM = String(startMonthIdx + 1).padStart(2, '0');
+                const hoursVal = Number.isFinite(payload.hours) ? payload.hours : arr.length;
 
                 return {
                     cityKey: cityMeta.id,
                     yearKey: String(payload.startYear),
                     season: payload.season || "winter",
                     cityName: cityMeta.name,
-                    lat: cityMeta.lat,
-                    lon: cityMeta.lon,
-                    desc: cityMeta.desc,
+                    lat: Number.isFinite(cityMeta.lat) ? cityMeta.lat : 42.985,
+                    lon: Number.isFinite(cityMeta.lon) ? cityMeta.lon : 144.377,
+                    desc: cityMeta.desc || "",
                     hasRad: hasRad,
-                    avgTemp: payload.avgTemp,
-                    minTemp: payload.minTemp,
-                    maxTemp: payload.maxTemp,
-                    totalSnow: payload.totalSnow,
-                    hours: payload.hours,
-                    label: `${cityMeta.name} ${payload.startYear}年${sLabel} (${payload.startYear}/${startM}/01〜${endY}/${endM}/${endD} 全${payload.hours}時間)`,
+                    avgTemp: Number.isFinite(payload.avgTemp) ? payload.avgTemp : (sumT / arr.length),
+                    minTemp: Number.isFinite(payload.minTemp) ? payload.minTemp : minT,
+                    maxTemp: Number.isFinite(payload.maxTemp) ? payload.maxTemp : maxT,
+                    totalSnow: Number.isFinite(payload.totalSnow) ? payload.totalSnow : Math.round(sumSnow),
+                    hours: hoursVal,
+                    label: `${cityMeta.name} ${payload.startYear}年${sLabel} (${payload.startYear}/${startM}/01〜${endY}/${endM}/${endD} 全${hoursVal}時間)`,
                     data: arr
                 };
             }
@@ -1271,7 +1277,14 @@
                 : baseCop;
         }
 
-        function downloadChartPng(canvasId, filename) {
+        function downloadChartPng(canvasId, filename, chartObj) {
+            if (chartObj) {
+                if (typeof chartObj.setActiveElements === 'function') chartObj.setActiveElements([]);
+                if (chartObj.tooltip && typeof chartObj.tooltip.setActiveElements === 'function') {
+                    chartObj.tooltip.setActiveElements([], { x: 0, y: 0 });
+                }
+                chartObj.update('none');
+            }
             const canvas = document.getElementById(canvasId);
             if (!canvas || canvas.width === 0 || canvas.height === 0) return;
 
@@ -1295,7 +1308,7 @@
                 a.click();
                 document.body.removeChild(a);
                 if (revoke) {
-                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    setTimeout(() => URL.revokeObjectURL(url), 10000);
                 }
             };
 
@@ -1316,6 +1329,7 @@
         // 1. アプリケーション・ルーター（画面切替管理）
         // =========================================================
         const AppRouter = (() => {
+            let activeView = 'home';
             let survivalInited = false;
             let economyInited = false;
 
@@ -1335,15 +1349,16 @@
             }
 
             function navigate(view, option) {
+                activeView = view;
                 updateNavStyles(view);
-                window.scrollTo({ top: 0, behavior: 'instant' });
+                window.scrollTo(0, 0);
 
                 if (view === 'survival') {
                     if (!survivalInited) {
                         SurvivalApp.init();
                         survivalInited = true;
                     } else {
-                        SurvivalApp.resizeCharts();
+                        requestAnimationFrame(() => SurvivalApp.resizeCharts());
                     }
                 } else if (view === 'economy') {
                     if (!economyInited) {
@@ -1353,13 +1368,17 @@
                         if ((option === 'winter' || option === 'summer') && option !== EconomyApp.getSeason()) {
                             EconomyApp.setSeason(option);
                         } else {
-                            EconomyApp.resizeCharts();
+                            requestAnimationFrame(() => EconomyApp.resizeCharts());
                         }
                     }
                 }
             }
 
-            return { navigate };
+            function getActiveView() {
+                return activeView;
+            }
+
+            return { navigate, getActiveView };
         })();
 
         // =========================================================
@@ -1374,6 +1393,7 @@
             let lowerChartInstance = null;
             let loadSeq = 0;
             const batchLoadedYears = new Set();
+            const inFlightBatchYears = new Set();
 
             const survival_lifestyle_kW = [
                 0.1, 0.1, 0.1, 0.1, 0.1, 0.1,
@@ -1418,6 +1438,13 @@
                 const statsSubEl = document.getElementById('dataStatsSub');
                 statusEl.innerText = `読込中... (${CITY_LABELS[currentCityKey] || currentCityKey} / ${currentYearKey}年冬)`;
                 statusEl.className = "text-xs text-blue-700 font-bold leading-snug";
+                const mobCityL = document.getElementById('surv-mobile-city');
+                const mobResL = document.getElementById('surv-mobile-result');
+                if (mobCityL) mobCityL.innerText = `${CITY_LABELS[currentCityKey] || currentCityKey} ${currentYearKey}年冬`;
+                if (mobResL) {
+                    mobResL.innerText = "読込中...";
+                    mobResL.className = "text-sm font-black text-blue-700 truncate";
+                }
 
                 try {
                     const parsed = await WeatherStore.loadDataset("winter", currentCityKey, currentYearKey);
@@ -1451,6 +1478,26 @@
                     statusEl.innerText = `データ読込エラー: ${err.message}`;
                     statusEl.className = "text-xs text-red-600 font-bold leading-snug";
                     statsSubEl.innerText = "ローカルでHTMLを直接開くとブラウザ制限でdata/を読めません。GitHub PagesまたはLive Server経由で開いてください。";
+                    document.getElementById('survivalTotalHours').innerText = '--';
+                    document.getElementById('survivalDays').innerText = '--';
+                    document.getElementById('survivalHours').innerText = '--';
+                    document.getElementById('batDeadTimeEl').innerText = 'バッテリー停止: --';
+                    document.getElementById('roomDeadTimeEl').innerText = '限界室温(0℃)到達: --';
+                    document.getElementById('minBatEl').innerText = '最低バッテリー残量: --';
+                    const resMsg = document.getElementById('resultMessage');
+                    resMsg.innerText = '気象データを読み込めませんでした。';
+                    resMsg.className = 'mt-3 text-sm font-medium px-4 py-1.5 bg-red-50 text-red-700 rounded-full inline-block mx-auto';
+                    const batchBtnE = document.getElementById('runBatchCompareBtn');
+                    if (batchBtnE) {
+                        batchBtnE.disabled = true;
+                        batchBtnE.innerText = 'データ読込エラー';
+                        batchBtnE.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-200 text-slate-500 cursor-not-allowed whitespace-nowrap';
+                    }
+                    const mobResE = document.getElementById('surv-mobile-result');
+                    if (mobResE) {
+                        mobResE.innerText = "データ読込エラー";
+                        mobResE.className = "text-sm font-black text-red-600 truncate";
+                    }
                 }
             }
 
@@ -1687,10 +1734,18 @@
                         dead_idx = i;
                         const frac = (step_time_to_zero !== null) ? step_time_to_zero : 1.0;
                         exact_survival_hours = i + frac;
-                        if (!needHistory) break;
+                    }
+
+                    if (!is_game_over || i === dead_idx) {
+                        if (current_battery < min_bat) {
+                            min_bat = current_battery;
+                            min_bat_idx = i;
+                        }
                     }
 
                     T_in = T_next;
+
+                    if (!needHistory && is_game_over) break;
 
                     if (needHistory) {
                         room_temp_history[i] = T_in;
@@ -1700,12 +1755,6 @@
                         } else {
                             actual_demand_history[i] = total_demand;
                             battery_history[i] = current_battery;
-                        }
-                    }
-                    if (!is_game_over || i === dead_idx) {
-                        if (current_battery < min_bat) {
-                            min_bat = current_battery;
-                            min_bat_idx = i;
                         }
                     }
                 }
@@ -1724,12 +1773,15 @@
 
                 const mf = WeatherStore.getManifestSync();
                 if (!mf || !batchLoadedYears.has(currentYearKey)) {
+                    const isLoadingBatch = inFlightBatchYears.has(currentYearKey);
                     document.getElementById('compareSubtitle').innerText =
                         `${currentYearKey}年冬の全8都市比較（ボタンを押すと残り都市を並列取得・以降はスライダー連動）`;
                     if (btn) {
-                        btn.disabled = false;
-                        btn.innerText = `${currentYearKey}年冬の全8都市を一括比較する`;
-                        btn.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition whitespace-nowrap";
+                        btn.disabled = isLoadingBatch;
+                        btn.innerText = isLoadingBatch ? "8都市データ並列取得中..." : `${currentYearKey}年冬の全8都市を一括比較する`;
+                        btn.className = isLoadingBatch
+                            ? "px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-400 text-white cursor-wait whitespace-nowrap"
+                            : "px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition whitespace-nowrap";
                     }
                     tbody.innerHTML = `<tr>
                         <td colspan="6" class="py-6 text-center text-xs text-slate-400">
@@ -1742,9 +1794,9 @@
                 document.getElementById('compareSubtitle').innerText =
                     `${currentYearKey}年冬・現在のスライダー条件で道内8都市を同時計算中（行クリックでその都市に切替）`;
                 if (btn) {
-                    btn.disabled = false;
+                    btn.disabled = true;
                     btn.innerText = `✓ ${currentYearKey}年冬 8都市比較中`;
-                    btn.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 transition whitespace-nowrap";
+                    btn.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-default whitespace-nowrap";
                 }
 
                 const rowsHtml = (mf.cities || []).map(cMeta => {
@@ -1778,7 +1830,7 @@
 
                     const stickyBg = isSelected ? "bg-blue-50" : "bg-white";
                     return `<tr class="${rowClass}" data-compare-city="${cMeta.id}">
-                        <td class="py-2 px-2.5 text-left whitespace-nowrap sticky left-0 ${stickyBg} z-10">
+                        <td class="py-2 px-2.5 text-left whitespace-nowrap sticky left-0 ${stickyBg} z-10 border-r border-slate-100">
                             ${isSelected ? '▶ ' : ''}${parsed.cityName}
                             <span class="text-[10px] text-slate-400 font-normal hidden sm:inline ml-1">${parsed.desc}</span>
                         </td>
@@ -1800,31 +1852,43 @@
 
             async function triggerBatchComparison() {
                 const reqYear = currentYearKey;
+                if (!weatherData || weatherData.length === 0) return;
+                if (batchLoadedYears.has(reqYear) || inFlightBatchYears.has(reqYear)) return;
+                inFlightBatchYears.add(reqYear);
                 const btn = document.getElementById('runBatchCompareBtn');
                 if (btn) {
                     btn.disabled = true;
                     btn.innerText = "8都市データ並列取得中...";
+                    btn.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-400 text-white cursor-wait whitespace-nowrap";
                 }
                 try {
                     await WeatherStore.loadAllCitiesForYear("winter", reqYear);
                     batchLoadedYears.add(reqYear);
-                    if (reqYear === currentYearKey) {
-                        runSimulation();
-                    }
                 } catch (err) {
                     if (reqYear === currentYearKey) {
                         if (btn) {
                             btn.disabled = false;
                             btn.innerText = "取得失敗（再試行）";
+                            btn.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition whitespace-nowrap";
                         }
                         alert("8都市データの一括取得に失敗しました: " + err.message);
+                    }
+                    return;
+                } finally {
+                    inFlightBatchYears.delete(reqYear);
+                }
+                if (reqYear === currentYearKey) {
+                    if (weatherData && weatherData.length > 0) {
+                        runSimulation();
+                    } else if (btn) {
+                        btn.disabled = false;
+                        btn.innerText = `${currentYearKey}年冬の全8都市を一括比較する`;
+                        btn.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition whitespace-nowrap";
                     }
                 }
             }
 
-            function runSimulation(event) {
-                if (!weatherData || weatherData.length === 0) return;
-
+            function readSurvivalControls(event) {
                 const socEl = document.getElementById('socInput');
                 const limitEl = document.getElementById('limitInput');
 
@@ -1846,7 +1910,6 @@
                 const start_day_offset = parseInt(document.getElementById('startDaySelect').value, 10) || 0;
                 const passive_solar_factor = parseFloat(document.getElementById('passiveSolarSelect').value);
                 const plot_mode = document.getElementById('plotRangeSelect').value;
-
                 const dead_line_kWh = battery_capacity_max * limit_ratio;
 
                 document.getElementById('evVal').innerText = `${battery_capacity_max} kWh`;
@@ -1857,6 +1920,22 @@
                 document.getElementById('pvVal').innerText = `${pv_capacity.toFixed(1)} kW`;
                 document.getElementById('targetTempVal').innerText = `${target_temp.toFixed(1)} ℃`;
                 document.getElementById('ventVal').innerText = `${vent_rate.toFixed(2)} 回/h`;
+
+                return {
+                    battery_capacity_max, init_soc, dead_line_kWh,
+                    COP, pv_capacity, target_temp, vent_rate, start_day_offset,
+                    passive_solar_factor, plot_mode
+                };
+            }
+
+            function runSimulation(event) {
+                const ctrl = readSurvivalControls(event);
+                if (!weatherData || weatherData.length === 0) return;
+                const {
+                    battery_capacity_max, init_soc, dead_line_kWh,
+                    COP, pv_capacity, target_temp, vent_rate, start_day_offset,
+                    passive_solar_factor, plot_mode
+                } = ctrl;
 
                 const params = {
                     battery_capacity_max, init_soc, dead_line_kWh,
@@ -2109,10 +2188,14 @@
             }
 
             function resizeCharts() {
-                const xTicksMax = isMobileViewport() ? 5 : 10;
+                const mob = isMobileViewport();
+                const xTicksMax = mob ? 5 : 10;
                 [upperChartInstance, lowerChartInstance].forEach(ch => {
                     if (!ch) return;
                     ch.options.scales.x.ticks.maxTicksLimit = xTicksMax;
+                    ch.options.scales.x.ticks.font.size = mob ? 9 : 11;
+                    ch.options.plugins.legend.labels.boxWidth = mob ? 10 : 12;
+                    ch.options.plugins.legend.labels.font.size = mob ? 10 : 11;
                     ch.resize();
                     ch.update('none');
                 });
@@ -2120,11 +2203,11 @@
 
             function exportChart(canvasId, suffix) {
                 const chartObj = (canvasId === 'upperChart') ? upperChartInstance : lowerChartInstance;
-                if (!chartObj) return;
+                if (!chartObj || !weatherData || weatherData.length === 0) return;
                 const ev = document.getElementById('evInput').value;
                 const temp = document.getElementById('targetTempInput').value;
                 const filename = `v2h_survival_${currentCityKey}_${currentYearKey}_EV${ev}kWh_${temp}C_${suffix}.png`;
-                downloadChartPng(canvasId, filename);
+                downloadChartPng(canvasId, filename, chartObj);
             }
 
             return { init, resizeCharts, exportChart };
@@ -2228,7 +2311,9 @@
             let paybackCache = null;
             let charts = {};
             const ecoBatchLoadedKeys = new Set();
+            const inFlightEcoBatchKeys = new Set();
             let otherSeasonSeq = 0;
+            let priceDebounceTimer = null;
 
             function fmtYen(v) {
                 return Math.round(v).toLocaleString('ja-JP');
@@ -2269,11 +2354,12 @@
                 document.getElementById('eco-household-select').value = 'family4';
                 document.getElementById('eco-ev-schedule-select').value = 'commute';
                 document.getElementById('eco-week-start').value = 0;
+                readConfigFromUI();
             }
 
             function readNonNegPrice(id, fallback) {
                 const v = parseFloat(document.getElementById(id).value);
-                return Number.isFinite(v) ? Math.max(0, v) : fallback;
+                return Number.isFinite(v) ? Math.min(500, Math.max(0, v)) : fallback;
             }
 
             function readConfigFromUI() {
@@ -2416,6 +2502,13 @@
 
                 statusEl.innerText = `読込中... (${cityLabel} / ${selectedYear}年${sLabel})`;
                 statusEl.className = "text-xs text-blue-700 font-bold leading-snug";
+                const ecoMobLblL = document.getElementById('eco-mobile-label');
+                const ecoMobSavL = document.getElementById('eco-mobile-saving');
+                if (ecoMobLblL) ecoMobLblL.innerText = `${cityLabel} ${selectedYear}年${sLabel}`;
+                if (ecoMobSavL) {
+                    ecoMobSavL.innerText = "読込中...";
+                    ecoMobSavL.className = "text-sm font-black text-blue-700 truncate";
+                }
 
                 let loadedLabel = '';
                 try {
@@ -2444,6 +2537,30 @@
                     badgeEl.className = "text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-800";
                     warnEl.innerText = "data/manifest.json と対象JSONファイルの配置を確認してください（ローカル直開きの場合はLive ServerまたはGitHub Pages経由で開いてください）。";
                     warnEl.classList.remove('hidden');
+                    document.getElementById('eco-result-title').innerText = `${cityLabel} ${selectedYear}年${sLabel}：データ読込エラー`;
+                    document.getElementById('eco-kpi-base').innerText = '-- 円';
+                    document.getElementById('eco-kpi-v2h').innerText = '-- 円';
+                    document.getElementById('eco-kpi-v2h-sub').innerText = 'SOC清算: --';
+                    document.getElementById('eco-kpi-saving').innerText = '-- 円';
+                    document.getElementById('eco-kpi-rate').innerText = '--';
+                    document.getElementById('eco-kpi-selfcons').innerText = '--%';
+                    document.getElementById('eco-kpi-selfcons-sub').innerText = 'なし --% → あり --%';
+                    const ecoDbgBadgeE = document.getElementById('eco-debug-badge');
+                    if (ecoDbgBadgeE) {
+                        ecoDbgBadgeE.innerText = '未実行';
+                        ecoDbgBadgeE.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600';
+                    }
+                    const ecoBatchBtnE = document.getElementById('eco-run-batch-compare-btn');
+                    if (ecoBatchBtnE) {
+                        ecoBatchBtnE.disabled = true;
+                        ecoBatchBtnE.innerText = 'データ読込エラー';
+                        ecoBatchBtnE.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-200 text-slate-500 cursor-not-allowed whitespace-nowrap';
+                    }
+                    const ecoMobSavE = document.getElementById('eco-mobile-saving');
+                    if (ecoMobSavE) {
+                        ecoMobSavE.innerText = "データ読込エラー";
+                        ecoMobSavE.className = "text-sm font-black text-red-600 truncate";
+                    }
                     return false;
                 }
 
@@ -2463,7 +2580,8 @@
                 updateDatasetSelectors();
 
                 // 反対季節（冬⇔夏）の同都市・同年度データをバックグラウンドで軽量取得し、通年回収年数を実測合算に更新
-                const otherSeason = (season === 'winter') ? 'summer' : 'winter';
+                const currentSeasonAtLoad = season;
+                const otherSeason = (currentSeasonAtLoad === 'winter') ? 'summer' : 'winter';
                 const targetCity = selectedCity;
                 const targetYear = selectedYear;
                 const myOtherSeq = ++otherSeasonSeq;
@@ -2473,7 +2591,7 @@
                         return WeatherStore.loadDataset(otherSeason, targetCity, targetYear);
                     }).then(otherParsed => {
                         if (!otherParsed || myOtherSeq !== otherSeasonSeq) return;
-                        if (selectedCity === targetCity && selectedYear === targetYear && lastResult) {
+                        if (season === currentSeasonAtLoad && selectedCity === targetCity && selectedYear === targetYear && lastResult) {
                             renderPaybackCard(lastResult);
                         }
                     }).catch(() => {
@@ -3041,8 +3159,8 @@
             }
 
             function runEconomySimulation() {
-                if (!activeWeather || activeWeather.length === 0) return;
                 const cfg = readConfigFromUI();
+                if (!activeWeather || activeWeather.length === 0) return;
                 lastResult = evaluateEconomyCore(activeWeather, cfg, season, true);
                 renderEconomyUI(lastResult);
             }
@@ -3141,13 +3259,18 @@
 
                 const mf = WeatherStore.getManifestSync();
                 if (!mf || !ecoBatchLoadedKeys.has(batchKey)) {
+                    const isLoadingBatch = inFlightEcoBatchKeys.has(batchKey);
                     subEl.innerText = `${selectedYear}年${sLabel}の全8都市比較（ボタンを押すと残り都市を並列取得・以降はスライダー連動）`;
                     if (btn) {
-                        btn.disabled = false;
-                        btn.innerText = `${selectedYear}年${sLabel}の全8都市を一括比較する`;
-                        btn.className = isWinter
-                            ? "px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition whitespace-nowrap"
-                            : "px-3.5 py-2 rounded-lg text-xs font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-sm transition whitespace-nowrap";
+                        btn.disabled = isLoadingBatch;
+                        btn.innerText = isLoadingBatch ? "8都市データ並列取得中..." : `${selectedYear}年${sLabel}の全8都市を一括比較する`;
+                        btn.className = isLoadingBatch
+                            ? (isWinter
+                                ? "px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-400 text-white cursor-wait whitespace-nowrap"
+                                : "px-3.5 py-2 rounded-lg text-xs font-bold bg-orange-300 text-white cursor-wait whitespace-nowrap")
+                            : (isWinter
+                                ? "px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition whitespace-nowrap"
+                                : "px-3.5 py-2 rounded-lg text-xs font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-sm transition whitespace-nowrap");
                     }
                     tbody.innerHTML = `<tr>
                         <td colspan="6" class="py-6 text-center text-xs text-slate-400">
@@ -3159,9 +3282,9 @@
 
                 subEl.innerText = `${selectedYear}年${sLabel}・現在の条件で道内8都市を同時計算中（行クリックでその都市に切替）`;
                 if (btn) {
-                    btn.disabled = false;
+                    btn.disabled = true;
                     btn.innerText = `✓ ${selectedYear}年${sLabel} 8都市比較中`;
-                    btn.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 transition whitespace-nowrap";
+                    btn.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-default whitespace-nowrap";
                 }
 
                 const rowsHtml = (mf.cities || []).map(cMeta => {
@@ -3181,7 +3304,7 @@
 
                     const ecoStickyBg = isSelected ? (isWinter ? "bg-blue-50" : "bg-orange-50") : "bg-white";
                     return `<tr class="${rowClass}" data-eco-compare-city="${cMeta.id}">
-                        <td class="py-2 px-2.5 text-left whitespace-nowrap sticky left-0 ${ecoStickyBg} z-10">
+                        <td class="py-2 px-2.5 text-left whitespace-nowrap sticky left-0 ${ecoStickyBg} z-10 border-r border-slate-100">
                             ${isSelected ? '▶ ' : ''}${parsed.cityName}
                             <span class="text-[10px] text-slate-400 font-normal hidden sm:inline ml-1">${parsed.desc}</span>
                         </td>
@@ -3211,24 +3334,45 @@
                 const reqSeason = season;
                 const reqYear = selectedYear;
                 const batchKey = `${reqSeason}_${reqYear}`;
+                if (!lastResult) return;
+                if (ecoBatchLoadedKeys.has(batchKey) || inFlightEcoBatchKeys.has(batchKey)) return;
+                inFlightEcoBatchKeys.add(batchKey);
                 const btn = document.getElementById('eco-run-batch-compare-btn');
+                const isW = (reqSeason === 'winter');
                 if (btn) {
                     btn.disabled = true;
                     btn.innerText = "8都市データ並列取得中...";
+                    btn.className = isW
+                        ? "px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-400 text-white cursor-wait whitespace-nowrap"
+                        : "px-3.5 py-2 rounded-lg text-xs font-bold bg-orange-300 text-white cursor-wait whitespace-nowrap";
                 }
                 try {
                     await WeatherStore.loadAllCitiesForYear(reqSeason, reqYear);
                     ecoBatchLoadedKeys.add(batchKey);
-                    if (reqSeason === season && reqYear === selectedYear && lastResult) {
-                        renderEcoCityComparison(lastResult);
-                    }
                 } catch (err) {
                     if (reqSeason === season && reqYear === selectedYear) {
                         if (btn) {
                             btn.disabled = false;
                             btn.innerText = "取得失敗（再試行）";
+                            btn.className = isW
+                                ? "px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition whitespace-nowrap"
+                                : "px-3.5 py-2 rounded-lg text-xs font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-sm transition whitespace-nowrap";
                         }
                         alert("8都市データの一括取得に失敗しました: " + err.message);
+                    }
+                    return;
+                } finally {
+                    inFlightEcoBatchKeys.delete(batchKey);
+                }
+                if (reqSeason === season && reqYear === selectedYear) {
+                    if (lastResult) {
+                        renderEcoCityComparison(lastResult);
+                    } else if (btn) {
+                        btn.disabled = false;
+                        btn.innerText = `${reqYear}年${isW ? '冬' : '夏'}の全8都市を一括比較する`;
+                        btn.className = isW
+                            ? "px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition whitespace-nowrap"
+                            : "px-3.5 py-2 rounded-lg text-xs font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-sm transition whitespace-nowrap";
                     }
                 }
             }
@@ -3306,7 +3450,7 @@
                     { name: '昼間買電 (8-16時)', bK: res.breakdown.day.baseKWh, bY: res.breakdown.day.baseYen, vK: res.breakdown.day.v2hKWh, vY: res.breakdown.day.v2hYen },
                     { name: '夕方ピーク (16-22時)', bK: res.breakdown.peak.baseKWh, bY: res.breakdown.peak.baseYen, vK: res.breakdown.peak.v2hKWh, vY: res.breakdown.peak.v2hYen },
                     { name: '売電収入 (控除)', bK: res.sumBaseSell, bY: -res.baseSellYen, vK: res.sumV2hSell, vY: -res.v2hSellYen },
-                    { name: `期末SOC清算 (なし${res.baseBatt.toFixed(1)} vs あり${res.v2hBatt.toFixed(1)}kWh)`, bK: null, bY: 0, vK: null, vY: res.socAdjYen },
+                    { name: '期末SOC清算', sub: `なし${res.baseBatt.toFixed(1)} vs あり${res.v2hBatt.toFixed(1)}kWh`, bK: null, bY: 0, vK: null, vY: res.socAdjYen },
                     { name: '実質合計（SOC補正後）', bK: null, bY: res.totalBase, vK: null, vY: res.adjV2hCost, bold: true }
                 ];
 
@@ -3317,12 +3461,12 @@
                     const trClass = r.bold ? 'bg-slate-50 font-extrabold text-slate-900 border-t-2 border-slate-300' : 'text-slate-700 hover:bg-slate-50/60';
                     const cellStickyBg = r.bold ? 'bg-slate-50' : 'bg-white';
                     return `<tr class="${trClass}">
-                        <td class="py-2 px-3 text-left whitespace-nowrap sticky left-0 ${cellStickyBg} z-10">${r.name}</td>
-                        <td class="py-2 px-3">${r.bK !== null ? r.bK.toFixed(1) : '-'}</td>
-                        <td class="py-2 px-3">${fmtYen(r.bY)}</td>
-                        <td class="py-2 px-3">${r.vK !== null ? r.vK.toFixed(1) : '-'}</td>
-                        <td class="py-2 px-3">${fmtYen(r.vY)}</td>
-                        <td class="py-2 px-3 ${diffClass}">${diff >= 0 ? '+' : ''}${fmtYen(diff)}</td>
+                        <td class="py-2 px-3 text-left whitespace-nowrap sticky left-0 ${cellStickyBg} z-10 border-r border-slate-100">${r.name}${r.sub ? `<span class="block text-[10px] font-normal text-slate-400">${r.sub}</span>` : ''}</td>
+                        <td class="py-2 px-3 whitespace-nowrap">${r.bK !== null ? r.bK.toFixed(1) : '-'}</td>
+                        <td class="py-2 px-3 whitespace-nowrap">${fmtYen(r.bY)}</td>
+                        <td class="py-2 px-3 whitespace-nowrap">${r.vK !== null ? r.vK.toFixed(1) : '-'}</td>
+                        <td class="py-2 px-3 whitespace-nowrap">${fmtYen(r.vY)}</td>
+                        <td class="py-2 px-3 whitespace-nowrap ${diffClass}">${diff >= 0 ? '+' : ''}${fmtYen(diff)}</td>
                     </tr>`;
                 }).join('');
 
@@ -3364,10 +3508,16 @@
                     pvChgNeg.push(-(res.v2hPvChgHist[i] / res.effHist[i]));
                 }
 
-                const ecoXMaxTicks = isMobileViewport() ? 4 : 7;
+                const ecoMob = isMobileViewport();
+                const ecoXMaxTicks = ecoMob ? 4 : 7;
 
                 // ① 価格 & 損益分岐単価
-                const priceMaxY = Math.max(res.cfg.price_peak + 14, 56);
+                let maxBreakP = 0.0;
+                for (let k = 0; k < breakP.length; k++) {
+                    if (breakP[k] > maxBreakP) maxBreakP = breakP[k];
+                }
+                const maxPriceAny = Math.max(res.cfg.price_night, res.cfg.price_day, res.cfg.price_peak, res.cfg.sell_price_fixed, maxBreakP);
+                const priceMaxY = Math.ceil(Math.max(maxPriceAny + 10, 56) / 10) * 10;
                 const breakLabel = `放電損益分岐 (${res.cfg.price_night}円÷η²)`;
                 if (charts.price) {
                     charts.price.data.labels = labels;
@@ -3393,7 +3543,7 @@
                         options: {
                             responsive: true, maintainAspectRatio: false, animation: false,
                             interaction: { mode: 'index', intersect: false },
-                            plugins: { legend: { labels: { boxWidth: 12, font: { size: 11 } } } },
+                            plugins: { legend: { labels: { boxWidth: ecoMob ? 10 : 12, font: { size: ecoMob ? 10 : 11 } } } },
                             scales: {
                                 x: { ticks: { maxTicksLimit: ecoXMaxTicks, font: { size: 10 } } },
                                 y: { min: 0, max: priceMaxY, title: { display: true, text: '円/kWh', font: { size: 10 } } }
@@ -3437,7 +3587,7 @@
                         options: {
                             responsive: true, maintainAspectRatio: false, animation: false,
                             interaction: { mode: 'index', intersect: false },
-                            plugins: { legend: { labels: { boxWidth: 12, font: { size: 10 } } } },
+                            plugins: { legend: { labels: { boxWidth: ecoMob ? 10 : 12, font: { size: ecoMob ? 9 : 10 } } } },
                             scales: {
                                 x: { ticks: { maxTicksLimit: ecoXMaxTicks, font: { size: 10 } } },
                                 y: { position: 'left', min: 0, max: socMaxY, title: { display: true, text: '残量 (kWh)', font: { size: 10 } } },
@@ -3493,7 +3643,7 @@
                             options: {
                                 responsive: true, maintainAspectRatio: false, animation: false,
                                 plugins: {
-                                    legend: { labels: { boxWidth: 12, font: { size: 11 } } },
+                                    legend: { labels: { boxWidth: ecoMob ? 10 : 12, font: { size: ecoMob ? 10 : 11 } } },
                                     tooltip: {
                                         callbacks: {
                                             label: ctx => `${ctx.dataset.label}: ${fmtYen(ctx.parsed.y)} 円`
@@ -3537,7 +3687,7 @@
                             responsive: true, maintainAspectRatio: false, animation: false,
                             interaction: { mode: 'index', intersect: false },
                             plugins: {
-                                legend: { labels: { boxWidth: 12, font: { size: 10 } } },
+                                legend: { labels: { boxWidth: ecoMob ? 10 : 12, font: { size: ecoMob ? 9 : 10 } } },
                                 tooltip: {
                                     callbacks: {
                                         label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)} kW`
@@ -3554,6 +3704,7 @@
             }
 
             async function setSeason(newSeason) {
+                if (priceDebounceTimer) { clearTimeout(priceDebounceTimer); priceDebounceTimer = null; }
                 season = (newSeason === 'summer') ? 'summer' : 'winter';
                 updateSeasonThemeUI();
                 applySeasonDefaultsToUI(season);
@@ -3601,7 +3752,6 @@
                     });
                 }
 
-                let priceDebounceTimer = null;
                 const priceInputMap = {
                     'eco-price-night': 'price_night',
                     'eco-price-day': 'price_day',
@@ -3639,8 +3789,10 @@
                 document.getElementById('eco-ev-schedule-select').addEventListener('change', runEconomySimulation);
 
                 document.getElementById('eco-reset-btn').addEventListener('click', () => {
+                    if (priceDebounceTimer) { clearTimeout(priceDebounceTimer); priceDebounceTimer = null; }
                     applySeasonDefaultsToUI(season);
                     document.getElementById('eco-init-cost').value = "120";
+                    document.getElementById('eco-init-cost-val').innerText = "120 万円";
                     runEconomySimulation();
                 });
 
@@ -3661,11 +3813,17 @@
             }
 
             function resizeCharts() {
-                const ecoXMaxTicks = isMobileViewport() ? 4 : 7;
+                const ecoMob = isMobileViewport();
+                const ecoXMaxTicks = ecoMob ? 4 : 7;
                 Object.entries(charts).forEach(([key, ch]) => {
                     if (!ch) return;
                     if (key !== 'breakdown' && ch.options.scales && ch.options.scales.x && ch.options.scales.x.ticks) {
                         ch.options.scales.x.ticks.maxTicksLimit = ecoXMaxTicks;
+                    }
+                    if (ch.options.plugins && ch.options.plugins.legend && ch.options.plugins.legend.labels) {
+                        const isCompact = (key === 'soc' || key === 'balance');
+                        ch.options.plugins.legend.labels.boxWidth = ecoMob ? 10 : 12;
+                        ch.options.plugins.legend.labels.font.size = ecoMob ? (isCompact ? 9 : 10) : (isCompact ? 10 : 11);
                     }
                     ch.resize();
                     ch.update('none');
@@ -3680,11 +3838,11 @@
                     ecoChartBreakdown: 'breakdown'
                 };
                 const chartObj = charts[keyMap[canvasId]];
-                if (!chartObj) return;
+                if (!chartObj || !lastResult) return;
                 const ev = document.getElementById('eco-batt-max').value;
                 const pv = document.getElementById('eco-pv-cap').value;
                 const filename = `v2h_economy_${season}_${selectedCity}_${selectedYear}_EV${ev}kWh_PV${pv}kW_${suffix}.png`;
-                downloadChartPng(canvasId, filename);
+                downloadChartPng(canvasId, filename, chartObj);
             }
 
             return { init, setSeason, resizeCharts, getSeason: () => season, exportChart };
@@ -3696,8 +3854,9 @@
             window.addEventListener('resize', () => {
                 if (resizeTimer) clearTimeout(resizeTimer);
                 resizeTimer = setTimeout(() => {
-                    SurvivalApp.resizeCharts();
-                    EconomyApp.resizeCharts();
+                    const active = AppRouter.getActiveView();
+                    if (active === 'survival') SurvivalApp.resizeCharts();
+                    else if (active === 'economy') EconomyApp.resizeCharts();
                 }, 150);
             });
         })();
