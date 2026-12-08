@@ -240,7 +240,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-600 leading-relaxed">
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
                         <div class="font-bold text-slate-800 mb-1">1. サバイバルモデル</div>
-                        LDK 13㎡・目標室温12℃・初期室温20℃。RC連続サブステップ積分、都市別緯度経度・実測日射量連成、北海道8都市×2020〜2025年冬（48データセット）＆8都市一括比較内蔵。
+                        LDK 13㎡・目標室温18℃・初期室温20℃。RC連続サブステップ積分、都市別緯度経度・実測日射量連成、北海道8都市×2020〜2025年冬（48データセット）＆8都市一括比較内蔵。
                     </div>
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
                         <div class="font-bold text-slate-800 mb-1">2. 経済性・冬期モデル</div>
@@ -343,9 +343,9 @@
                     <div class="mb-4">
                         <div class="flex justify-between mb-1">
                             <label for="socInput" class="text-sm font-semibold text-slate-700">停電発生時の充電残量 (SOC)</label>
-                            <span id="socVal" class="text-sm font-bold text-blue-600">80 %</span>
+                            <span id="socVal" class="text-sm font-bold text-blue-600">60 %</span>
                         </div>
-                        <input type="range" id="socInput" min="10" max="100" step="5" value="80" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                        <input type="range" id="socInput" min="10" max="100" step="5" value="60" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
                     </div>
 
                     <!-- Basic Input 3: PV Capacity -->
@@ -361,9 +361,9 @@
                     <div class="mb-4">
                         <div class="flex justify-between mb-1">
                             <label for="targetTempInput" class="text-sm font-semibold text-slate-700">暖房の目標室温 (℃)</label>
-                            <span id="targetTempVal" class="text-sm font-bold text-blue-600">12.0 ℃</span>
+                            <span id="targetTempVal" class="text-sm font-bold text-blue-600">18.0 ℃</span>
                         </div>
-                        <input type="range" id="targetTempInput" min="10" max="20" step="1" value="12" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                        <input type="range" id="targetTempInput" min="10" max="20" step="1" value="18" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
                         <p class="text-xs text-slate-500 mt-1">※12℃=防寒生存基準 / 18℃=WHO健康維持基準</p>
                     </div>
 
@@ -2172,11 +2172,11 @@
 
                 document.getElementById('resetBtn').addEventListener('click', () => {
                     document.getElementById('evInput').value = 60;
-                    document.getElementById('socInput').value = 80;
+                    document.getElementById('socInput').value = 60;
                     document.getElementById('limitInput').value = 10;
                     document.getElementById('copInput').value = 3.0;
                     document.getElementById('pvInput').value = 5.0;
-                    document.getElementById('targetTempInput').value = 12;
+                    document.getElementById('targetTempInput').value = 18;
                     document.getElementById('ventInput').value = 0.20;
                     document.getElementById('startDaySelect').value = "0";
                     document.getElementById('passiveSolarSelect').value = "0.35";
