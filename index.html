@@ -159,7 +159,7 @@
                             災害時ブラックアウト・サバイバル シミュレータ
                         </h2>
                         <p class="text-sm text-slate-600 leading-relaxed mb-5">
-                            真冬の北海道主要8都市（釧路・札幌・旭川・帯広・稚内・網走・苫小牧・函館）で大規模停電が発生した際、EVバッテリーと太陽光発電だけで「LDK（13㎡）の室温が限界0℃に達するまで何日・何時間生存できるか」を精密にシミュレーション・地域比較します。
+                            真冬の北海道主要8都市（釧路・札幌・旭川・帯広・稚内・網走・苫小牧・函館）で大規模停電が発生した際、EVバッテリーと太陽光発電だけで「LDK（13㎡）〜住宅全体（125㎡）の室温が限界0℃に達するまで何日・何時間生存できるか」を精密にシミュレーション・地域比較します。
                         </p>
 
                         <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 mb-6 space-y-2 text-xs text-slate-700">
@@ -401,7 +401,7 @@
                                     <option value="0">12月01日 00:00（初冬・全90日間基準）</option>
                                     <option value="19">12月20日 00:00（冬至・歳末寒波期）</option>
                                     <option value="31">01月01日 00:00（元日・厳冬期）</option>
-                                    <option value="45">01月15日 00:00（1月中旬・厳冬ピーク期）</option>
+                                    <option value="45" selected>01月15日 00:00（1月中旬・厳冬ピーク期）</option>
                                     <option value="55">01月25日 00:00（1月下旬・最強寒波 -15℃期）</option>
                                     <option value="62">02月01日 00:00（2月上旬・厳冬降雪期）</option>
                                 </select>
@@ -1503,6 +1503,12 @@
                         batchBtnE.innerText = 'データ読込エラー';
                         batchBtnE.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-200 text-slate-500 cursor-not-allowed whitespace-nowrap';
                     }
+                    [upperChartInstance, lowerChartInstance].forEach(ch => {
+                        if (!ch) return;
+                        ch.data.labels = [];
+                        ch.data.datasets.forEach(ds => { ds.data = []; });
+                        ch.update('none');
+                    });
                     const mobResE = document.getElementById('surv-mobile-result');
                     if (mobResE) {
                         mobResE.innerText = "データ読込エラー";
@@ -1623,9 +1629,10 @@
                 const H_tr = (transmission_loss + ventilation_loss) / 1000.0;
                 const overheat_vent_rate = Math.max(vent_rate, 3.0);
                 const H_tr_overheat = (transmission_loss + air_vol * overheat_vent_rate * 0.33) / 1000.0;
-                const C_th = Math.max(0.25, 0.397 + (5.0 - 0.397) * area_ratio);
+                const H_tr_ref = (transmission_loss + air_vol * 0.20 * 0.33) / 1000.0;
+                const C_th = Math.max(0.25, H_tr_ref * (0.397 / 0.0467592));
                 const max_heater_kW = Math.max(1.0, 1.2 + (6.0 - 1.2) * area_ratio);
-                const base_human_heat = Math.max(0.1, 0.1 + (0.3 - 0.1) * area_ratio);
+                const base_human_heat = 0.1;
                 let T_in = 20.0;
 
                 let dead_idx = -1;
@@ -1654,9 +1661,9 @@
                     const internal_heat_active = base_human_heat + life_kW * 0.30 + passive_solar_kW;
                     const internal_heat_unpowered = base_human_heat + passive_solar_kW;
                     let H_eff = H_tr;
-                    if (T_in > vent_threshold_temp) {
-                        const q_passive = (!is_battery_dead && !is_game_over) ? internal_heat_active : internal_heat_unpowered;
-                        if (stepRoomTemp(T_in, temp_out, H_tr_overheat, q_passive, 1.0) >= target_temp) {
+                    if (!is_battery_dead && !is_game_over && T_in > vent_threshold_temp) {
+                        const T_no_overheat = stepRoomTemp(T_in, temp_out, H_tr, internal_heat_active, 1.0);
+                        if (T_no_overheat > vent_threshold_temp && stepRoomTemp(T_in, temp_out, H_tr_overheat, internal_heat_active, 1.0) >= target_temp) {
                             H_eff = H_tr_overheat;
                         }
                     }
@@ -1940,10 +1947,14 @@
                 document.getElementById('roomAreaVal').innerText = `${room_area.toFixed(0)} ㎡（${areaTag}）`;
                 document.getElementById('ventVal').innerText = `${vent_rate.toFixed(2)} 回/h`;
 
-                const ar = (Math.max(10.0, Math.min(125.0, room_area)) - 13.0) / (125.0 - 13.0);
-                const specVol = (room_area * 2.4).toFixed(1);
-                const specTr = Math.max(30.0, 44.7 + (128.8 - 44.7) * ar).toFixed(1);
-                const specCth = Math.max(0.25, 0.397 + (5.0 - 0.397) * ar).toFixed(2);
+                const areaClamped = Math.max(10.0, Math.min(125.0, room_area));
+                const ar = (areaClamped - 13.0) / (125.0 - 13.0);
+                const specVolNum = areaClamped * 2.4;
+                const specTrNum = Math.max(30.0, 44.7 + (128.8 - 44.7) * ar);
+                const specHref = (specTrNum + specVolNum * 0.20 * 0.33) / 1000.0;
+                const specVol = specVolNum.toFixed(1);
+                const specTr = specTrNum.toFixed(1);
+                const specCth = Math.max(0.25, specHref * (0.397 / 0.0467592)).toFixed(2);
                 const specMaxH = Math.max(1.0, 1.2 + (6.0 - 1.2) * ar).toFixed(1);
                 const roomSpecEl = document.getElementById('survivalRoomSpec');
                 if (roomSpecEl) {
@@ -2208,7 +2219,7 @@
                     document.getElementById('targetTempInput').value = 18;
                     document.getElementById('roomAreaInput').value = 13;
                     document.getElementById('ventInput').value = 0.20;
-                    document.getElementById('startDaySelect').value = "0";
+                    document.getElementById('startDaySelect').value = "45";
                     document.getElementById('passiveSolarSelect').value = "0.35";
                     document.getElementById('plotRangeSelect').value = "auto";
                     runSimulation();
@@ -2235,8 +2246,10 @@
                 const chartObj = (canvasId === 'upperChart') ? upperChartInstance : lowerChartInstance;
                 if (!chartObj || !weatherData || weatherData.length === 0) return;
                 const ev = document.getElementById('evInput').value;
+                const area = document.getElementById('roomAreaInput').value;
+                const cop = document.getElementById('copInput').value;
                 const temp = document.getElementById('targetTempInput').value;
-                const filename = `v2h_survival_${currentCityKey}_${currentYearKey}_EV${ev}kWh_${temp}C_${suffix}.png`;
+                const filename = `v2h_survival_${currentCityKey}_${currentYearKey}_EV${ev}kWh_${area}m2_COP${cop}_${temp}C_${suffix}.png`;
                 downloadChartPng(canvasId, filename, chartObj);
             }
 
@@ -2586,6 +2599,12 @@
                         ecoBatchBtnE.innerText = 'データ読込エラー';
                         ecoBatchBtnE.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-200 text-slate-500 cursor-not-allowed whitespace-nowrap';
                     }
+                    Object.values(charts).forEach(ch => {
+                        if (!ch) return;
+                        if (ch !== charts.breakdown) ch.data.labels = [];
+                        ch.data.datasets.forEach(ds => { ds.data = []; });
+                        ch.update('none');
+                    });
                     const ecoMobSavE = document.getElementById('eco-mobile-saving');
                     if (ecoMobSavE) {
                         ecoMobSavE.innerText = "データ読込エラー";
@@ -3893,3 +3912,4 @@
     </script>
 </body>
 </html>
+Calculating ventilation activation bugs and naming fixes
