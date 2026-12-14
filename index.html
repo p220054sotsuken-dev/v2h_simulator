@@ -244,7 +244,7 @@
                     </div>
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
                         <div class="font-bold text-slate-800 mb-1">2. 経済性・冬期モデル</div>
-                        住宅全体(外皮280㎡・UA0.46)・暖房目標20℃・パネル積雪滑落・夜間充電(平日95%/休日75%)・寒冷地損益分岐放電制御。道内8都市×6年実測対応。
+                        住宅全体(外皮280㎡・UA0.46)・暖房20℃(就寝/不在16℃)・パネル積雪滑落・夜間充電(平日95%/休日75%)・損益分岐放電制御。道内8都市×6年実測対応。
                     </div>
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
                         <div class="font-bold text-slate-800 mb-1">3. 経済性・夏期モデル</div>
@@ -704,8 +704,8 @@
                             <div>
                                 <label for="eco-ev-schedule-select" class="block text-xs font-bold text-slate-700 mb-1">平日EV在宅パターン</label>
                                 <select id="eco-ev-schedule-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 rounded-lg px-2 py-2 bg-slate-50 text-slate-800">
-                                    <option value="commute">通勤 (8-18時不在 / 10kWh)</option>
-                                    <option value="short_out">短時間外出 (10-15時不在 / 6kWh)</option>
+                                    <option value="commute">通勤 (8-18時不在 / 7kWh)</option>
+                                    <option value="short_out">短時間外出 (10-15時不在 / 4kWh)</option>
                                     <option value="wfh">在宅ワーク (終日在宅 / 0kWh)</option>
                                 </select>
                             </div>
@@ -791,7 +791,7 @@
                                 </div>
 
                                 <div class="bg-slate-50 rounded-lg p-3 border border-slate-200 text-[11px] text-slate-600 leading-relaxed" id="eco-fixed-specs">
-                                    <strong>固定物理仕様:</strong> UA=0.46 / 外皮280㎡ / 気積300㎥ / 換気0.5回/h / C_th=1.26 kWh/K / 初期SOC=45kWh / 充放電最大6kW / 基準効率92% / 待機0.04kW・充電動作補機0.14kW(なし/あり共通、V2H動作中計0.18kW) / 損益分岐放電制御(常時有効・+1円) / 平日外出8-18時(10kWh)・休日11-15時(6kWh)
+                                    <strong>固定物理仕様:</strong> UA=0.46 / 外皮280㎡ / 気積300㎥ / 換気0.5回/h / C_th=1.26 kWh/K / 自動節電(就寝23-6時・平日8-18時: 16.0℃) / 生活電力(空調・給湯除) 平日9.0・休日11.0kWh/日 / 初期SOC=45kWh / 充放電最大6kW / 基準効率92% / 待機0.04kW・充電動作補機0.14kW(なし/あり共通、V2H動作中計0.18kW) / 損益分岐放電制御(常時有効・+1円) / 平日外出8-18時(7kWh)・休日11-15時(6kWh)
                                 </div>
                             </div>
                         </div>
@@ -835,7 +835,7 @@
                         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                             <div class="text-[11px] font-semibold text-slate-500">V2Hなし（普通の家）</div>
                             <div id="eco-kpi-base" class="text-xl md:text-2xl font-black text-slate-800 mt-1">-- 円</div>
-                            <div class="text-[11px] text-slate-400 mt-0.5">3ヶ月総電気代</div>
+                            <div id="eco-kpi-base-sub" class="text-[11px] text-slate-500 mt-0.5">3ヶ月総電気代</div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                             <div class="text-[11px] font-semibold text-slate-500">V2Hあり（表面 / 補正後）</div>
@@ -2268,6 +2268,7 @@
                     panel_noct: 41.0,
                     panel_temp_coeff: 0.0029,
                     target_temp: 20.0,
+                    setback_delta_c: 4.0,
                     base_cop: 3.0,
                     u_value: 0.46,
                     envelope_area: 280.0,
@@ -2302,6 +2303,7 @@
                     panel_noct: 41.0,
                     panel_temp_coeff: 0.0029,
                     target_temp: 26.0,
+                    setback_delta_c: 0.0,
                     base_cop: 4.0,
                     u_value: 0.46,
                     envelope_area: 280.0,
@@ -2324,17 +2326,18 @@
                 }
             };
 
-            const WEEKDAY_LIFESTYLE = [0.3,0.3,0.3,0.3,0.3,0.3, 1.5,1.2, 0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4, 0.8,1.2,2.0,1.5,1.0,0.7,0.4];
-            const WEEKEND_LIFESTYLE = [0.3,0.3,0.3,0.3,0.3,0.3,0.3, 1.2,1.5,1.0,0.8,0.6,0.8,0.8,0.6,0.8,1.2,1.8,2.2,1.6,1.2,0.8,0.5,0.3];
+            // 暖房・給湯を除く4人世帯の標準生活電力（平日9.0 / 休日11.0 kWh/日、月平均 約287 kWh）
+            const WEEKDAY_LIFESTYLE = [0.2,0.2,0.2,0.2,0.2,0.2, 0.7,0.6, 0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25, 0.3,0.5,0.8,1.1,0.8,0.5,0.3,0.2];
+            const WEEKEND_LIFESTYLE = [0.2,0.2,0.2,0.2,0.2,0.2,0.2, 0.65,0.75,0.55,0.45,0.35,0.5,0.45,0.35,0.45,0.65,0.9,1.15,0.85,0.65,0.45,0.25,0.2];
             const HOUSEHOLD_PROFILES = {
                 family4: { label: '4人世帯', scale: 1.00 },
                 couple2: { label: '2人世帯', scale: 0.85 },
                 single1: { label: '単身世帯', scale: 0.60 }
             };
             const EV_WEEKDAY_SCHEDULES = {
-                commute:   { label: '平日外出8-18時(10kWh)', depH: 8,  retH: 18, tripKWh: 10.0 },
-                short_out: { label: '平日外出10-15時(6kWh)', depH: 10, retH: 15, tripKWh: 6.0  },
-                wfh:       { label: '平日終日在宅(0kWh)',    depH: -1, retH: -1, tripKWh: 0.0  }
+                commute:   { label: '平日外出8-18時(7kWh)',  depH: 8,  retH: 18, tripKWh: 7.0 },
+                short_out: { label: '平日外出10-15時(4kWh)', depH: 10, retH: 15, tripKWh: 4.0 },
+                wfh:       { label: '平日終日在宅(0kWh)',    depH: -1, retH: -1, tripKWh: 0.0 }
             };
             const WEEKDAYS_JP = ['日', '月', '火', '水', '木', '金', '土'];
 
@@ -2444,8 +2447,14 @@
                 const specsEl = document.getElementById('eco-fixed-specs');
                 if (specsEl) {
                     const hvacCap = (season === 'winter') ? `暖房最大${base.max_hvac_kW}kW` : `冷房最大${base.max_hvac_kW}kW`;
+                    const lifeWk = (9.0 * hhProf.scale).toFixed(1);
+                    const lifeWe = (11.0 * hhProf.scale).toFixed(1);
+                    const sbTemp = Math.max(10.0, base.target_temp - base.setback_delta_c).toFixed(1);
+                    const sbNote = (season === 'winter' && base.setback_delta_c > 0)
+                        ? ` / 自動節電(就寝23-6時${base.ev_wkday_depH >= 0 ? `・平日${base.ev_wkday_depH}-${base.ev_wkday_retH}時` : ''}: ${sbTemp}℃)`
+                        : '';
                     specsEl.innerHTML =
-                        `<strong>固定物理仕様:</strong> UA=${base.u_value} / 外皮${base.envelope_area}㎡ / 気積${base.air_volume}㎥ / 換気${base.ach}回/h / C_th=${base.c_th.toFixed(2)} kWh/K (サバイバル125㎡共通・連続指数積分) / ${hvacCap} / 初期SOC=${base.initial_soc_kWh.toFixed(1)}kWh / 充放電最大${base.max_charge_kW}kW / 基準効率${Math.round(base.base_eff_25c * 100)}% / 待機${base.v2h_standby_kW}kW・充電動作補機${base.v2h_active_loss_kW}kW(なし/あり共通、V2H動作中計${(base.v2h_standby_kW + base.v2h_active_loss_kW).toFixed(2)}kW) / 損益分岐放電制御(常時有効・+${base.breakeven_margin_yen}円) / 北緯${base.lat_deg.toFixed(2)}°・東経${base.lon_deg.toFixed(2)}° / 世帯:${hhProf.label}(×${hhProf.scale.toFixed(2)}) / ${evSched.label}・休日11-15時(6kWh)`;
+                        `<strong>固定物理仕様:</strong> UA=${base.u_value} / 外皮${base.envelope_area}㎡ / 気積${base.air_volume}㎥ / 換気${base.ach}回/h / C_th=${base.c_th.toFixed(2)} kWh/K (サバイバル125㎡共通・連続指数積分) / ${hvacCap}${sbNote} / 生活電力(空調・給湯除) 平日${lifeWk}・休日${lifeWe}kWh/日 / 初期SOC=${base.initial_soc_kWh.toFixed(1)}kWh / 充放電最大${base.max_charge_kW}kW / 基準効率${Math.round(base.base_eff_25c * 100)}% / 待機${base.v2h_standby_kW}kW・充電動作補機${base.v2h_active_loss_kW}kW(なし/あり共通、V2H動作中計${(base.v2h_standby_kW + base.v2h_active_loss_kW).toFixed(2)}kW) / 損益分岐放電制御(常時有効・+${base.breakeven_margin_yen}円) / 北緯${base.lat_deg.toFixed(2)}°・東経${base.lon_deg.toFixed(2)}° / 世帯:${hhProf.label}(×${hhProf.scale.toFixed(2)}) / ${evSched.label}・休日11-15時(6kWh)`;
                 }
                 return base;
             }
@@ -2571,6 +2580,7 @@
                     warnEl.classList.remove('hidden');
                     document.getElementById('eco-result-title').innerText = `${cityLabel} ${selectedYear}年${sLabel}：データ読込エラー`;
                     document.getElementById('eco-kpi-base').innerText = '-- 円';
+                    document.getElementById('eco-kpi-base-sub').innerText = '3ヶ月総電気代';
                     document.getElementById('eco-kpi-v2h').innerText = '-- 円';
                     document.getElementById('eco-kpi-v2h-sub').innerText = 'SOC清算: --';
                     document.getElementById('eco-kpi-saving').innerText = '-- 円';
@@ -2848,15 +2858,21 @@
 
                     let hvacPower = 0.0;
                     if (isWinter) {
+                        const hNow = hourArr[i];
+                        const isSleepH = (hNow >= 23 || hNow < 6);
+                        const isAwayWkdayH = (isWeekend[i] === 0 && cfg.ev_wkday_depH >= 0 && hNow >= cfg.ev_wkday_depH && hNow < cfg.ev_wkday_retH);
+                        const stepTargetT = (isSleepH || isAwayWkdayH)
+                            ? Math.max(10.0, targetT - (cfg.setback_delta_c || 0.0))
+                            : targetT;
                         let effHtr = H_tr_base;
-                        if (T_in > targetT + 2.0 && stepRoomTempEco(T_in, tempOut, H_tr_overheat, passiveQ) >= targetT) {
+                        if (T_in > stepTargetT + 2.0 && stepRoomTempEco(T_in, tempOut, H_tr_overheat, passiveQ) >= stepTargetT) {
                             effHtr = H_tr_overheat;
                         }
                         const predT = stepRoomTempEco(T_in, tempOut, effHtr, passiveQ);
                         const effCOP = calcWinterCop(cfg.base_cop, tempOut);
-                        if (predT < targetT) {
+                        if (predT < stepTargetT) {
                             const exp_1h = Math.exp(-H_tr_base / C_th);
-                            const qTotalNeeded = H_tr_base * ((targetT - tempOut - (T_in - tempOut) * exp_1h) / (1.0 - exp_1h));
+                            const qTotalNeeded = H_tr_base * ((stepTargetT - tempOut - (T_in - tempOut) * exp_1h) / (1.0 - exp_1h));
                             const reqHeat = Math.max(0.0, qTotalNeeded - passiveQ);
                             hvacPower = Math.max(0.0, Math.min(reqHeat / effCOP, cfg.max_hvac_kW));
                         }
@@ -3188,9 +3204,11 @@
                 const v2hSelfCons = sumPv > 0 ? ((sumPv - sumV2hSell) / sumPv * 100.0) : 0.0;
                 const standbyKWh = standby * n;
                 let baseAuxTotalKWh = 0.0;
+                let baseEvCostYen = 0.0;
                 let auxTotalKWh = 0.0;
                 for (let i = 0; i < n; i++) {
                     baseAuxTotalKWh += baseAuxHist[i];
+                    baseEvCostYen += ((baseGridChgHist[i] / effHist[i]) + baseAuxHist[i]) * buyPrices[i];
                     auxTotalKWh += auxTotalHist[i];
                 }
                 const activeLossKWh = Math.max(0.0, auxTotalKWh - standbyKWh);
@@ -3206,7 +3224,7 @@
                     baseBatt, v2hBatt, meanEff, rtEffRef,
                     sumPv, sumHvac, sumDemand, baseSelfCons, v2hSelfCons,
                     sumV2hPvChg, sumV2hDis, v2hCycles, totalCycles,
-                    standbyKWh, activeLossKWh, auxTotalKWh, baseAuxTotalKWh, sumStandbyCost,
+                    standbyKWh, activeLossKWh, auxTotalKWh, baseAuxTotalKWh, baseEvCostYen, sumStandbyCost,
                     avgTemp: sumTemp / n, minTemp, maxTemp
                 };
 
@@ -3463,6 +3481,7 @@
                     `平均 ${res.avgTemp.toFixed(1)}℃ / 最高 ${res.maxTemp.toFixed(1)}℃ / 最低 ${res.minTemp.toFixed(1)}℃`;
 
                 document.getElementById('eco-kpi-base').innerText = `${fmtYen(res.totalBase)} 円`;
+                document.getElementById('eco-kpi-base-sub').innerText = `3ヶ月計 (うちEV充電 約${fmtYen(res.baseEvCostYen)}円)`;
                 document.getElementById('eco-kpi-v2h').innerText = `${fmtYen(res.adjV2hCost)} 円`;
                 document.getElementById('eco-kpi-v2h-sub').innerText =
                     `表面 ${fmtYen(res.totalV2h)}円 / SOC清算 ${res.socAdjYen >= 0 ? '+' : ''}${fmtYen(res.socAdjYen)}円`;
