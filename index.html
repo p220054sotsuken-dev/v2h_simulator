@@ -451,7 +451,7 @@
                                     <strong>物理パラメータ（面積連動）:</strong><br>
                                     <span id="survivalRoomSpec">・対象空間: 13㎡ (気積31.2㎥ / 熱損失44.7W/K / C_th 0.40kWh/K / 暖房上限1.2kW)</span><br>
                                     ・初期室温: 20.0℃ / 限界室温: 0.0℃<br>
-                                    ・実効待機電力: 0.18 kW / パネル傾斜角: 40°<br>
+                                    ・基準充放電効率: 92% (25℃定格) / 実効待機電力: 0.18 kW / パネル傾斜角: 40°<br>
                                     ・低温特性: アレニウス式 (6000 J/mol) + 外気温連動COP<br><span id="survivalCoordSpec">・適用座標: 北緯42.99° / 東経144.38° (釧路)</span>
                                 </p>
                             </div>
@@ -791,7 +791,7 @@
                                 </div>
 
                                 <div class="bg-slate-50 rounded-lg p-3 border border-slate-200 text-[11px] text-slate-600 leading-relaxed" id="eco-fixed-specs">
-                                    <strong>固定物理仕様:</strong> UA=0.46 / 外皮280㎡ / 気積300㎥ / 換気0.5回/h / C_th=5.0 kWh/K / 初期SOC=45kWh / 充放電最大6kW / 基準効率92% / V2H待機0.04kW(動作中0.18kW) / 損益分岐放電制御(常時有効・+1円) / 平日外出8-18時(10kWh)・休日11-15時(6kWh)
+                                    <strong>固定物理仕様:</strong> UA=0.46 / 外皮280㎡ / 気積300㎥ / 換気0.5回/h / C_th=1.26 kWh/K / 初期SOC=45kWh / 充放電最大6kW / 基準効率92% / 待機0.04kW・充電動作補機0.14kW(なし/あり共通、V2H動作中計0.18kW) / 損益分岐放電制御(常時有効・+1円) / 平日外出8-18時(10kWh)・休日11-15時(6kWh)
                                 </div>
                             </div>
                         </div>
@@ -1251,8 +1251,24 @@
             return Math.min(1.0, Math.exp(-(6000.0 / 8.314) * (1.0 / T_kelvin - 1.0 / 298.15)));
         }
 
+        const BASE_CHARGE_EFF_25C = 0.92;
+        const EV_ACTIVE_AUX_KW = 0.14;
+
         function calcChargeEfficiency(capRatio) {
-            return 0.95 * (0.85 + 0.15 * capRatio);
+            return BASE_CHARGE_EFF_25C * (0.85 + 0.15 * capRatio);
+        }
+
+        // サバイバル・経済性で共有する建物熱パラメータ（基準換気0.20回/h時の時定数約8.5hを保持）
+        // 13㎡ → C_th=0.40 kWh/K、125㎡(住宅全体: 熱損失128.8W/K・気積300㎥) → C_th=1.26 kWh/K
+        function calcRoomThermalParams(areaM2) {
+            const areaClamped = Math.max(10.0, Math.min(125.0, areaM2 || 13.0));
+            const areaRatio = (areaClamped - 13.0) / (125.0 - 13.0);
+            const airVol = areaClamped * 2.4;
+            const transLoss = Math.max(30.0, 44.7 + (128.8 - 44.7) * areaRatio);
+            const hTrRef = (transLoss + airVol * 0.20 * 0.33) / 1000.0;
+            const cTh = Math.max(0.25, hTrRef * (0.397 / 0.0467592));
+            const maxHeaterKW = Math.max(1.0, 1.2 + (6.0 - 1.2) * areaRatio);
+            return { areaClamped, areaRatio, airVol, transLoss, cTh, maxHeaterKW };
         }
 
         function isMobileViewport() {
@@ -1603,18 +1619,16 @@
                 let is_battery_dead = (current_battery <= dead_line_kWh + 1e-9);
                 let is_game_over = false;
 
-                const area_clamped = Math.max(10.0, Math.min(125.0, room_area || 13.0));
-                const area_ratio = (area_clamped - 13.0) / (125.0 - 13.0);
-                const air_vol = area_clamped * 2.4;
+                const thSpec = calcRoomThermalParams(room_area);
+                const air_vol = thSpec.airVol;
                 const vent_threshold_temp = target_temp + 3.0;
-                const transmission_loss = Math.max(30.0, 44.7 + (128.8 - 44.7) * area_ratio);
+                const transmission_loss = thSpec.transLoss;
                 const ventilation_loss = air_vol * vent_rate * 0.33;
                 const H_tr = (transmission_loss + ventilation_loss) / 1000.0;
                 const overheat_vent_rate = Math.max(vent_rate, 3.0);
                 const H_tr_overheat = (transmission_loss + air_vol * overheat_vent_rate * 0.33) / 1000.0;
-                const H_tr_ref = (transmission_loss + air_vol * 0.20 * 0.33) / 1000.0;
-                const C_th = Math.max(0.25, H_tr_ref * (0.397 / 0.0467592));
-                const max_heater_kW = Math.max(1.0, 1.2 + (6.0 - 1.2) * area_ratio);
+                const C_th = thSpec.cTh;
+                const max_heater_kW = thSpec.maxHeaterKW;
                 const base_human_heat = 0.1;
                 let T_in = 20.0;
 
@@ -1930,15 +1944,11 @@
                 document.getElementById('roomAreaVal').innerText = `${room_area.toFixed(0)} ㎡（${areaTag}）`;
                 document.getElementById('ventVal').innerText = `${vent_rate.toFixed(2)} 回/h`;
 
-                const areaClamped = Math.max(10.0, Math.min(125.0, room_area));
-                const ar = (areaClamped - 13.0) / (125.0 - 13.0);
-                const specVolNum = areaClamped * 2.4;
-                const specTrNum = Math.max(30.0, 44.7 + (128.8 - 44.7) * ar);
-                const specHref = (specTrNum + specVolNum * 0.20 * 0.33) / 1000.0;
-                const specVol = specVolNum.toFixed(1);
-                const specTr = specTrNum.toFixed(1);
-                const specCth = Math.max(0.25, specHref * (0.397 / 0.0467592)).toFixed(2);
-                const specMaxH = Math.max(1.0, 1.2 + (6.0 - 1.2) * ar).toFixed(1);
+                const thSpec = calcRoomThermalParams(room_area);
+                const specVol = thSpec.airVol.toFixed(1);
+                const specTr = thSpec.transLoss.toFixed(1);
+                const specCth = thSpec.cTh.toFixed(2);
+                const specMaxH = thSpec.maxHeaterKW.toFixed(1);
                 const roomSpecEl = document.getElementById('survivalRoomSpec');
                 if (roomSpecEl) {
                     roomSpecEl.innerText = `・対象空間: ${room_area.toFixed(0)}㎡ (気積${specVol}㎥ / 熱損失${specTr}W/K / C_th ${specCth}kWh/K / 暖房上限${specMaxH}kW)`;
@@ -2263,7 +2273,7 @@
                     envelope_area: 280.0,
                     air_volume: 300.0,
                     ach: 0.5,
-                    c_th: 5.0,
+                    c_th: calcRoomThermalParams(125.0).cTh,
                     max_hvac_kW: 6.0,
                     solar_gain_factor: 0.35,
                     battery_max_kWh: 60.0,
@@ -2271,9 +2281,9 @@
                     max_charge_kW: 6.0,
                     max_discharge_kW: 6.0,
                     min_reserve_kWh: 15.0,
-                    base_eff_25c: 0.92,
+                    base_eff_25c: BASE_CHARGE_EFF_25C,
                     v2h_standby_kW: 0.04,
-                    v2h_active_loss_kW: 0.14,
+                    v2h_active_loss_kW: EV_ACTIVE_AUX_KW,
                     night_target_weekday: 0.95,
                     night_target_weekend: 0.75,
                     breakeven_margin_yen: 1.0
@@ -2297,7 +2307,7 @@
                     envelope_area: 280.0,
                     air_volume: 300.0,
                     ach: 0.5,
-                    c_th: 5.0,
+                    c_th: calcRoomThermalParams(125.0).cTh,
                     max_hvac_kW: 4.0,
                     solar_gain_factor: 0.50,
                     battery_max_kWh: 60.0,
@@ -2305,9 +2315,9 @@
                     max_charge_kW: 6.0,
                     max_discharge_kW: 6.0,
                     min_reserve_kWh: 15.0,
-                    base_eff_25c: 0.92,
+                    base_eff_25c: BASE_CHARGE_EFF_25C,
                     v2h_standby_kW: 0.04,
-                    v2h_active_loss_kW: 0.14,
+                    v2h_active_loss_kW: EV_ACTIVE_AUX_KW,
                     night_target_weekday: 0.75,
                     night_target_weekend: 0.55,
                     breakeven_margin_yen: 1.0
@@ -2435,7 +2445,7 @@
                 if (specsEl) {
                     const hvacCap = (season === 'winter') ? `暖房最大${base.max_hvac_kW}kW` : `冷房最大${base.max_hvac_kW}kW`;
                     specsEl.innerHTML =
-                        `<strong>固定物理仕様:</strong> UA=${base.u_value} / 外皮${base.envelope_area}㎡ / 気積${base.air_volume}㎥ / 換気${base.ach}回/h / C_th=${base.c_th.toFixed(1)} kWh/K (連続指数積分) / ${hvacCap} / 初期SOC=${base.initial_soc_kWh.toFixed(1)}kWh / 充放電最大${base.max_charge_kW}kW / 基準効率${Math.round(base.base_eff_25c * 100)}% / V2H待機${base.v2h_standby_kW}kW(動作中${(base.v2h_standby_kW + base.v2h_active_loss_kW).toFixed(2)}kW) / 損益分岐放電制御(常時有効・+${base.breakeven_margin_yen}円) / 北緯${base.lat_deg.toFixed(2)}°・東経${base.lon_deg.toFixed(2)}° / 世帯:${hhProf.label}(×${hhProf.scale.toFixed(2)}) / ${evSched.label}・休日11-15時(6kWh)`;
+                        `<strong>固定物理仕様:</strong> UA=${base.u_value} / 外皮${base.envelope_area}㎡ / 気積${base.air_volume}㎥ / 換気${base.ach}回/h / C_th=${base.c_th.toFixed(2)} kWh/K (サバイバル125㎡共通・連続指数積分) / ${hvacCap} / 初期SOC=${base.initial_soc_kWh.toFixed(1)}kWh / 充放電最大${base.max_charge_kW}kW / 基準効率${Math.round(base.base_eff_25c * 100)}% / 待機${base.v2h_standby_kW}kW・充電動作補機${base.v2h_active_loss_kW}kW(なし/あり共通、V2H動作中計${(base.v2h_standby_kW + base.v2h_active_loss_kW).toFixed(2)}kW) / 損益分岐放電制御(常時有効・+${base.breakeven_margin_yen}円) / 北緯${base.lat_deg.toFixed(2)}°・東経${base.lon_deg.toFixed(2)}° / 世帯:${hhProf.label}(×${hhProf.scale.toFixed(2)}) / ${evSched.label}・休日11-15時(6kWh)`;
                 }
                 return base;
             }
@@ -2891,6 +2901,7 @@
                 const v2hGridChgHist = new Float64Array(n);
                 const v2hDisHist = new Float64Array(n);
                 const v2hTripHist = new Float64Array(n);
+                const baseAuxHist = new Float64Array(n);
                 const auxTotalHist = new Float64Array(n);
                 const standbyCostHist = new Float64Array(n);
 
@@ -2901,7 +2912,6 @@
                 const maxChg = cfg.max_charge_kW;
                 const maxDis = cfg.max_discharge_kW;
                 const minRes = cfg.min_reserve_kWh;
-                const baseEff25 = cfg.base_eff_25c;
                 const standby = cfg.v2h_standby_kW;
                 const activeLoss = cfg.v2h_active_loss_kW;
 
@@ -2942,25 +2952,28 @@
 
                     const capRatio = calcArrheniusRatio(temp);
                     const effMaxCap = maxCap * capRatio;
-                    const eff = baseEff25 * (0.85 + 0.15 * capRatio);
+                    const eff = calcChargeEfficiency(capRatio);
 
                     const breakevenNight = cfg.price_night / (eff * eff);
 
                     effMaxCapHist[i] = effMaxCap;
                     effHist[i] = eff;
 
-                    // A. V2Hなし（総使用電力＋EV充電 から PV発電を相殺）
+                    // A. V2Hなし（普通充電も起動中は同じ動作補機0.14kW・1kWhヒステリシスを適用）
                     let baseEvChgAc = 0.0;
+                    let baseAux = 0.0;
                     if (isEvHome && (hour >= 22 || hour < 8)) {
                         const space = Math.max(0.0, effMaxCap - baseBatt);
-                        if (space > 0.0) {
+                        if (space >= 1.0) {
                             const chg = Math.min(space, maxChg * eff);
                             baseBatt += chg;
                             baseGridChgHist[i] = chg;
                             baseEvChgAc = chg / eff;
+                            baseAux = activeLoss;
                         }
                     }
-                    const netDemBase = totalDemandArr[i] + baseEvChgAc - pvGen[i];
+                    baseAuxHist[i] = baseAux;
+                    const netDemBase = totalDemandArr[i] + baseAux + baseEvChgAc - pvGen[i];
                     const baseBuy = Math.max(netDemBase, 0.0);
                     const baseSell = Math.max(-netDemBase, 0.0);
 
@@ -2975,6 +2988,7 @@
                     let v2hSell = 0.0;
                     let usedChgAc = 0.0;
                     let v2hActive = false;
+                    let disPvPart = 0.0;
 
                     if (isEvHome) {
                         // Step 1: PV余剰優先充電（動作補機を上回る余剰があるときのみ起動）
@@ -3015,6 +3029,7 @@
                                             if (okDis) {
                                                 v2hActive = true;
                                                 discharged = true;
+                                                disPvPart = pvPart;
                                                 v2hBatt -= candDc;
                                                 v2hPvStored = Math.max(0.0, v2hPvStored - candDc);
                                                 v2hDisHist[i] = candDc;
@@ -3056,8 +3071,11 @@
                     auxTotalHist[i] = auxTotal;
                     if (v2hBuy > 1e-9) standbyCostHist[i] = auxTotal * buyP;
                     else if (v2hSell > 1e-9) standbyCostHist[i] = auxTotal * sellP;
-                    else if (v2hDisHist[i] > 1e-9) standbyCostHist[i] = auxTotal * breakevenNight;
-                    else standbyCostHist[i] = auxTotal * sellP;
+                    else if (v2hDisHist[i] > 1e-9) {
+                        const pvRatio = disPvPart / v2hDisHist[i];
+                        const breakevenPv = sellP / (eff * eff);
+                        standbyCostHist[i] = auxTotal * (pvRatio * breakevenPv + (1.0 - pvRatio) * breakevenNight);
+                    } else standbyCostHist[i] = auxTotal * sellP;
 
                     v2hBuyHist[i] = v2hBuy;
                     v2hSellHist[i] = v2hSell;
@@ -3095,7 +3113,7 @@
                     sumV2hTrip += v2hTripHist[i];
 
                     const bLhs = baseBuyHist[i] - baseSellHist[i];
-                    const bRhs = (totalDemandArr[i] - pvGen[i]) + (baseGridChgHist[i] / effHist[i]);
+                    const bRhs = (totalDemandArr[i] + baseAuxHist[i] - pvGen[i]) + (baseGridChgHist[i] / effHist[i]);
                     baseAcMaxErr = Math.max(baseAcMaxErr, Math.abs(bLhs - bRhs));
 
                     const vLhs = v2hBuyHist[i] - v2hSellHist[i];
@@ -3169,8 +3187,12 @@
                 const baseSelfCons = sumPv > 0 ? ((sumPv - sumBaseSell) / sumPv * 100.0) : 0.0;
                 const v2hSelfCons = sumPv > 0 ? ((sumPv - sumV2hSell) / sumPv * 100.0) : 0.0;
                 const standbyKWh = standby * n;
+                let baseAuxTotalKWh = 0.0;
                 let auxTotalKWh = 0.0;
-                for (let i = 0; i < n; i++) auxTotalKWh += auxTotalHist[i];
+                for (let i = 0; i < n; i++) {
+                    baseAuxTotalKWh += baseAuxHist[i];
+                    auxTotalKWh += auxTotalHist[i];
+                }
                 const activeLossKWh = Math.max(0.0, auxTotalKWh - standbyKWh);
                 const v2hCycles = sumV2hDis / maxCap;
                 const totalCycles = (sumV2hDis + sumV2hTrip) / maxCap;
@@ -3184,7 +3206,7 @@
                     baseBatt, v2hBatt, meanEff, rtEffRef,
                     sumPv, sumHvac, sumDemand, baseSelfCons, v2hSelfCons,
                     sumV2hPvChg, sumV2hDis, v2hCycles, totalCycles,
-                    standbyKWh, activeLossKWh, auxTotalKWh, sumStandbyCost,
+                    standbyKWh, activeLossKWh, auxTotalKWh, baseAuxTotalKWh, sumStandbyCost,
                     avgTemp: sumTemp / n, minTemp, maxTemp
                 };
 
@@ -3491,7 +3513,7 @@
                 document.getElementById('eco-metric-eff').innerText =
                     `${(res.meanEff * 100).toFixed(1)}% / ${(res.rtEffRef * 100).toFixed(1)}%`;
                 document.getElementById('eco-standby-note').innerText =
-                    `V2H補機ロス計: ${res.auxTotalKWh.toFixed(1)} kWh (待機${res.standbyKWh.toFixed(0)} + 動作${res.activeLossKWh.toFixed(0)} / 約${fmtYen(res.sumStandbyCost)}円) ※効率*は1.5kW放電・補機込換算`;
+                    `V2H補機ロス計: ${res.auxTotalKWh.toFixed(1)} kWh (待機${res.standbyKWh.toFixed(0)} + 動作${res.activeLossKWh.toFixed(0)} / 約${fmtYen(res.sumStandbyCost)}円)｜なし充電補機: ${res.baseAuxTotalKWh.toFixed(1)} kWh ※効率*は1.5kW放電・補機込換算`;
 
                 // デバッグ自己診断
                 const dbg = res.debug;
