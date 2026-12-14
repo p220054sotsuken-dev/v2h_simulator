@@ -213,7 +213,7 @@
                             </div>
                             <div class="flex items-start gap-2">
                                 <span class="text-orange-600 font-bold">✓</span>
-                                <span>4グラフ統合ダッシュボード・時間帯別収支表・8都市一括比較に対応</span>
+                                <span>3グラフ統合ダッシュボード・時間帯別収支表・8都市一括比較に対応</span>
                             </div>
                         </div>
 
@@ -776,12 +776,6 @@
                                     </div>
                                 </div>
 
-                                <div class="pt-1 flex items-center justify-between bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                                    <label id="eco-breakeven-label" for="eco-use-breakeven" class="text-xs font-bold text-slate-700 cursor-pointer">
-                                        損益分岐点放電制御（補機140W込・+1円）
-                                    </label>
-                                    <input type="checkbox" id="eco-use-breakeven" checked class="w-4 h-4 rounded text-blue-600 cursor-pointer">
-                                </div>
                             </div>
 
                             <!-- Building / HVAC -->
@@ -797,7 +791,7 @@
                                 </div>
 
                                 <div class="bg-slate-50 rounded-lg p-3 border border-slate-200 text-[11px] text-slate-600 leading-relaxed" id="eco-fixed-specs">
-                                    <strong>固定物理仕様:</strong> UA=0.46 / 外皮280㎡ / 気積300㎥ / 換気0.5回/h / C_th=5.0 kWh/K / 初期SOC=45kWh / 充放電最大6kW / 基準効率92% / V2H待機0.04kW(動作中0.18kW) / 平日外出8-18時(10kWh)・休日11-15時(6kWh)
+                                    <strong>固定物理仕様:</strong> UA=0.46 / 外皮280㎡ / 気積300㎥ / 換気0.5回/h / C_th=5.0 kWh/K / 初期SOC=45kWh / 充放電最大6kW / 基準効率92% / V2H待機0.04kW(動作中0.18kW) / 損益分岐放電制御(常時有効・+1円) / 平日外出8-18時(10kWh)・休日11-15時(6kWh)
                                 </div>
                             </div>
                         </div>
@@ -819,7 +813,7 @@
                 </details>
             </div>
 
-            <!-- Right Area: KPI Summary, Breakdown, & 4-Chart Dashboard (8 cols) -->
+            <!-- Right Area: KPI Summary, Breakdown, & 3-Chart Dashboard (8 cols) -->
             <div id="eco-results-anchor" class="lg:col-span-8 space-y-5 md:space-y-6 scroll-mt-16">
 
                 <!-- Top KPI Banner -->
@@ -942,33 +936,22 @@
                     </div>
                 </div>
 
-                <!-- Integrated 4-Chart Dashboard (2x2 Grid) -->
+                <!-- Integrated 3-Chart Dashboard (Top 2 + Bottom Wide) -->
                 <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col justify-between">
                         <div class="flex items-start justify-between gap-2 mb-2">
-                            <h3 class="text-sm font-bold text-slate-800">① 時間帯別電気料金と外気温依存の放電損益分岐単価（1週間）</h3>
-                            <button type="button" onclick="EconomyApp.exportChart('ecoChartPrice', 'price_breakeven')"
-                                class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 transition">
-                                PNG保存
-                            </button>
-                        </div>
-                        <div class="relative h-56 sm:h-64 w-full"><canvas id="ecoChartPrice"></canvas></div>
-                    </div>
-
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
-                        <div class="flex items-start justify-between gap-2 mb-2">
-                            <h3 class="text-sm font-bold text-slate-800">② EVバッテリー運用と実効充電上限・外気温（1週間）</h3>
+                            <h3 class="text-sm font-bold text-slate-800">① EVバッテリー運用と実効充電上限・外気温（1週間）</h3>
                             <button type="button" onclick="EconomyApp.exportChart('ecoChartSoc', 'soc_temp')"
                                 class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 transition">
                                 PNG保存
                             </button>
                         </div>
-                        <div class="relative h-60 sm:h-64 w-full"><canvas id="ecoChartSoc"></canvas></div>
+                        <div class="relative h-64 sm:h-72 w-full"><canvas id="ecoChartSoc"></canvas></div>
                     </div>
 
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col justify-between">
                         <div class="flex items-start justify-between gap-2 mb-2">
-                            <h3 class="text-sm font-bold text-slate-800">③ 1週間のエネルギー収支（需要・PV・V2H充放電）</h3>
+                            <h3 class="text-sm font-bold text-slate-800">② 1週間のエネルギー収支（需要・PV・V2H充放電）</h3>
                             <button type="button" onclick="EconomyApp.exportChart('ecoChartBalance', 'energy_balance')"
                                 class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 transition">
                                 PNG保存
@@ -977,9 +960,9 @@
                         <div class="relative h-64 sm:h-72 w-full"><canvas id="ecoChartBalance"></canvas></div>
                     </div>
 
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 xl:col-span-2">
                         <div class="flex items-start justify-between gap-2 mb-2">
-                            <h3 id="eco-breakdown-chart-title" class="text-sm font-bold text-slate-800">④ 3ヶ月の時間帯別コスト内訳比較（全項目合算＝実質合計）</h3>
+                            <h3 id="eco-breakdown-chart-title" class="text-sm font-bold text-slate-800">③ 3ヶ月の時間帯別コスト内訳比較（全項目合算＝実質合計）</h3>
                             <button type="button" onclick="EconomyApp.exportChart('ecoChartBreakdown', 'cost_breakdown')"
                                 class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 transition">
                                 PNG保存
@@ -2293,7 +2276,6 @@
                     v2h_active_loss_kW: 0.14,
                     night_target_weekday: 0.95,
                     night_target_weekend: 0.75,
-                    use_breakeven_control: true,
                     breakeven_margin_yen: 1.0
                 },
                 summer: {
@@ -2328,7 +2310,6 @@
                     v2h_active_loss_kW: 0.14,
                     night_target_weekday: 0.75,
                     night_target_weekend: 0.55,
-                    use_breakeven_control: true,
                     breakeven_margin_yen: 1.0
                 }
             };
@@ -2395,7 +2376,6 @@
                 minResEl.value = d.min_reserve_kWh;
                 document.getElementById('eco-night-wkday').value = Math.round(d.night_target_weekday * 100);
                 document.getElementById('eco-night-wkend').value = Math.round(d.night_target_weekend * 100);
-                document.getElementById('eco-use-breakeven').checked = d.use_breakeven_control;
                 document.getElementById('eco-target-temp').value = d.target_temp;
                 document.getElementById('eco-base-cop').value = d.base_cop;
                 document.getElementById('eco-household-select').value = 'family4';
@@ -2430,7 +2410,6 @@
                 base.initial_soc_kWh = Math.min(base.battery_max_kWh, Math.max(base.min_reserve_kWh, 45.0 * (base.battery_max_kWh / 60.0)));
                 base.night_target_weekday = parseFloat(document.getElementById('eco-night-wkday').value) / 100.0;
                 base.night_target_weekend = parseFloat(document.getElementById('eco-night-wkend').value) / 100.0;
-                base.use_breakeven_control = document.getElementById('eco-use-breakeven').checked;
                 base.target_temp = parseFloat(document.getElementById('eco-target-temp').value);
                 base.base_cop = parseFloat(document.getElementById('eco-base-cop').value);
                 base.lat_deg = activeCityLat;
@@ -2452,15 +2431,11 @@
                 document.getElementById('eco-target-temp-val').innerText = `${base.target_temp.toFixed(1)} ℃`;
                 document.getElementById('eco-base-cop-val').innerText = `${base.base_cop.toFixed(1)}`;
 
-                const beLabel = document.getElementById('eco-breakeven-label');
-                if (beLabel) {
-                    beLabel.innerText = `損益分岐点放電制御（補機${Math.round(base.v2h_active_loss_kW * 1000)}W込・+${base.breakeven_margin_yen}円）`;
-                }
                 const specsEl = document.getElementById('eco-fixed-specs');
                 if (specsEl) {
                     const hvacCap = (season === 'winter') ? `暖房最大${base.max_hvac_kW}kW` : `冷房最大${base.max_hvac_kW}kW`;
                     specsEl.innerHTML =
-                        `<strong>固定物理仕様:</strong> UA=${base.u_value} / 外皮${base.envelope_area}㎡ / 気積${base.air_volume}㎥ / 換気${base.ach}回/h / C_th=${base.c_th.toFixed(1)} kWh/K (連続指数積分) / ${hvacCap} / 初期SOC=${base.initial_soc_kWh.toFixed(1)}kWh / 充放電最大${base.max_charge_kW}kW / 基準効率${Math.round(base.base_eff_25c * 100)}% / V2H待機${base.v2h_standby_kW}kW(動作中${(base.v2h_standby_kW + base.v2h_active_loss_kW).toFixed(2)}kW) / 北緯${base.lat_deg.toFixed(2)}°・東経${base.lon_deg.toFixed(2)}° / 世帯:${hhProf.label}(×${hhProf.scale.toFixed(2)}) / ${evSched.label}・休日11-15時(6kWh)`;
+                        `<strong>固定物理仕様:</strong> UA=${base.u_value} / 外皮${base.envelope_area}㎡ / 気積${base.air_volume}㎥ / 換気${base.ach}回/h / C_th=${base.c_th.toFixed(1)} kWh/K (連続指数積分) / ${hvacCap} / 初期SOC=${base.initial_soc_kWh.toFixed(1)}kWh / 充放電最大${base.max_charge_kW}kW / 基準効率${Math.round(base.base_eff_25c * 100)}% / V2H待機${base.v2h_standby_kW}kW(動作中${(base.v2h_standby_kW + base.v2h_active_loss_kW).toFixed(2)}kW) / 損益分岐放電制御(常時有効・+${base.breakeven_margin_yen}円) / 北緯${base.lat_deg.toFixed(2)}°・東経${base.lon_deg.toFixed(2)}° / 世帯:${hhProf.label}(×${hhProf.scale.toFixed(2)}) / ${evSched.label}・休日11-15時(6kWh)`;
                 }
                 return base;
             }
@@ -2515,7 +2490,7 @@
                     document.getElementById('eco-target-temp-label').innerText = "暖房目標室温 (℃)";
                     document.getElementById('eco-base-cop-label').innerText = "基準暖房COP (外気7℃定格)";
                     document.getElementById('eco-metric-hvac-label').innerText = "暖房負荷 / 総需要";
-                    document.getElementById('eco-breakdown-chart-title').innerText = "④ 冬期3ヶ月の時間帯別コスト内訳比較（全項目合算＝実質合計）";
+                    document.getElementById('eco-breakdown-chart-title').innerText = "③ 冬期3ヶ月の時間帯別コスト内訳比較（全項目合算＝実質合計）";
                 } else {
                     sec.classList.add('season-summer');
                     header.className = "bg-gradient-to-r from-slate-800 via-amber-800 to-orange-900 text-white shadow-sm py-3.5 px-4 md:py-4 md:px-6 mb-4 md:mb-6 transition-colors duration-300";
@@ -2532,7 +2507,7 @@
                     document.getElementById('eco-target-temp-label').innerText = "冷房目標室温 (℃)";
                     document.getElementById('eco-base-cop-label').innerText = "基準冷房COP (外気25℃以下)";
                     document.getElementById('eco-metric-hvac-label').innerText = "冷房負荷 / 総需要";
-                    document.getElementById('eco-breakdown-chart-title').innerText = "④ 夏期3ヶ月の時間帯別コスト内訳比較（全項目合算＝実質合計）";
+                    document.getElementById('eco-breakdown-chart-title').innerText = "③ 夏期3ヶ月の時間帯別コスト内訳比較（全項目合算＝実質合計）";
                 }
 
                 updateDatasetSelectors();
@@ -2671,7 +2646,6 @@
                 c.battery_max_kWh = uiCfg.battery_max_kWh;
                 c.min_reserve_kWh = uiCfg.min_reserve_kWh;
                 c.initial_soc_kWh = uiCfg.initial_soc_kWh;
-                c.use_breakeven_control = uiCfg.use_breakeven_control;
                 c.household_key = uiCfg.household_key;
                 c.ev_schedule_key = uiCfg.ev_schedule_key;
                 c.lifestyle_scale = uiCfg.lifestyle_scale;
@@ -2903,7 +2877,6 @@
                 const v2hPvStoredHist = new Float64Array(n);
                 const effMaxCapHist = new Float64Array(n);
                 const effHist = new Float64Array(n);
-                const breakevenHist = new Float64Array(n);
 
                 const baseBuyHist = new Float64Array(n);
                 const baseSellHist = new Float64Array(n);
@@ -2972,13 +2945,9 @@
                     const eff = baseEff25 * (0.85 + 0.15 * capRatio);
 
                     const breakevenNight = cfg.price_night / (eff * eff);
-                    const effChgRef = ((maxChg - activeLoss) * eff) / maxChg;
-                    const effDisRef = 1.5 / ((1.5 + activeLoss) / eff);
-                    const breakevenPlot = cfg.price_night / (effChgRef * effDisRef);
 
                     effMaxCapHist[i] = effMaxCap;
                     effHist[i] = eff;
-                    breakevenHist[i] = breakevenPlot;
 
                     // A. V2Hなし（総使用電力＋EV充電 から PV発電を相殺）
                     let baseEvChgAc = 0.0;
@@ -3030,7 +2999,7 @@
                             if (hour >= 8 && hour < 22 && baseDemV2h > 1e-9) {
                                 const availTotal = Math.max(0.0, v2hBatt - minRes);
                                 if (availTotal > 1e-9) {
-                                    const pool = (!cfg.use_breakeven_control || buyP >= (breakevenNight + cfg.breakeven_margin_yen))
+                                    const pool = (buyP >= (breakevenNight + cfg.breakeven_margin_yen))
                                         ? availTotal
                                         : Math.min(availTotal, v2hPvStored);
                                     if (pool > 1e-9) {
@@ -3039,13 +3008,10 @@
                                         const candAc = candDc * eff;
                                         const netGridSaved = candAc - activeLoss;
                                         if (netGridSaved > 1e-9) {
-                                            let okDis = true;
-                                            if (cfg.use_breakeven_control) {
-                                                const pvPart = Math.min(candDc, v2hPvStored);
-                                                const gridPart = candDc - pvPart;
-                                                const oppCost = (pvPart / eff) * sellP + (gridPart / eff) * cfg.price_night;
-                                                okDis = (netGridSaved * buyP >= oppCost + netGridSaved * cfg.breakeven_margin_yen);
-                                            }
+                                            const pvPart = Math.min(candDc, v2hPvStored);
+                                            const gridPart = candDc - pvPart;
+                                            const oppCost = (pvPart / eff) * sellP + (gridPart / eff) * cfg.price_night;
+                                            const okDis = (netGridSaved * buyP >= oppCost + netGridSaved * cfg.breakeven_margin_yen);
                                             if (okDis) {
                                                 v2hActive = true;
                                                 discharged = true;
@@ -3227,7 +3193,7 @@
                 }
 
                 return Object.assign(summary, {
-                    dtArr, tempArr, buyPrices, sellPrices, breakevenHist,
+                    dtArr, tempArr,
                     effMaxCapHist, baseBattHist, v2hBattHist,
                     totalDemandArr, pvGen, v2hPvChgHist, v2hGridChgHist, v2hDisHist, effHist,
                     breakdown, baseSellYen, v2hSellYen, sumBaseSell, sumV2hSell,
@@ -3587,15 +3553,11 @@
                     `${fmtDateShort(res.dtArr[startIdx])} 〜 ${fmtDateShort(res.dtArr[endIdx - 1])}`;
 
                 const labels = [];
-                const buyP = [], breakP = [], sellP = [];
                 const effCap = [], baseBat = [], v2hBat = [], minResLine = [], tempOut = [];
                 const demandPlot = [], pvPlot = [], disAcPlot = [], gridChgNeg = [], pvChgNeg = [];
 
                 for (let i = startIdx; i < endIdx; i++) {
                     labels.push(fmtDateShort(res.dtArr[i]));
-                    buyP.push(res.buyPrices[i]);
-                    breakP.push(res.breakevenHist[i]);
-                    sellP.push(res.sellPrices[i]);
 
                     effCap.push(res.effMaxCapHist[i]);
                     baseBat.push(res.baseBattHist[i]);
@@ -3613,48 +3575,7 @@
                 const ecoMob = isMobileViewport();
                 const ecoXMaxTicks = ecoMob ? 4 : 7;
 
-                // ① 価格 & 損益分岐単価
-                let maxBreakP = 0.0;
-                for (let k = 0; k < breakP.length; k++) {
-                    if (breakP[k] > maxBreakP) maxBreakP = breakP[k];
-                }
-                const maxPriceAny = Math.max(res.cfg.price_night, res.cfg.price_day, res.cfg.price_peak, res.cfg.sell_price_fixed, maxBreakP);
-                const priceMaxY = Math.ceil(Math.max(maxPriceAny + 10, 56) / 10) * 10;
-                const breakLabel = `放電損益分岐 (${res.cfg.price_night}円・1.5kW補機込)`;
-                if (charts.price) {
-                    charts.price.data.labels = labels;
-                    charts.price.data.datasets[0].data = buyP;
-                    charts.price.data.datasets[1].label = breakLabel;
-                    charts.price.data.datasets[1].data = breakP;
-                    charts.price.data.datasets[2].data = sellP;
-                    charts.price.options.scales.y.max = priceMaxY;
-                    charts.price.options.scales.x.ticks.maxTicksLimit = ecoXMaxTicks;
-                    charts.price.update('none');
-                } else {
-                    const ctx = document.getElementById('ecoChartPrice').getContext('2d');
-                    charts.price = new Chart(ctx, {
-                        type: 'line',
-                        data: {
-                            labels,
-                            datasets: [
-                                { label: '買電単価', data: buyP, borderColor: '#dc2626', borderWidth: 1.8, stepped: true, pointRadius: 0 },
-                                { label: breakLabel, data: breakP, borderColor: '#0d9488', borderWidth: 1.6, borderDash: [6, 3], pointRadius: 0 },
-                                { label: '売電単価', data: sellP, borderColor: '#2563eb', borderWidth: 1.4, borderDash: [4, 4], pointRadius: 0 }
-                            ]
-                        },
-                        options: {
-                            responsive: true, maintainAspectRatio: false, animation: false,
-                            interaction: { mode: 'index', intersect: false },
-                            plugins: { legend: { labels: { boxWidth: ecoMob ? 10 : 12, font: { size: ecoMob ? 10 : 11 } } } },
-                            scales: {
-                                x: { ticks: { maxTicksLimit: ecoXMaxTicks, font: { size: 10 } } },
-                                y: { min: 0, max: priceMaxY, title: { display: true, text: '円/kWh', font: { size: 10 } } }
-                            }
-                        }
-                    });
-                }
-
-                // ② EVバッテリー残量・実効上限・外気温
+                // ① EVバッテリー残量・実効上限・外気温
                 const v2hLabel = res.isWinter
                     ? `V2Hあり(${Math.round(res.cfg.night_target_weekday*100)}%/${Math.round(res.cfg.night_target_weekend*100)}%)`
                     : `V2Hあり(平日${Math.round(res.cfg.night_target_weekday*100)}%/休日${Math.round(res.cfg.night_target_weekend*100)}%)`;
@@ -3699,7 +3620,7 @@
                     });
                 }
 
-                // ④ 3ヶ月コスト内訳棒グラフ（週スライダーのみの移動時はスキップ）
+                // ③ 3ヶ月コスト内訳棒グラフ（週スライダーのみの移動時はスキップ）
                 if (!weekOnly || !charts.breakdown) {
                     const bdBase = [
                         res.breakdown.night.baseYen,
@@ -3761,7 +3682,7 @@
                     }
                 }
 
-                // ③ 1週間のエネルギー収支（折れ線は個別stackで棒グラフと分離）
+                // ② 1週間のエネルギー収支（折れ線は個別stackで棒グラフと分離）
                 if (charts.balance) {
                     charts.balance.data.labels = labels;
                     charts.balance.data.datasets[0].data = demandPlot;
@@ -3886,7 +3807,6 @@
                 sliderIds.forEach(id => {
                     document.getElementById(id).addEventListener('input', scheduleEconomySim);
                 });
-                document.getElementById('eco-use-breakeven').addEventListener('change', runEconomySimulation);
                 document.getElementById('eco-household-select').addEventListener('change', runEconomySimulation);
                 document.getElementById('eco-ev-schedule-select').addEventListener('change', runEconomySimulation);
 
@@ -3934,7 +3854,6 @@
 
             function exportChart(canvasId, suffix) {
                 const keyMap = {
-                    ecoChartPrice: 'price',
                     ecoChartSoc: 'soc',
                     ecoChartBalance: 'balance',
                     ecoChartBreakdown: 'breakdown'
