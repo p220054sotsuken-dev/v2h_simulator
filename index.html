@@ -8,56 +8,66 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
+        *, *::before, *::after {
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
         body {
             font-family: 'Inter', 'Noto Sans JP', sans-serif;
-            background-color: #eef1f4;
+            background-color: #e6e9ed;
+            color: #1e293b;
             overflow-x: clip;
             -webkit-tap-highlight-color: transparent;
             font-feature-settings: "palt" 0;
         }
-        table, input[type="number"] {
+        table, input[type="number"], .tabular-nums {
             font-variant-numeric: tabular-nums;
         }
         input[type=range] {
-            accent-color: #1e3a8a;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            background: #cbd5e1;
+            outline: none;
             touch-action: pan-y;
-            border-radius: 1px;
         }
-        .season-summer input[type=range] {
-            accent-color: #9a3412;
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 10px;
+            height: 18px;
+            background: #1e3a5f;
+            border: 1px solid #0f172a;
+            cursor: pointer;
         }
-        /* スマホでも操作しやすい角型スライダーつまみ */
+        input[type=range]::-moz-range-thumb {
+            width: 10px;
+            height: 18px;
+            background: #1e3a5f;
+            border: 1px solid #0f172a;
+            cursor: pointer;
+        }
+        .season-summer input[type=range]::-webkit-slider-thumb {
+            background: #7c2d12;
+            border-color: #431407;
+        }
+        .season-summer input[type=range]::-moz-range-thumb {
+            background: #7c2d12;
+            border-color: #431407;
+        }
         @media (max-width: 1023px) {
             input[type=range] {
-                height: 0.375rem;
+                height: 6px;
                 margin-top: 0.35rem;
                 margin-bottom: 0.35rem;
             }
             input[type=range]::-webkit-slider-thumb {
-                -webkit-appearance: none;
-                appearance: none;
                 width: 14px;
                 height: 22px;
-                border-radius: 2px;
-                background: #1e3a8a;
-                border: 1px solid #0f172a;
-                cursor: pointer;
-            }
-            .season-summer input[type=range]::-webkit-slider-thumb {
-                background: #9a3412;
-                border-color: #431407;
             }
             input[type=range]::-moz-range-thumb {
                 width: 14px;
                 height: 22px;
-                border-radius: 2px;
-                background: #1e3a8a;
-                border: 1px solid #0f172a;
-                cursor: pointer;
-            }
-            .season-summer input[type=range]::-moz-range-thumb {
-                background: #9a3412;
-                border-color: #431407;
             }
         }
         /* iOS Safariのタップ時自動ズーム防止 */
@@ -75,11 +85,25 @@
         .view-section.active {
             display: block;
         }
-        .mode-card {
-            transition: border-color 0.15s ease;
+        .pane {
+            background-color: #ffffff;
+            border: 1px solid #94a3b8;
         }
-        .mode-card:hover {
-            border-color: #475569;
+        .pane-head {
+            background-color: #f1f5f9;
+            border-bottom: 1px solid #cbd5e1;
+            padding: 0.5rem 0.875rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+        .data-table th, .data-table td {
+            border-bottom: 1px solid #cbd5e1;
+            border-right: 1px solid #e2e8f0;
+        }
+        .data-table th:last-child, .data-table td:last-child {
+            border-right: none;
         }
     </style>
 </head>
@@ -88,33 +112,33 @@
     <!-- =========================================================
          共通グローバル・ナビゲーションバー
     ========================================================= -->
-    <nav class="bg-slate-900 text-white sticky top-0 z-50 border-b border-slate-800">
-        <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
-            <button type="button" onclick="AppRouter.navigate('home')" class="flex items-center gap-2 text-left group focus:outline-none min-w-0">
-                <span class="px-2 py-1 shrink-0 rounded-sm border border-slate-500 bg-slate-800 text-slate-100 font-mono text-[11px] sm:text-xs font-bold tracking-wider">V2H</span>
-                <div class="min-w-0">
-                    <div class="text-xs sm:text-sm md:text-base font-bold tracking-tight leading-tight truncate">
-                        <span class="hidden min-[390px]:inline sm:hidden">V2H解析</span>
-                        <span class="hidden sm:inline">北海道8都市 V2H 統合シミュレーション</span>
-                    </div>
-                    <div class="text-[11px] text-slate-400 hidden md:block">Hokkaido 8-City Cold-Climate V2H Research Suite (2020–2025)</div>
+    <nav class="bg-slate-900 text-slate-100 sticky top-0 z-50 border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 h-12 flex items-center justify-between gap-2">
+            <button type="button" onclick="AppRouter.navigate('home')" class="flex items-center gap-2.5 text-left focus:outline-none min-w-0">
+                <span class="px-1.5 py-0.5 shrink-0 border border-slate-500 bg-slate-800 text-slate-100 font-mono text-[11px] font-bold tracking-wider">V2H-SIM</span>
+                <div class="min-w-0 flex items-baseline gap-2.5">
+                    <span class="text-xs sm:text-sm font-bold tracking-tight truncate">
+                        <span class="hidden min-[390px]:inline sm:hidden">北海道V2H解析</span>
+                        <span class="hidden sm:inline">北海道8都市 V2H 統合解析ツール</span>
+                    </span>
+                    <span class="text-[11px] font-mono text-slate-400 hidden lg:inline">JMA 2020–2025 / RC-Thermal &amp; TOU</span>
                 </div>
             </button>
 
-            <div class="flex items-center gap-1 sm:gap-1.5 md:gap-2 shrink-0">
+            <div class="flex items-center h-full shrink-0 border-l border-slate-700">
                 <button id="nav-btn-home" type="button" onclick="AppRouter.navigate('home')"
-                    class="px-2.5 sm:px-3 py-1.5 rounded-sm text-xs md:text-sm font-semibold transition whitespace-nowrap bg-blue-600 text-white">
-                    ホーム
+                    class="h-full px-3 sm:px-4 text-xs font-bold border-r border-slate-700 bg-slate-100 text-slate-900 whitespace-nowrap">
+                    概要・選択
                 </button>
                 <button id="nav-btn-survival" type="button" onclick="AppRouter.navigate('survival')"
-                    class="px-2.5 sm:px-3 py-1.5 rounded-sm text-xs md:text-sm font-semibold transition whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white">
+                    class="h-full px-3 sm:px-4 text-xs font-medium border-r border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white whitespace-nowrap">
                     <span class="md:hidden">サバイバル</span>
-                    <span class="hidden md:inline">サバイバルシミュレーション</span>
+                    <span class="hidden md:inline">災害時サバイバル</span>
                 </button>
                 <button id="nav-btn-economy" type="button" onclick="AppRouter.navigate('economy')"
-                    class="px-2.5 sm:px-3 py-1.5 rounded-sm text-xs md:text-sm font-semibold transition whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white">
+                    class="h-full px-3 sm:px-4 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white whitespace-nowrap">
                     <span class="md:hidden">経済性</span>
-                    <span class="hidden md:inline">経済性シミュレーション</span>
+                    <span class="hidden md:inline">平常時経済性</span>
                 </button>
             </div>
         </div>
@@ -124,108 +148,135 @@
          VIEW 1: トップページ（1ページ目：モード選択セクション）
     ========================================================= -->
     <section id="view-home" class="view-section active flex-1">
-        <!-- Header Banner -->
-        <div class="bg-white border-b border-slate-300 py-8 md:py-11 px-4 md:px-6">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-[11px] font-mono font-semibold uppercase tracking-widest text-slate-500 mb-2">
-                    Hokkaido 8-City V2H Analysis Suite / 2020–2025 JMA Hourly Data
+        <!-- Workspace Title Bar -->
+        <div class="bg-white border-b border-slate-300 px-3 sm:px-4 py-4">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-baseline md:justify-between gap-2">
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
+                        寒冷地（北海道8都市）における V2H レジリエンス・経済性解析ワークベンチ
+                    </h1>
+                    <p class="text-xs text-slate-600 mt-1">
+                        気象庁 1時間値実測データ（2020〜2025年・道内8都市）を入力とし、厳冬期停電時の室温維持限界と平常時の電気代収支を同一物理前提で評価します。
+                    </p>
                 </div>
-                <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 tracking-tight leading-snug mb-2">
-                    寒冷地 V2H 物理・経済シミュレーション
-                </h1>
-                <p class="text-sm text-slate-600 max-w-3xl leading-relaxed">
-                    厳冬期の長期停電を検証する「ブラックアウト・サバイバル」と、冬期・夏期の電気代収支を評価する「V2H経済性シミュレーション」を切り替えて実行できます。
-                </p>
+                <div class="text-[11px] font-mono text-slate-600 bg-slate-100 border border-slate-300 px-2.5 py-1 self-start whitespace-nowrap">
+                    DATA: 8 CITIES x 6 YRS (96 SEASONS)
+                </div>
             </div>
         </div>
 
-        <!-- Mode Selection Cards -->
-        <div class="max-w-6xl mx-auto px-4 md:px-6 py-7 md:py-9 pb-14">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-5 pb-12 space-y-5">
 
-                <!-- Card 1: Survival Simulator -->
-                <div class="mode-card bg-white rounded-sm border border-slate-300 border-t-2 border-t-blue-900 flex flex-col">
-                    <div class="p-6 flex-1 flex flex-col">
-                        <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
-                            <span class="font-mono text-xs font-bold tracking-wider text-blue-900">01 / RESILIENCE</span>
-                            <span class="text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-300 px-2 py-0.5 rounded-sm">8都市 × 6年冬</span>
-                        </div>
-                        <h2 class="text-lg md:text-xl font-bold text-slate-900 mb-2">
-                            災害時ブラックアウト・サバイバル
-                        </h2>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
-                            真冬の北海道主要8都市で大規模停電が発生した際、EVバッテリーと太陽光発電のみでLDK（13㎡）〜住宅全体（125㎡）の室温が限界0℃に達するまでの連続生存時間を算出・比較します。
-                        </p>
-
-                        <ul class="bg-slate-50 border border-slate-200 p-3.5 mb-6 space-y-1.5 text-xs text-slate-700 list-disc list-inside">
-                            <li>道内8都市 × 2020〜2025年冬（全48シーズン）気象庁実測データ</li>
-                            <li>RC連続指数積分・外気温連動COP・低温効率低下（アレニウス式）</li>
-                            <li>EV容量・初期SOC・停電発生日・PV容量・換気回数等を調整可能</li>
-                        </ul>
-
-                        <div class="mt-auto">
-                            <button type="button" onclick="AppRouter.navigate('survival')"
-                                class="w-full py-2.5 px-4 rounded-sm bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition flex items-center justify-between">
-                                <span>サバイバルを開く</span>
-                                <span class="font-mono">→</span>
-                            </button>
-                        </div>
-                    </div>
+            <!-- Module Launcher Table -->
+            <div class="pane">
+                <div class="pane-head">
+                    <span class="text-xs font-bold text-slate-800 tracking-tight">解析モジュール一覧</span>
+                    <span class="text-[11px] font-mono text-slate-500">SELECT MODULE</span>
                 </div>
-
-                <!-- Card 2: Economy Simulator -->
-                <div class="mode-card bg-white rounded-sm border border-slate-300 border-t-2 border-t-amber-800 flex flex-col">
-                    <div class="p-6 flex-1 flex flex-col">
-                        <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
-                            <span class="font-mono text-xs font-bold tracking-wider text-amber-800">02 / ECONOMICS</span>
-                            <span class="text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-300 px-2 py-0.5 rounded-sm">冬期 / 夏期 切替</span>
-                        </div>
-                        <h2 class="text-lg md:text-xl font-bold text-slate-900 mb-2">
-                            V2H 経済性シミュレーション
-                        </h2>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
-                            時間帯別固定料金（ほくでん改定単価基準：夜間29.52円・昼間/夕方38.30円・売電8円）におけるV2H導入の3ヶ月間電気代収支を算出。冬期暖房・夏期冷房を切り替えられます。
-                        </p>
-
-                        <ul class="bg-slate-50 border border-slate-200 p-3.5 mb-6 space-y-1.5 text-xs text-slate-700 list-disc list-inside">
-                            <li>冬期（12〜2月）・夏期（6〜8月）の全96シーズン実測データ対応</li>
-                            <li>補機ロス込の損益分岐放電制御・PV余剰追跡・期末SOC清算</li>
-                            <li>3グラフダッシュボード・時間帯別収支表・8都市一括比較</li>
-                        </ul>
-
-                        <div class="mt-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <button type="button" onclick="AppRouter.navigate('economy', 'winter')"
-                                class="py-2.5 px-4 rounded-sm bg-blue-900 hover:bg-blue-950 text-white font-semibold text-sm transition flex items-center justify-between">
-                                <span>冬期モード</span>
-                                <span class="font-mono">→</span>
-                            </button>
-                            <button type="button" onclick="AppRouter.navigate('economy', 'summer')"
-                                class="py-2.5 px-4 rounded-sm bg-amber-800 hover:bg-amber-900 text-white font-semibold text-sm transition flex items-center justify-between">
-                                <span>夏期モード</span>
-                                <span class="font-mono">→</span>
-                            </button>
-                        </div>
-                    </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left border-collapse data-table">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-700">
+                                <th class="py-2 px-3 font-bold w-14 font-mono">ID</th>
+                                <th class="py-2 px-3 font-bold whitespace-nowrap">解析モジュール</th>
+                                <th class="py-2 px-3 font-bold">概要・評価指標</th>
+                                <th class="py-2 px-3 font-bold whitespace-nowrap">対象データ</th>
+                                <th class="py-2 px-3 font-bold text-right whitespace-nowrap">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-3 font-mono font-bold text-slate-600 align-top">M-01</td>
+                                <td class="py-3 px-3 align-top">
+                                    <div class="font-bold text-slate-900 text-sm">災害時ブラックアウト・サバイバル</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">厳冬期停電レジリエンス評価</div>
+                                </td>
+                                <td class="py-3 px-3 text-slate-700 leading-relaxed align-top">
+                                    大規模停電時に EV バッテリーと PV のみで暖房（13〜125㎡）を継続し、室温が限界 0℃ に達するまでの連続生存時間・バッテリー停止時刻・最低残量を算出。8都市一括比較に対応。
+                                </td>
+                                <td class="py-3 px-3 font-mono text-[11px] text-slate-600 whitespace-nowrap align-top">
+                                    冬期 12–2月<br>8都市 x 6年 (48)
+                                </td>
+                                <td class="py-3 px-3 text-right whitespace-nowrap align-top">
+                                    <button type="button" onclick="AppRouter.navigate('survival')"
+                                        class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs border border-slate-900">
+                                        開く
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-3 font-mono font-bold text-slate-600 align-top">M-02</td>
+                                <td class="py-3 px-3 align-top">
+                                    <div class="font-bold text-slate-900 text-sm">平常時 V2H 経済性シミュレーション</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">時間帯別料金・PV自家消費・回収年数</div>
+                                </td>
+                                <td class="py-3 px-3 text-slate-700 leading-relaxed align-top">
+                                    ほくでん改定単価（夜間 29.52円 / 昼・夕 38.30円 / 売電 8円）を基準に、V2H 導入有無の 3ヶ月電気代差額・PV自家消費率・通年単純回収年数を算出。物理収支の自己診断付き。
+                                </td>
+                                <td class="py-3 px-3 font-mono text-[11px] text-slate-600 whitespace-nowrap align-top">
+                                    冬期 12–2月 / 夏期 6–8月<br>8都市 x 6年 (96)
+                                </td>
+                                <td class="py-3 px-3 text-right whitespace-nowrap align-top">
+                                    <div class="inline-flex border border-slate-800">
+                                        <button type="button" onclick="AppRouter.navigate('economy', 'winter')"
+                                            class="px-3 py-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs border-r border-slate-600">
+                                            冬期を開く
+                                        </button>
+                                        <button type="button" onclick="AppRouter.navigate('economy', 'summer')"
+                                            class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-900 font-semibold text-xs">
+                                            夏期を開く
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-
             </div>
 
-            <!-- Footer Specs Note -->
-            <div class="mt-10 bg-white rounded-sm border border-slate-300 p-5 md:p-6">
-                <h3 class="text-sm font-bold text-slate-800 mb-3">搭載モデル一覧とデータソース</h3>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-600 leading-relaxed">
-                    <div class="p-3.5 rounded-sm bg-slate-50 border border-slate-100">
-                        <div class="font-bold text-slate-800 mb-1">1. サバイバルモデル</div>
-                        暖房面積10〜125㎡可変（初期13㎡）・目標室温18℃・COP初期1.0。RC連続サブステップ積分、都市別緯度経度・実測日射量連成、北海道8都市×2020〜2025年冬（48データセット）＆8都市一括比較内蔵。
-                    </div>
-                    <div class="p-3.5 rounded-sm bg-slate-50 border border-slate-100">
-                        <div class="font-bold text-slate-800 mb-1">2. 経済性・冬期モデル</div>
-                        住宅全体(外皮280㎡・UA0.46)・暖房20℃(就寝/不在16℃)・パネル積雪滑落・夜間充電(平日95%/休日75%)・損益分岐放電制御。道内8都市×6年実測対応。
-                    </div>
-                    <div class="p-3.5 rounded-sm bg-slate-50 border border-slate-100">
-                        <div class="font-bold text-slate-800 mb-1">3. 経済性・夏期モデル</div>
-                        住宅全体・冷房目標26℃・夏期COP(基準4.0)・夜間充電(平日75%/休日55%)でPV余剰受入を最大化。道内8都市×2020〜2025年夏（48データセット）実測JSON対応。
-                    </div>
+            <!-- Unified Model Specifications Table (replaces 3-column cards) -->
+            <div class="pane">
+                <div class="pane-head">
+                    <span class="text-xs font-bold text-slate-800 tracking-tight">搭載モデル物理仕様・共通定数一覧</span>
+                    <span class="text-[11px] font-mono text-slate-500">MODEL SPECIFICATIONS</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left border-collapse data-table">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-700">
+                                <th class="py-2 px-3 font-bold whitespace-nowrap w-44">モデル区分</th>
+                                <th class="py-2 px-3 font-bold">建物・空調条件</th>
+                                <th class="py-2 px-3 font-bold">充放電・制御・物理前提</th>
+                                <th class="py-2 px-3 font-bold whitespace-nowrap">収録データ</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+                            <tr>
+                                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap align-top">共通物理前提</td>
+                                <td class="py-2.5 px-3 align-top">外皮 280㎡ / UA 0.46 / 気積 300㎥（125㎡時 C_th=1.26 kWh/K、時定数約 8.5h 共通式）</td>
+                                <td class="py-2.5 px-3 align-top">25℃定格片道効率 92%・アレニウス式低温補正（6,000 J/mol）・充放電動作補機 0.14 kW（V2H常時待機 0.04 kW、動作時計 0.18 kW）・PV 傾斜角 40°</td>
+                                <td class="py-2.5 px-3 font-mono text-[11px] text-slate-600 align-top">釧路・札幌・旭川・帯広<br>稚内・網走・苫小牧・函館</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap align-top">1. サバイバルモデル</td>
+                                <td class="py-2.5 px-3 align-top">暖房面積 10〜125㎡可変（初期 13㎡ / C_th 0.40 kWh/K）・目標室温 18℃・初期室温 20℃・限界 0℃・定格 COP 1.0〜4.0</td>
+                                <td class="py-2.5 px-3 align-top">ISO 13790 RC 連続サブステップ積分・外気温連動 COP・窓パッシブ日射熱連成・冬期パネル積雪滑落・実効待機 0.18 kW</td>
+                                <td class="py-2.5 px-3 font-mono text-[11px] text-slate-600 whitespace-nowrap align-top">2020–2025年 冬<br>(48 datasets)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap align-top">2. 経済性・冬期モデル</td>
+                                <td class="py-2.5 px-3 align-top">住宅全体（125㎡）・暖房 20℃（就寝 23–6時 / 平日不在時 16℃自動節電）・換気 0.5回/h・定格 COP 3.0</td>
+                                <td class="py-2.5 px-3 align-top">生活電力（空調・給湯除）平日 9.0 / 休日 11.0 kWh/日・夜間系統充電（平日 95% / 休日 75%）・PV余剰 0.5 kWh 閾値・補機込損益分岐放電制御</td>
+                                <td class="py-2.5 px-3 font-mono text-[11px] text-slate-600 whitespace-nowrap align-top">2020–2025年 冬<br>(48 datasets)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap align-top">3. 経済性・夏期モデル</td>
+                                <td class="py-2.5 px-3 align-top">住宅全体（125㎡）・冷房 26℃・換気 0.5回/h・定格 COP 4.0（外気 25℃超で低下）</td>
+                                <td class="py-2.5 px-3 align-top">夜間系統充電を抑制（平日 75% / 休日 55%）し昼間 PV 余剰受入を優先・期末 SOC 清算・冬夏実測合算による通年回収年数推計</td>
+                                <td class="py-2.5 px-3 font-mono text-[11px] text-slate-600 whitespace-nowrap align-top">2020–2025年 夏<br>(48 datasets)</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
@@ -235,19 +286,22 @@
          VIEW 2: 災害時ブラックアウト・サバイバル シミュレータ
     ========================================================= -->
     <section id="view-survival" class="view-section flex-1">
-        <!-- Header -->
-        <header class="bg-slate-800 text-white py-3.5 px-4 md:py-4 md:px-6 mb-4 md:mb-6">
+        <!-- Header Toolbar -->
+        <header class="bg-white border-b-2 border-slate-800 py-3 px-3 sm:px-4 mb-4">
             <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-                <div>
-                    <h1 class="text-lg sm:text-xl md:text-2xl font-bold tracking-tight leading-snug">
-                        北海道8都市 V2H 災害時ブラックアウト・サバイバル シミュレータ
-                    </h1>
-                    <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5">道内8都市 × 2020〜2025年冬（全48シーズン）気象庁実測データ対応</p>
+                <div class="flex items-center gap-2.5">
+                    <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 bg-slate-800 text-white">M-01</span>
+                    <div>
+                        <h1 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 tracking-tight leading-snug">
+                            災害時ブラックアウト・サバイバル シミュレータ
+                        </h1>
+                        <p class="text-[11px] text-slate-500">道内8都市 × 2020〜2025年冬（全48シーズン）気象庁実測データ</p>
+                    </div>
                 </div>
                 <div class="hidden sm:flex items-center gap-2">
-                    <span class="text-xs md:text-sm bg-blue-600 px-3 py-1 rounded-sm font-semibold">8都市 × 6年 比較対応</span>
-                    <button type="button" onclick="AppRouter.navigate('home')" class="text-xs bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-1.5 rounded-sm font-semibold transition">
-                        ← 選択画面へ
+                    <span class="text-[11px] font-mono bg-slate-100 border border-slate-300 text-slate-700 px-2 py-1">WINTER RESILIENCE</span>
+                    <button type="button" onclick="AppRouter.navigate('home')" class="text-xs bg-white hover:bg-slate-100 text-slate-800 border border-slate-400 px-3 py-1 font-semibold">
+                        モジュール一覧へ
                     </button>
                 </div>
             </div>
@@ -258,17 +312,17 @@
 
             <!-- Left Column: Controls -->
             <div id="surv-controls-anchor" class="lg:col-span-1 space-y-5 scroll-mt-16">
-                <div class="bg-white rounded-sm border border-slate-300 p-4 sm:p-6">
+                <div class="pane p-4 sm:p-6">
 
                     <!-- Dataset Selector (経済性シミュレータと統一したプルダウン形式) -->
                     <div class="mb-5 pb-4 border-b border-slate-200">
                         <div class="flex items-center justify-between mb-2">
                             <label class="text-sm font-bold text-slate-800">気象データソース</label>
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">内蔵実測データ</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 bg-emerald-100 text-emerald-800">内蔵実測データ</span>
                         </div>
 
                         <div class="grid grid-cols-2 gap-2 mb-2.5">
-                            <select id="surv-city-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 rounded-sm px-2.5 py-2 bg-slate-50 text-slate-800">
+                            <select id="surv-city-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 px-2.5 py-2 bg-slate-50 text-slate-800">
                                 <option value="kushiro">釧路</option>
                                 <option value="sapporo">札幌</option>
                                 <option value="asahikawa">旭川</option>
@@ -278,7 +332,7 @@
                                 <option value="tomakomai">苫小牧</option>
                                 <option value="hakodate">函館</option>
                             </select>
-                            <select id="surv-year-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 rounded-sm px-2.5 py-2 bg-slate-50 text-slate-800">
+                            <select id="surv-year-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 px-2.5 py-2 bg-slate-50 text-slate-800">
                                 <option value="2025">2025年冬 (実測)</option>
                                 <option value="2024">2024年冬 (実測)</option>
                                 <option value="2023">2023年冬 (実測)</option>
@@ -288,7 +342,7 @@
                             </select>
                         </div>
 
-                        <div class="bg-emerald-50/80 border border-emerald-200 rounded-sm p-3 space-y-1">
+                        <div class="bg-slate-50 border border-slate-300 p-3 space-y-1">
                             <p id="dataStatus" class="text-xs text-emerald-800 font-bold leading-snug">
                                 現在: 釧路 2025年冬
                             </p>
@@ -300,7 +354,7 @@
 
                     <div class="flex items-center justify-between mb-4 border-b pb-2">
                         <h2 class="text-base font-bold">基本設定</h2>
-                        <button id="resetBtn" type="button" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded font-medium transition">
+                        <button id="resetBtn" type="button" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 font-medium transition">
                             初期値に戻す
                         </button>
                     </div>
@@ -309,9 +363,9 @@
                     <div class="mb-4">
                         <div class="flex justify-between mb-1">
                             <label for="evInput" class="text-sm font-semibold text-slate-700">EVバッテリー容量 (kWh)</label>
-                            <span id="evVal" class="text-sm font-bold text-blue-600">60 kWh</span>
+                            <span id="evVal" class="text-sm font-bold text-slate-900 font-mono">60 kWh</span>
                         </div>
-                        <input type="range" id="evInput" min="10" max="100" step="5" value="60" class="w-full h-2 bg-slate-200 rounded-sm appearance-none cursor-pointer">
+                        <input type="range" id="evInput" min="10" max="100" step="5" value="60" class="w-full h-2 bg-slate-200 appearance-none cursor-pointer">
                         <p class="text-xs text-slate-500 mt-1">※参考: 軽EV=20kWh, リーフ=40/60kWh</p>
                     </div>
 
@@ -319,27 +373,27 @@
                     <div class="mb-4">
                         <div class="flex justify-between mb-1">
                             <label for="socInput" class="text-sm font-semibold text-slate-700">停電発生時の充電残量 (SOC)</label>
-                            <span id="socVal" class="text-sm font-bold text-blue-600">60 %</span>
+                            <span id="socVal" class="text-sm font-bold text-slate-900 font-mono">60 %</span>
                         </div>
-                        <input type="range" id="socInput" min="10" max="100" step="5" value="60" class="w-full h-2 bg-slate-200 rounded-sm appearance-none cursor-pointer">
+                        <input type="range" id="socInput" min="10" max="100" step="5" value="60" class="w-full h-2 bg-slate-200 appearance-none cursor-pointer">
                     </div>
 
                     <!-- Basic Input 3: PV Capacity -->
                     <div class="mb-4">
                         <div class="flex justify-between mb-1">
                             <label for="pvInput" class="text-sm font-semibold text-slate-700">太陽光パネル容量 (kW)</label>
-                            <span id="pvVal" class="text-sm font-bold text-blue-600">5.0 kW</span>
+                            <span id="pvVal" class="text-sm font-bold text-slate-900 font-mono">5.0 kW</span>
                         </div>
-                        <input type="range" id="pvInput" min="0" max="10" step="0.5" value="5.0" class="w-full h-2 bg-slate-200 rounded-sm appearance-none cursor-pointer">
+                        <input type="range" id="pvInput" min="0" max="10" step="0.5" value="5.0" class="w-full h-2 bg-slate-200 appearance-none cursor-pointer">
                     </div>
 
                     <!-- Basic Input 4: Target Room Temp -->
                     <div class="mb-4">
                         <div class="flex justify-between mb-1">
                             <label for="targetTempInput" class="text-sm font-semibold text-slate-700">暖房の目標室温 (℃)</label>
-                            <span id="targetTempVal" class="text-sm font-bold text-blue-600">18.0 ℃</span>
+                            <span id="targetTempVal" class="text-sm font-bold text-slate-900 font-mono">18.0 ℃</span>
                         </div>
-                        <input type="range" id="targetTempInput" min="10" max="20" step="1" value="18" class="w-full h-2 bg-slate-200 rounded-sm appearance-none cursor-pointer">
+                        <input type="range" id="targetTempInput" min="10" max="20" step="1" value="18" class="w-full h-2 bg-slate-200 appearance-none cursor-pointer">
                         <p class="text-xs text-slate-500 mt-1">※12℃=防寒生存基準 / 18℃=WHO健康維持基準</p>
                     </div>
 
@@ -347,9 +401,9 @@
                     <div class="mb-4">
                         <div class="flex justify-between mb-1">
                             <label for="roomAreaInput" class="text-sm font-semibold text-slate-700">暖房する部屋の広さ (㎡)</label>
-                            <span id="roomAreaVal" class="text-sm font-bold text-blue-600">13 ㎡（約8畳）</span>
+                            <span id="roomAreaVal" class="text-sm font-bold text-slate-900 font-mono">13 ㎡（約8畳）</span>
                         </div>
-                        <input type="range" id="roomAreaInput" min="10" max="125" step="1" value="13" class="w-full h-2 bg-slate-200 rounded-sm appearance-none cursor-pointer">
+                        <input type="range" id="roomAreaInput" min="10" max="125" step="1" value="13" class="w-full h-2 bg-slate-200 appearance-none cursor-pointer">
                         <p class="text-xs text-slate-500 mt-1">※13㎡=LDK1部屋集約 / 30㎡=広めLDK / 125㎡=住宅全体</p>
                     </div>
 
@@ -357,15 +411,15 @@
                     <div class="mb-4">
                         <div class="flex justify-between mb-1">
                             <label for="copInput" class="text-sm font-semibold text-slate-700">暖房の成績係数 (COP・外気7℃定格)</label>
-                            <span id="copVal" class="text-sm font-bold text-blue-600">1.0</span>
+                            <span id="copVal" class="text-sm font-bold text-slate-900 font-mono">1.0</span>
                         </div>
-                        <input type="range" id="copInput" min="1.0" max="4.0" step="0.5" value="1.0" class="w-full h-2 bg-slate-200 rounded-sm appearance-none cursor-pointer">
+                        <input type="range" id="copInput" min="1.0" max="4.0" step="0.5" value="1.0" class="w-full h-2 bg-slate-200 appearance-none cursor-pointer">
                         <p class="text-xs text-slate-500 mt-1">※電気ストーブ=1.0, 寒冷地エアコン=2.0〜</p>
                     </div>
 
                     <!-- Advanced Settings Accordion -->
                     <details class="mt-4 pt-3 border-t border-slate-200 group">
-                        <summary class="flex items-center justify-between cursor-pointer list-none text-xs font-bold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-sm px-3.5 py-2.5 transition select-none">
+                        <summary class="flex items-center justify-between cursor-pointer list-none text-xs font-bold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 px-3.5 py-2.5 transition select-none">
                             <span>詳細設定を開く（停電発生日・換気・停止下限など）</span>
                             <span class="text-slate-400 transition-transform duration-200 group-open:rotate-180">▼</span>
                         </summary>
@@ -373,7 +427,7 @@
                             <!-- Start Date Selector -->
                             <div>
                                 <label for="startDaySelect" class="block text-xs font-bold text-slate-700 mb-1">停電発生日（シミュレーション開始日時）</label>
-                                <select id="startDaySelect" class="w-full text-xs border border-slate-300 rounded-sm p-2 bg-slate-50 text-slate-700 font-medium">
+                                <select id="startDaySelect" class="w-full text-xs border border-slate-300 p-2 bg-slate-50 text-slate-700 font-medium">
                                     <option value="0">12月01日 00:00（初冬・全90日間基準）</option>
                                     <option value="19">12月20日 00:00（冬至・歳末寒波期）</option>
                                     <option value="31">01月01日 00:00（元日・厳冬期）</option>
@@ -387,9 +441,9 @@
                             <div>
                                 <div class="flex justify-between mb-1">
                                     <label for="ventInput" class="text-xs font-semibold text-slate-700">換気回数 (回/h)</label>
-                                    <span id="ventVal" class="text-xs font-bold text-blue-600">0.20 回/h</span>
+                                    <span id="ventVal" class="text-xs font-bold text-slate-900 font-mono">0.20 回/h</span>
                                 </div>
-                                <input type="range" id="ventInput" min="0.1" max="0.6" step="0.05" value="0.20" class="w-full h-2 bg-slate-200 rounded-sm appearance-none cursor-pointer">
+                                <input type="range" id="ventInput" min="0.1" max="0.6" step="0.05" value="0.20" class="w-full h-2 bg-slate-200 appearance-none cursor-pointer">
                                 <p class="text-[11px] text-slate-500 mt-1">※基準: 0.2回 (停電時隙間風) / 通常換気: 0.5回</p>
                             </div>
 
@@ -397,16 +451,16 @@
                             <div>
                                 <div class="flex justify-between mb-1">
                                     <label for="limitInput" class="text-xs font-semibold text-slate-700">V2H システム停止下限 (%)</label>
-                                    <span id="limitVal" class="text-xs font-bold text-blue-600">10 %</span>
+                                    <span id="limitVal" class="text-xs font-bold text-slate-900 font-mono">10 %</span>
                                 </div>
-                                <input type="range" id="limitInput" min="5" max="30" step="5" value="10" class="w-full h-2 bg-slate-200 rounded-sm appearance-none cursor-pointer">
+                                <input type="range" id="limitInput" min="5" max="30" step="5" value="10" class="w-full h-2 bg-slate-200 appearance-none cursor-pointer">
                                 <p id="limitNote" class="text-[11px] text-slate-500 mt-1">※標準基準: 10% (6.0kWh)</p>
                             </div>
 
                             <!-- Passive Solar Gain Selector -->
                             <div>
                                 <label for="passiveSolarSelect" class="block text-xs font-bold text-slate-700 mb-1">窓からの日射熱取得（パッシブソーラー）</label>
-                                <select id="passiveSolarSelect" class="w-full text-xs border border-slate-300 rounded-sm p-2 bg-slate-50 text-slate-700 font-medium">
+                                <select id="passiveSolarSelect" class="w-full text-xs border border-slate-300 p-2 bg-slate-50 text-slate-700 font-medium">
                                     <option value="0.35">標準：南向きLow-E窓（実効日射面積 0.35㎡）</option>
                                     <option value="0.60">大開口：日射取得重視（実効日射面積 0.60㎡）</option>
                                     <option value="0.00">なし：カーテン・断熱雨戸閉鎖（0.00㎡）</option>
@@ -416,14 +470,14 @@
                             <!-- Plot Range Selector -->
                             <div>
                                 <label for="plotRangeSelect" class="block text-xs font-bold text-slate-700 mb-1">グラフ描画期間</label>
-                                <select id="plotRangeSelect" class="w-full text-xs border border-slate-300 rounded-sm p-2 bg-slate-50 text-slate-700 font-medium">
+                                <select id="plotRangeSelect" class="w-full text-xs border border-slate-300 p-2 bg-slate-50 text-slate-700 font-medium">
                                     <option value="auto">標準表示（限界到達+48h / 最大30日間）</option>
                                     <option value="full">全期間を表示（開始日〜2月末日）</option>
                                 </select>
                             </div>
 
-                            <div class="bg-blue-50 rounded-sm p-3.5 border border-blue-100">
-                                <p class="text-[11px] text-blue-800 leading-relaxed">
+                            <div class="bg-slate-50 p-3 border border-slate-300">
+                                <p class="text-[11px] text-slate-700 leading-relaxed">
                                     <strong>物理パラメータ（面積連動）:</strong><br>
                                     <span id="survivalRoomSpec">・対象空間: 13㎡ (気積31.2㎥ / 熱損失44.7W/K / C_th 0.40kWh/K / 暖房上限1.2kW)</span><br>
                                     ・初期室温: 20.0℃ / 限界室温: 0.0℃<br>
@@ -439,73 +493,92 @@
             <!-- Right Column: Results & 2-Stage Charts -->
             <div id="surv-results-anchor" class="lg:col-span-2 space-y-5 md:space-y-6 scroll-mt-16">
 
-                <!-- Summary Card -->
-                <div class="bg-white rounded-sm border border-slate-300 p-6 md:p-8 text-center flex flex-col justify-center relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-blue-900"></div>
-                    <h3 class="text-slate-500 font-semibold mb-2">連続生存時間（限界室温 0℃ 到達まで）</h3>
-                    <div class="flex flex-wrap items-baseline justify-center gap-x-2">
-                        <span id="survivalTotalHours" class="text-5xl md:text-6xl font-bold text-slate-800 tracking-tight">--</span>
-                        <span class="text-xl font-bold text-slate-600">時間</span>
-                        <span class="text-lg font-semibold text-slate-400 ml-2">（</span>
-                        <span id="survivalDays" class="text-2xl font-bold text-blue-600">--</span>
-                        <span class="text-base font-bold text-slate-500">日 と</span>
-                        <span id="survivalHours" class="text-2xl font-bold text-blue-600">--</span>
-                        <span class="text-base font-bold text-slate-500">時間</span>
-                        <span class="text-lg font-semibold text-slate-400">）</span>
+                <!-- Summary Panel (Left-Aligned Instrumentation Layout) -->
+                <div class="pane">
+                    <div class="pane-head">
+                        <span class="text-xs font-bold text-slate-800">解析結果サマリ（限界室温 0.0℃ 到達まで）</span>
+                        <span class="text-[11px] font-mono text-slate-500">SURVIVAL OUTPUT</span>
                     </div>
-                    <div class="mt-3 flex flex-wrap justify-center gap-2 text-xs md:text-sm">
-                        <span id="batDeadTimeEl" class="px-3 py-1 bg-slate-100 text-slate-700 rounded-sm font-medium">バッテリー停止: --</span>
-                        <span id="roomDeadTimeEl" class="px-3 py-1 bg-red-50 text-red-700 rounded-sm font-semibold">限界室温(0℃)到達: --</span>
-                        <span id="minBatEl" class="px-3 py-1 bg-emerald-50 text-emerald-800 rounded-sm font-medium">最低バッテリー残量: --</span>
+                    <div class="grid grid-cols-1 md:grid-cols-12 border-b border-slate-200">
+                        <div class="md:col-span-5 p-4 md:border-r border-b md:border-b-0 border-slate-200 flex flex-col justify-center">
+                            <div class="text-[11px] font-semibold text-slate-500 mb-1">連続生存時間</div>
+                            <div class="flex items-baseline gap-1.5 tabular-nums">
+                                <span id="survivalTotalHours" class="text-4xl font-bold text-slate-900 tracking-tight font-mono">--</span>
+                                <span class="text-sm font-bold text-slate-600">時間</span>
+                            </div>
+                            <div class="mt-1 text-xs font-mono text-slate-700 tabular-nums">
+                                換算: <span id="survivalDays" class="font-bold text-slate-900">--</span> 日 <span id="survivalHours" class="font-bold text-slate-900">--</span> 時間
+                            </div>
+                        </div>
+                        <div class="md:col-span-7 divide-y divide-slate-200 text-xs tabular-nums">
+                            <div class="px-4 py-2.5 flex items-center justify-between gap-2">
+                                <span class="text-slate-500 font-medium">イベント 1</span>
+                                <span id="batDeadTimeEl" class="font-mono text-slate-800 font-semibold">バッテリー停止: --</span>
+                            </div>
+                            <div class="px-4 py-2.5 flex items-center justify-between gap-2">
+                                <span class="text-slate-500 font-medium">イベント 2</span>
+                                <span id="roomDeadTimeEl" class="font-mono text-red-800 font-semibold">限界室温(0℃)到達: --</span>
+                            </div>
+                            <div class="px-4 py-2.5 flex items-center justify-between gap-2">
+                                <span class="text-slate-500 font-medium">残量下限</span>
+                                <span id="minBatEl" class="font-mono text-slate-800 font-semibold">最低バッテリー残量: --</span>
+                            </div>
+                        </div>
                     </div>
-                    <p id="resultMessage" class="mt-3 text-sm font-medium px-4 py-1.5 bg-orange-50 text-orange-700 rounded-sm inline-block mx-auto">
-                        計算中...
-                    </p>
+                    <div class="px-4 py-2 bg-slate-50">
+                        <p id="resultMessage" class="text-xs font-semibold text-slate-700">
+                            計算中...
+                        </p>
+                    </div>
                 </div>
 
                 <!-- Upper Chart: EV Battery & Temperature -->
-                <div class="bg-white rounded-sm border border-slate-300 p-5">
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <h3 class="text-base md:text-lg font-bold text-slate-700">EVバッテリー残量と温度推移</h3>
+                <div class="pane">
+                    <div class="pane-head">
+                        <h3 class="text-xs sm:text-sm font-bold text-slate-800">図1. EVバッテリー残量と温度推移</h3>
                         <button type="button" onclick="SurvivalApp.exportChart('upperChart', 'battery_temp')"
-                            class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-sm border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 transition">
+                            class="shrink-0 text-[11px] font-semibold px-2.5 py-1 border border-slate-400 bg-white hover:bg-slate-100 text-slate-700">
                             PNG保存
                         </button>
                     </div>
-                    <div class="relative h-60 sm:h-72 w-full">
-                        <canvas id="upperChart"></canvas>
+                    <div class="p-3.5 sm:p-4">
+                        <div class="relative h-60 sm:h-72 w-full">
+                            <canvas id="upperChart"></canvas>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Lower Chart: Power Balance -->
-                <div class="bg-white rounded-sm border border-slate-300 p-5">
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <h3 class="text-base md:text-lg font-bold text-slate-700">電力バランス（消費電力と太陽光発電）</h3>
+                <div class="pane">
+                    <div class="pane-head">
+                        <h3 class="text-xs sm:text-sm font-bold text-slate-800">図2. 電力バランス（消費電力と太陽光発電）</h3>
                         <button type="button" onclick="SurvivalApp.exportChart('lowerChart', 'power_balance')"
-                            class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-sm border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 transition">
+                            class="shrink-0 text-[11px] font-semibold px-2.5 py-1 border border-slate-400 bg-white hover:bg-slate-100 text-slate-700">
                             PNG保存
                         </button>
                     </div>
-                    <div class="relative h-56 sm:h-64 w-full">
-                        <canvas id="lowerChart"></canvas>
+                    <div class="p-3.5 sm:p-4">
+                        <div class="relative h-56 sm:h-64 w-full">
+                            <canvas id="lowerChart"></canvas>
+                        </div>
                     </div>
                 </div>
 
                 <!-- 8-City Batch Comparison Card (On-Demand Fetch) -->
-                <div class="bg-white rounded-sm border border-slate-300 p-5">
+                <div class="pane p-5">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <div>
                             <h3 class="text-base md:text-lg font-bold text-slate-800">同一条件での北海道8都市 一括サバイバル比較</h3>
                             <p id="compareSubtitle" class="text-xs text-slate-500 mt-0.5">ボタンを押すと同年度の全8都市データを並列取得して横並び比較します（取得後はスライダー連動）</p>
                         </div>
                         <button id="runBatchCompareBtn" type="button"
-                            class="px-3.5 py-2 rounded-sm text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition whitespace-nowrap">
+                            class="px-3.5 py-2 text-xs font-bold bg-slate-800 hover:bg-slate-900 border border-slate-900 text-white transition whitespace-nowrap">
                             全8都市を一括比較する
                         </button>
                     </div>
                     <p class="text-[11px] text-slate-400 mb-1.5 md:hidden">← 表は横にスクロールできます →</p>
                     <div class="overflow-x-auto -mx-1 px-1">
-                        <table class="w-full text-xs md:text-sm text-right border-collapse">
+                        <table class="w-full text-xs md:text-sm text-right border-collapse border border-slate-300 data-table">
                             <thead>
                                 <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
                                     <th class="py-2 px-2.5 text-left font-bold sticky left-0 bg-slate-100 z-10">都市</th>
@@ -539,11 +612,11 @@
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                     <button type="button" onclick="scrollToSection('surv-controls-anchor')"
-                        class="px-3 py-1.5 rounded-sm text-xs font-bold bg-slate-100 active:bg-slate-200 text-slate-700 border border-slate-200">
+                        class="px-3 py-1.5 text-xs font-bold bg-slate-100 active:bg-slate-200 text-slate-700 border border-slate-200">
                         条件
                     </button>
                     <button type="button" onclick="scrollToSection('surv-results-anchor')"
-                        class="px-3 py-1.5 rounded-sm text-xs font-bold bg-blue-600 active:bg-blue-700 text-white">
+                        class="px-3 py-1.5 text-xs font-bold bg-slate-800 active:bg-slate-900 text-white">
                         結果・図
                     </button>
                 </div>
@@ -555,37 +628,40 @@
          VIEW 3: V2H経済性シミュレーション（冬期 / 夏期 切替）
     ========================================================= -->
     <section id="view-economy" class="view-section flex-1">
-        <!-- Economy Header with Season Switcher -->
-        <header id="eco-header" class="bg-slate-800 border-b-2 border-blue-800 text-white py-3.5 px-4 md:py-4 md:px-6 mb-4 md:mb-6">
-            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 md:gap-4">
-                <div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <h1 class="text-lg sm:text-xl md:text-2xl font-bold tracking-tight leading-snug">
-                            北海道8都市 V2H 経済性シミュレーション
-                        </h1>
-                        <span id="eco-season-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-sm bg-blue-800 text-white">
-                            冬期モデル
-                        </span>
+        <!-- Economy Header Toolbar -->
+        <header id="eco-header" class="bg-white border-b-2 border-slate-800 py-3 px-3 sm:px-4 mb-4">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
+                <div class="flex items-start gap-2.5">
+                    <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 bg-slate-800 text-white mt-0.5">M-02</span>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 tracking-tight leading-snug">
+                                V2H 経済性シミュレーション
+                            </h1>
+                            <span id="eco-season-badge" class="text-[11px] font-mono font-bold px-2 py-0.5 bg-slate-800 text-white">
+                                冬期モデル
+                            </span>
+                        </div>
+                        <p id="eco-header-sub" class="text-[11px] text-slate-500 mt-0.5">
+                            寒冷地最適化制御（時間帯別固定料金・損益分岐放電・積雪＆暖房モデル・物理自己診断付き）
+                        </p>
                     </div>
-                    <p id="eco-header-sub" class="text-[11px] sm:text-xs text-slate-300 mt-0.5">
-                        寒冷地最適化制御（時間帯別固定料金・損益分岐放電・積雪＆暖房モデル・物理自己診断付き）
-                    </p>
                 </div>
 
-                <!-- Prominent Winter / Summer Toggle -->
+                <!-- Winter / Summer Segmented Control -->
                 <div class="flex items-center gap-2 w-full sm:w-auto">
-                    <div class="grid grid-cols-2 sm:inline-flex w-full sm:w-auto bg-slate-900/70 p-1 rounded-sm border border-white/15">
+                    <div class="grid grid-cols-2 sm:inline-flex w-full sm:w-auto border border-slate-400 bg-slate-100">
                         <button id="eco-btn-winter" type="button"
-                            class="px-3 sm:px-4 py-2 rounded-sm text-xs md:text-sm font-bold transition bg-blue-800 text-white text-center">
-                            冬期用 (12〜2月)
+                            class="px-3.5 py-1.5 text-xs font-bold bg-slate-800 text-white border-r border-slate-400">
+                            冬期 (12–2月)
                         </button>
                         <button id="eco-btn-summer" type="button"
-                            class="px-3 sm:px-4 py-2 rounded-sm text-xs md:text-sm font-bold transition text-slate-300 hover:text-white text-center">
-                            夏期用 (6〜8月)
+                            class="px-3.5 py-1.5 text-xs font-medium bg-white text-slate-700 hover:bg-slate-100">
+                            夏期 (6–8月)
                         </button>
                     </div>
-                    <button type="button" onclick="AppRouter.navigate('home')" class="hidden sm:inline-flex text-xs bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-sm font-semibold transition whitespace-nowrap">
-                        ← 選択画面へ
+                    <button type="button" onclick="AppRouter.navigate('home')" class="hidden sm:inline-flex text-xs bg-white hover:bg-slate-100 text-slate-800 border border-slate-400 px-3 py-1.5 font-semibold whitespace-nowrap">
+                        モジュール一覧へ
                     </button>
                 </div>
             </div>
@@ -595,18 +671,18 @@
 
             <!-- Left Sidebar: Controls (4 cols) -->
             <div id="eco-controls-anchor" class="lg:col-span-4 space-y-5 scroll-mt-16">
-                <div class="bg-white rounded-sm border border-slate-300 p-4 sm:p-5 md:p-6">
+                <div class="pane p-4 sm:p-5 md:p-6">
 
                     <!-- Weather Data Source Card -->
                     <div class="mb-5 pb-4 border-b border-slate-200">
                         <div class="flex items-center justify-between mb-2">
                             <label class="text-sm font-bold text-slate-800">気象データソース</label>
-                            <span id="eco-data-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">内蔵実測データ</span>
+                            <span id="eco-data-badge" class="text-[11px] font-bold px-2 py-0.5 bg-emerald-100 text-emerald-800">内蔵実測データ</span>
                         </div>
 
                         <!-- Built-in City & Year Selectors (Shared for Winter & Summer) -->
                         <div class="grid grid-cols-2 gap-2 mb-2.5">
-                            <select id="eco-city-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 rounded-sm px-2.5 py-2 bg-slate-50 text-slate-800">
+                            <select id="eco-city-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 px-2.5 py-2 bg-slate-50 text-slate-800">
                                 <option value="kushiro">釧路</option>
                                 <option value="sapporo">札幌</option>
                                 <option value="asahikawa">旭川</option>
@@ -616,7 +692,7 @@
                                 <option value="tomakomai">苫小牧</option>
                                 <option value="hakodate">函館</option>
                             </select>
-                            <select id="eco-year-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 rounded-sm px-2.5 py-2 bg-slate-50 text-slate-800">
+                            <select id="eco-year-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 px-2.5 py-2 bg-slate-50 text-slate-800">
                                 <option value="2025">2025年冬 (実測)</option>
                                 <option value="2024">2024年冬 (実測)</option>
                                 <option value="2023">2023年冬 (実測)</option>
@@ -626,18 +702,18 @@
                             </select>
                         </div>
 
-                        <div class="bg-emerald-50/80 border border-emerald-200 rounded-sm p-3">
+                        <div class="bg-slate-50 border border-slate-300 p-3">
                             <p id="eco-data-status" class="text-xs text-emerald-800 font-bold leading-snug">
                                 読込中...
                             </p>
                         </div>
-                        <p id="eco-data-warn" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-sm p-2 mt-2"></p>
+                        <p id="eco-data-warn" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 p-2 mt-2"></p>
                     </div>
 
                     <!-- Basic Settings Header -->
                     <div class="flex items-center justify-between mb-4 border-b pb-2">
                         <h2 class="text-base font-bold">基本設定</h2>
-                        <button id="eco-reset-btn" type="button" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded font-semibold transition">
+                        <button id="eco-reset-btn" type="button" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 font-semibold transition">
                             初期値に戻す
                         </button>
                     </div>
@@ -647,31 +723,31 @@
                         <div>
                             <div class="flex justify-between mb-1">
                                 <label for="eco-pv-cap" class="text-sm font-semibold text-slate-700">太陽光パネル容量 (kW)</label>
-                                <span id="eco-pv-cap-val" class="text-sm font-bold text-blue-600">5.0 kW</span>
+                                <span id="eco-pv-cap-val" class="text-sm font-bold text-slate-900 font-mono">5.0 kW</span>
                             </div>
-                            <input type="range" id="eco-pv-cap" min="0" max="12" step="0.5" value="5.0" class="w-full h-2 bg-slate-200 rounded-sm appearance-none cursor-pointer">
+                            <input type="range" id="eco-pv-cap" min="0" max="12" step="0.5" value="5.0" class="w-full h-2 bg-slate-200 appearance-none cursor-pointer">
                         </div>
 
                         <div>
                             <div class="flex justify-between mb-1">
                                 <label for="eco-batt-max" class="text-sm font-semibold text-slate-700">EVバッテリー定格容量 (kWh)</label>
-                                <span id="eco-batt-max-val" class="text-sm font-bold text-blue-600">60 kWh</span>
+                                <span id="eco-batt-max-val" class="text-sm font-bold text-slate-900 font-mono">60 kWh</span>
                             </div>
-                            <input type="range" id="eco-batt-max" min="20" max="100" step="5" value="60" class="w-full h-2 bg-slate-200 rounded-sm appearance-none cursor-pointer">
+                            <input type="range" id="eco-batt-max" min="20" max="100" step="5" value="60" class="w-full h-2 bg-slate-200 appearance-none cursor-pointer">
                         </div>
 
                         <div>
                             <div class="flex justify-between mb-1">
                                 <label id="eco-target-temp-label" for="eco-target-temp" class="text-sm font-semibold text-slate-700">目標室温 (℃)</label>
-                                <span id="eco-target-temp-val" class="text-sm font-bold text-blue-600">20.0 ℃</span>
+                                <span id="eco-target-temp-val" class="text-sm font-bold text-slate-900 font-mono">20.0 ℃</span>
                             </div>
-                            <input type="range" id="eco-target-temp" min="16" max="30" step="0.5" value="20.0" class="w-full h-2 bg-slate-200 rounded-sm appearance-none cursor-pointer">
+                            <input type="range" id="eco-target-temp" min="16" max="30" step="0.5" value="20.0" class="w-full h-2 bg-slate-200 appearance-none cursor-pointer">
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
                             <div>
                                 <label for="eco-household-select" class="block text-xs font-bold text-slate-700 mb-1">世帯構成（生活電力）</label>
-                                <select id="eco-household-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 rounded-sm px-2 py-2 bg-slate-50 text-slate-800">
+                                <select id="eco-household-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 px-2 py-2 bg-slate-50 text-slate-800">
                                     <option value="family4">4人世帯 (標準 ×1.00)</option>
                                     <option value="couple2">2人世帯 (×0.85)</option>
                                     <option value="single1">単身世帯 (×0.60)</option>
@@ -679,7 +755,7 @@
                             </div>
                             <div>
                                 <label for="eco-ev-schedule-select" class="block text-xs font-bold text-slate-700 mb-1">平日EV在宅パターン</label>
-                                <select id="eco-ev-schedule-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 rounded-sm px-2 py-2 bg-slate-50 text-slate-800">
+                                <select id="eco-ev-schedule-select" class="w-full min-w-0 text-xs font-bold border border-slate-300 px-2 py-2 bg-slate-50 text-slate-800">
                                     <option value="commute">通勤 (8-18時不在 / 7kWh)</option>
                                     <option value="short_out">短時間外出 (10-15時不在 / 4kWh)</option>
                                     <option value="wfh">在宅ワーク (終日在宅 / 0kWh)</option>
@@ -690,7 +766,7 @@
 
                     <!-- Advanced Settings Accordion -->
                     <details class="mt-5 pt-4 border-t border-slate-200 group">
-                        <summary class="flex items-center justify-between cursor-pointer list-none text-xs font-bold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-sm px-3.5 py-2.5 transition select-none">
+                        <summary class="flex items-center justify-between cursor-pointer list-none text-xs font-bold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 px-3.5 py-2.5 transition select-none">
                             <span>詳細設定を開く（料金単価・夜間充電目標・COPなど）</span>
                             <span class="text-slate-400 transition-transform duration-200 group-open:rotate-180">▼</span>
                         </summary>
@@ -703,22 +779,22 @@
                                     <div>
                                         <label for="eco-price-night" class="block text-xs font-semibold text-slate-700 mb-1">夜間 (22-8時)</label>
                                         <input type="number" id="eco-price-night" value="29.52" step="0.01" min="0" max="500"
-                                            class="w-full text-sm font-bold border border-slate-300 rounded-sm px-2.5 py-1.5 bg-slate-50">
+                                            class="w-full text-sm font-bold border border-slate-300 px-2.5 py-1.5 bg-slate-50">
                                     </div>
                                     <div>
                                         <label for="eco-price-day" class="block text-xs font-semibold text-slate-700 mb-1">昼間 (8-16時)</label>
                                         <input type="number" id="eco-price-day" value="38.30" step="0.01" min="0" max="500"
-                                            class="w-full text-sm font-bold border border-slate-300 rounded-sm px-2.5 py-1.5 bg-slate-50">
+                                            class="w-full text-sm font-bold border border-slate-300 px-2.5 py-1.5 bg-slate-50">
                                     </div>
                                     <div>
                                         <label for="eco-price-peak" class="block text-xs font-semibold text-slate-700 mb-1">夕方 (16-22時)</label>
                                         <input type="number" id="eco-price-peak" value="38.30" step="0.01" min="0" max="500"
-                                            class="w-full text-sm font-bold border border-slate-300 rounded-sm px-2.5 py-1.5 bg-slate-50">
+                                            class="w-full text-sm font-bold border border-slate-300 px-2.5 py-1.5 bg-slate-50">
                                     </div>
                                     <div>
                                         <label for="eco-price-sell" class="block text-xs font-semibold text-slate-700 mb-1">売電単価 (卒FIT)</label>
                                         <input type="number" id="eco-price-sell" value="8" step="0.1" min="0" max="500"
-                                            class="w-full text-sm font-bold border border-slate-300 rounded-sm px-2.5 py-1.5 bg-slate-50">
+                                            class="w-full text-sm font-bold border border-slate-300 px-2.5 py-1.5 bg-slate-50">
                                     </div>
                                 </div>
                             </div>
@@ -730,25 +806,25 @@
                                 <div>
                                     <div class="flex justify-between mb-1">
                                         <label for="eco-min-res" class="text-xs font-semibold text-slate-700">備蓄・放電下限残量 (kWh)</label>
-                                        <span id="eco-min-res-val" class="text-xs font-bold text-blue-600">15 kWh</span>
+                                        <span id="eco-min-res-val" class="text-xs font-bold text-slate-900 font-mono">15 kWh</span>
                                     </div>
-                                    <input type="range" id="eco-min-res" min="5" max="35" step="1" value="15" class="w-full h-2 bg-slate-200 rounded-sm appearance-none cursor-pointer">
+                                    <input type="range" id="eco-min-res" min="5" max="35" step="1" value="15" class="w-full h-2 bg-slate-200 appearance-none cursor-pointer">
                                 </div>
 
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
                                         <div class="flex justify-between mb-1">
                                             <label for="eco-night-wkday" class="text-xs font-semibold text-slate-700">夜間目標(平日)</label>
-                                            <span id="eco-night-wkday-val" class="text-xs font-bold text-blue-600">95%</span>
+                                            <span id="eco-night-wkday-val" class="text-xs font-bold text-slate-900 font-mono">95%</span>
                                         </div>
-                                        <input type="range" id="eco-night-wkday" min="40" max="100" step="5" value="95" class="w-full h-2 bg-slate-200 rounded-sm appearance-none cursor-pointer">
+                                        <input type="range" id="eco-night-wkday" min="40" max="100" step="5" value="95" class="w-full h-2 bg-slate-200 appearance-none cursor-pointer">
                                     </div>
                                     <div>
                                         <div class="flex justify-between mb-1">
                                             <label for="eco-night-wkend" class="text-xs font-semibold text-slate-700">夜間目標(休日)</label>
-                                            <span id="eco-night-wkend-val" class="text-xs font-bold text-blue-600">75%</span>
+                                            <span id="eco-night-wkend-val" class="text-xs font-bold text-slate-900 font-mono">75%</span>
                                         </div>
-                                        <input type="range" id="eco-night-wkend" min="40" max="100" step="5" value="75" class="w-full h-2 bg-slate-200 rounded-sm appearance-none cursor-pointer">
+                                        <input type="range" id="eco-night-wkend" min="40" max="100" step="5" value="75" class="w-full h-2 bg-slate-200 appearance-none cursor-pointer">
                                     </div>
                                 </div>
 
@@ -761,12 +837,12 @@
                                 <div>
                                     <div class="flex justify-between mb-1">
                                         <label id="eco-base-cop-label" for="eco-base-cop" class="text-xs font-semibold text-slate-700">基準暖房COP (外気7℃定格)</label>
-                                        <span id="eco-base-cop-val" class="text-xs font-bold text-blue-600">3.0</span>
+                                        <span id="eco-base-cop-val" class="text-xs font-bold text-slate-900 font-mono">3.0</span>
                                     </div>
-                                    <input type="range" id="eco-base-cop" min="1.5" max="6.0" step="0.1" value="3.0" class="w-full h-2 bg-slate-200 rounded-sm appearance-none cursor-pointer">
+                                    <input type="range" id="eco-base-cop" min="1.5" max="6.0" step="0.1" value="3.0" class="w-full h-2 bg-slate-200 appearance-none cursor-pointer">
                                 </div>
 
-                                <div class="bg-slate-50 rounded-sm p-3 border border-slate-200 text-[11px] text-slate-600 leading-relaxed" id="eco-fixed-specs">
+                                <div class="bg-slate-50 p-3 border border-slate-200 text-[11px] text-slate-600 leading-relaxed" id="eco-fixed-specs">
                                     <strong>固定物理仕様:</strong> UA=0.46 / 外皮280㎡ / 気積300㎥ / 換気0.5回/h / C_th=1.26 kWh/K / 自動節電(就寝23-6時・平日8-18時: 16.0℃) / 生活電力(空調・給湯除) 平日9.0・休日11.0kWh/日 / 初期SOC=45kWh / 充放電最大6kW / 基準効率92% / 待機0.04kW・充電動作補機0.14kW(なし/あり共通、V2H動作中計0.18kW) / 損益分岐放電制御(常時有効・+1円) / 平日外出8-18時(7kWh)・休日11-15時(6kWh)
                                 </div>
                             </div>
@@ -775,15 +851,15 @@
                 </div>
 
                 <!-- Debug Self-Check Panel (Collapsible) -->
-                <details class="bg-white rounded-sm border border-slate-300 p-4 md:p-5 group">
+                <details class="pane p-4 md:p-5 group">
                     <summary class="flex items-center justify-between cursor-pointer list-none select-none">
                         <div class="flex items-center gap-2">
                             <span class="text-sm font-bold text-slate-800">物理収支・自己診断</span>
-                            <span id="eco-debug-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-sm bg-emerald-100 text-emerald-800">検証中...</span>
+                            <span id="eco-debug-badge" class="text-xs font-bold px-2.5 py-0.5 bg-emerald-100 text-emerald-800">検証中...</span>
                         </div>
                         <span class="text-xs text-slate-400 transition-transform duration-200 group-open:rotate-180">▼</span>
                     </summary>
-                    <div id="eco-debug-body" class="mt-3 space-y-1.5 text-xs font-mono text-slate-600 bg-slate-50 p-3 rounded-sm border border-slate-100">
+                    <div id="eco-debug-body" class="mt-3 space-y-1.5 text-xs font-mono text-slate-600 bg-slate-50 p-3 border border-slate-100">
                         計算中...
                     </div>
                 </details>
@@ -792,171 +868,187 @@
             <!-- Right Area: KPI Summary, Breakdown, & 3-Chart Dashboard (8 cols) -->
             <div id="eco-results-anchor" class="lg:col-span-8 space-y-5 md:space-y-6 scroll-mt-16">
 
-                <!-- Top KPI Banner -->
-                <div class="bg-white rounded-sm border border-slate-300 p-5 md:p-6 relative overflow-hidden">
-                    <div id="eco-kpi-bar" class="absolute top-0 left-0 w-full h-1 bg-blue-900"></div>
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <!-- Top KPI Summary Pane -->
+                <div class="pane">
+                    <div id="eco-kpi-bar" class="h-0.5 w-full bg-slate-800"></div>
+                    <div class="pane-head flex-wrap">
                         <div>
-                            <h2 id="eco-result-title" class="text-base md:text-lg font-extrabold text-slate-900">
+                            <h2 id="eco-result-title" class="text-xs sm:text-sm font-bold text-slate-900">
                                 北海道8都市 V2H 経済性シミュレーション結果
                             </h2>
-                            <p id="eco-period-info" class="text-xs text-slate-500 mt-0.5">対象期間: --</p>
+                            <p id="eco-period-info" class="text-[11px] font-mono text-slate-500 mt-0.5">対象期間: --</p>
                         </div>
-                        <div id="eco-temp-stats" class="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-sm">
+                        <div id="eco-temp-stats" class="text-[11px] font-mono font-semibold bg-white border border-slate-300 text-slate-700 px-2.5 py-1">
                             外気温: --
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                        <div class="p-3.5 rounded-sm bg-slate-50 border border-slate-300 border-l-4 border-l-slate-500">
-                            <div class="text-[11px] font-semibold text-slate-600">V2Hなし（普通の家）</div>
-                            <div id="eco-kpi-base" class="text-xl md:text-2xl font-bold text-slate-900 mt-1 tabular-nums">-- 円</div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 border-b border-slate-300">
+                        <div class="p-3.5 border-r border-b md:border-b-0 border-slate-200 bg-white">
+                            <div class="text-[11px] font-semibold text-slate-500">V2Hなし（普通の家）</div>
+                            <div id="eco-kpi-base" class="text-lg md:text-xl font-bold font-mono text-slate-900 mt-1 tabular-nums">-- 円</div>
                             <div id="eco-kpi-base-sub" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">3ヶ月総電気代</div>
                         </div>
-                        <div class="p-3.5 rounded-sm bg-slate-50 border border-slate-300 border-l-4 border-l-slate-700">
-                            <div class="text-[11px] font-semibold text-slate-600">V2Hあり（表面 / 補正後）</div>
-                            <div id="eco-kpi-v2h" class="text-xl md:text-2xl font-bold text-slate-900 mt-1 tabular-nums">-- 円</div>
+                        <div class="p-3.5 md:border-r border-b md:border-b-0 border-slate-200 bg-white">
+                            <div class="text-[11px] font-semibold text-slate-500">V2Hあり（補正後）</div>
+                            <div id="eco-kpi-v2h" class="text-lg md:text-xl font-bold font-mono text-slate-900 mt-1 tabular-nums">-- 円</div>
                             <div id="eco-kpi-v2h-sub" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">SOC清算: --</div>
                         </div>
-                        <div id="eco-kpi-saving-card" class="p-3.5 rounded-sm bg-white border border-slate-300 border-l-4 border-l-emerald-700">
-                            <div id="eco-kpi-saving-title" class="text-[11px] font-semibold text-slate-700">実質節約金額 (SOC補正後)</div>
-                            <div id="eco-kpi-saving" class="text-xl md:text-2xl font-bold text-emerald-800 mt-1 tabular-nums">-- 円</div>
-                            <div id="eco-kpi-rate" class="text-xs font-semibold text-emerald-700 mt-0.5 tabular-nums">--% 削減</div>
+                        <div id="eco-kpi-saving-card" class="p-3.5 border-r border-slate-200 bg-slate-50">
+                            <div id="eco-kpi-saving-title" class="text-[11px] font-semibold text-slate-600">実質節約金額 (SOC補正後)</div>
+                            <div id="eco-kpi-saving" class="text-lg md:text-xl font-bold font-mono text-emerald-800 mt-1 tabular-nums">-- 円</div>
+                            <div id="eco-kpi-rate" class="text-[11px] font-semibold text-emerald-700 mt-0.5 tabular-nums">--% 削減</div>
                         </div>
-                        <div class="p-3.5 rounded-sm bg-white border border-slate-300 border-l-4 border-l-amber-600">
-                            <div class="text-[11px] font-semibold text-slate-700">PV自家消費率</div>
-                            <div id="eco-kpi-selfcons" class="text-xl md:text-2xl font-bold text-slate-900 mt-1 tabular-nums">--%</div>
+                        <div class="p-3.5 bg-white">
+                            <div class="text-[11px] font-semibold text-slate-500">PV自家消費率</div>
+                            <div id="eco-kpi-selfcons" class="text-lg md:text-xl font-bold font-mono text-slate-900 mt-1 tabular-nums">--%</div>
                             <div id="eco-kpi-selfcons-sub" class="text-[11px] text-slate-600 mt-0.5 tabular-nums">なし --% → あり --%</div>
                         </div>
                     </div>
 
-                    <!-- Secondary Metrics Row -->
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3 text-xs">
-                        <div class="bg-slate-50 rounded-sm px-3 py-2 border border-slate-100">
+                    <!-- Secondary Metrics Strip -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 bg-slate-50 text-xs tabular-nums">
+                        <div class="px-3.5 py-2 border-r border-b sm:border-b-0 border-slate-200">
                             <span class="text-slate-500 block text-[11px]" id="eco-metric-hvac-label">暖房負荷 / 総需要</span>
-                            <strong id="eco-metric-hvac" class="text-slate-800">--</strong>
+                            <strong id="eco-metric-hvac" class="font-mono text-slate-800">--</strong>
                         </div>
-                        <div class="bg-slate-50 rounded-sm px-3 py-2 border border-slate-100">
+                        <div class="px-3.5 py-2 sm:border-r border-b sm:border-b-0 border-slate-200">
                             <span class="text-slate-500 block text-[11px]">PV余剰→EV充電</span>
-                            <strong id="eco-metric-pvchg" class="text-slate-800">--</strong>
+                            <strong id="eco-metric-pvchg" class="font-mono text-slate-800">--</strong>
                         </div>
-                        <div class="bg-slate-50 rounded-sm px-3 py-2 border border-slate-100">
+                        <div class="px-3.5 py-2 border-r border-slate-200">
                             <span class="text-slate-500 block text-[11px]">V2H放電 / 等価サイクル</span>
-                            <strong id="eco-metric-cycles" class="text-slate-800">--</strong>
+                            <strong id="eco-metric-cycles" class="font-mono text-slate-800">--</strong>
                         </div>
-                        <div class="bg-slate-50 rounded-sm px-3 py-2 border border-slate-100">
+                        <div class="px-3.5 py-2">
                             <span class="text-slate-500 block text-[11px]" title="6kW充電・1.5kW放電時に動作補機電力を含めた代表実効往復効率">平均効率（片道 / 実効往復*）</span>
-                            <strong id="eco-metric-eff" class="text-slate-800">--</strong>
+                            <strong id="eco-metric-eff" class="font-mono text-slate-800">--</strong>
                         </div>
                     </div>
                 </div>
 
-                <!-- Initial Cost & Payback Period Estimation Card -->
-                <div class="bg-white rounded-sm border border-slate-300 p-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <!-- Initial Cost & Payback Period Estimation Pane (Tabular Layout, No 3-Col Cards) -->
+                <div class="pane">
+                    <div class="pane-head flex-wrap">
                         <div>
-                            <h3 class="text-sm md:text-base font-bold text-slate-800">初期費用・単純回収年数（通年換算推計）</h3>
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-800">初期費用・単純回収年数（通年換算推計）</h3>
                             <p id="eco-payback-note" class="text-[11px] text-slate-500 mt-0.5">
                                 冬期・夏期の実測3ヶ月節約額から中間期6ヶ月を平均補間し、年間節約額を (冬+夏)×2 で推計しています
                             </p>
                         </div>
-                        <span id="eco-payback-mode-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-sm bg-slate-100 text-slate-700">
+                        <span id="eco-payback-mode-badge" class="text-[11px] font-mono font-bold px-2 py-0.5 border border-slate-300 bg-white text-slate-700">
                             計算中...
                         </span>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                    <div class="grid grid-cols-1 md:grid-cols-12">
                         <!-- Initial Cost Slider -->
-                        <div class="md:col-span-5 bg-slate-50 rounded-sm p-3.5 border border-slate-200">
-                            <div class="flex justify-between items-baseline mb-1.5">
+                        <div class="md:col-span-5 p-4 md:border-r border-b md:border-b-0 border-slate-200 bg-slate-50 flex flex-col justify-center">
+                            <div class="flex justify-between items-baseline mb-2">
                                 <label for="eco-init-cost" class="text-xs font-bold text-slate-700">V2H初期費用（機器＋工事費）</label>
-                                <span id="eco-init-cost-val" class="text-sm font-bold text-slate-900">120 万円</span>
+                                <span id="eco-init-cost-val" class="text-sm font-mono font-bold text-slate-900">120 万円</span>
                             </div>
-                            <input type="range" id="eco-init-cost" min="40" max="200" step="10" value="120" class="w-full h-2 bg-slate-200 rounded-sm appearance-none cursor-pointer">
-                            <p class="text-[11px] text-slate-500 mt-1.5">※目安: 本体＋工事費 100〜150万円（補助金活用時は40〜80万円程度）</p>
+                            <input type="range" id="eco-init-cost" min="40" max="200" step="10" value="120" class="w-full cursor-pointer">
+                            <p class="text-[11px] text-slate-500 mt-2">目安: 本体＋工事費 100〜150万円（補助金活用時は40〜80万円程度）</p>
                         </div>
 
-                        <!-- Seasonal & Annual Payback KPIs -->
-                        <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                            <div class="p-3 rounded-sm bg-slate-50 border border-slate-200">
-                                <div class="text-[11px] font-semibold text-slate-500">冬3ヶ月 / 夏3ヶ月</div>
-                                <div id="eco-payback-seasons" class="text-xs md:text-sm font-extrabold text-slate-800 mt-1 leading-snug">-- / --</div>
-                                <div class="text-[10px] text-slate-400 mt-0.5">各季実質節約額</div>
-                            </div>
-                            <div class="p-3 rounded-sm bg-white border border-slate-300 border-l-4 border-l-emerald-700">
-                                <div class="text-[11px] font-semibold text-slate-600">年間節約額（推計）</div>
-                                <div id="eco-payback-annual" class="text-base md:text-lg font-bold text-emerald-800 mt-1 tabular-nums">-- 円</div>
-                                <div id="eco-payback-annual-sub" class="text-[10px] text-slate-500 mt-0.5">通年換算</div>
-                            </div>
-                            <div class="p-3 rounded-sm bg-white border border-slate-300 border-l-4 border-l-blue-900">
-                                <div class="text-[11px] font-semibold text-slate-600">単純回収年数</div>
-                                <div id="eco-payback-years" class="text-base md:text-lg font-bold text-slate-900 mt-1 tabular-nums">-- 年</div>
-                                <div id="eco-payback-years-sub" class="text-[10px] text-slate-500 mt-0.5">初期費用 ÷ 年節約額</div>
-                            </div>
+                        <!-- Payback Summary Table -->
+                        <div class="md:col-span-7 bg-white">
+                            <table class="w-full text-xs border-collapse tabular-nums">
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr>
+                                        <th class="py-2.5 px-3.5 text-left font-semibold text-slate-600 bg-slate-50/70 w-40 border-r border-slate-200">
+                                            冬3ヶ月 / 夏3ヶ月
+                                            <span class="block text-[10px] font-normal text-slate-400">各季実質節約額</span>
+                                        </th>
+                                        <td class="py-2.5 px-3.5 text-right font-mono font-bold text-slate-900">
+                                            <div id="eco-payback-seasons">-- / --</div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th class="py-2.5 px-3.5 text-left font-semibold text-slate-600 bg-slate-50/70 border-r border-slate-200">
+                                            年間節約額（推計）
+                                            <span id="eco-payback-annual-sub" class="block text-[10px] font-normal text-slate-400">通年換算</span>
+                                        </th>
+                                        <td class="py-2.5 px-3.5 text-right font-mono">
+                                            <div id="eco-payback-annual" class="text-sm font-bold text-emerald-800">-- 円</div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th class="py-2.5 px-3.5 text-left font-semibold text-slate-600 bg-slate-50/70 border-r border-slate-200">
+                                            単純回収年数
+                                            <span id="eco-payback-years-sub" class="block text-[10px] font-normal text-slate-400">初期費用 ÷ 年節約額</span>
+                                        </th>
+                                        <td class="py-2.5 px-3.5 text-right font-mono">
+                                            <div id="eco-payback-years" class="text-sm font-bold text-slate-900">-- 年</div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
 
                 <!-- 1-Week Window Selector for Time-Series Charts -->
-                <div class="bg-white rounded-sm border border-slate-300 p-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
+                <div class="pane p-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="text-sm font-bold text-slate-800">時系列グラフ表示期間（1週間）</span>
-                        <span id="eco-week-label" class="text-xs font-semibold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-sm">--</span>
+                        <span id="eco-week-label" class="text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-300 font-mono px-2.5 py-1">--</span>
                     </div>
                     <div class="flex items-center gap-2 w-full sm:flex-1 sm:max-w-xs">
                         <span class="text-xs text-slate-500 whitespace-nowrap">開始日:</span>
-                        <input type="range" id="eco-week-start" min="0" max="83" step="1" value="0" class="w-full h-2 bg-slate-200 rounded-sm appearance-none cursor-pointer">
-                        <button id="eco-week-reset" type="button" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-1 rounded font-semibold whitespace-nowrap">
+                        <input type="range" id="eco-week-start" min="0" max="83" step="1" value="0" class="w-full h-2 bg-slate-200 appearance-none cursor-pointer">
+                        <button id="eco-week-reset" type="button" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-1 font-semibold whitespace-nowrap">
                             第1週
                         </button>
                     </div>
                 </div>
 
                 <!-- Integrated 3-Chart Dashboard (Top 2 + Bottom Wide) -->
-                <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
-                    <div class="bg-white rounded-sm border border-slate-300 p-4 flex flex-col justify-between">
-                        <div class="flex items-start justify-between gap-2 mb-2">
-                            <h3 class="text-sm font-bold text-slate-800">① EVバッテリー運用と実効充電上限・外気温（1週間）</h3>
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                    <div class="pane flex flex-col">
+                        <div class="pane-head">
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-800">図1. EVバッテリー運用と実効充電上限・外気温（1週間）</h3>
                             <button type="button" onclick="EconomyApp.exportChart('ecoChartSoc', 'soc_temp')"
-                                class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-sm border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 transition">
+                                class="shrink-0 text-[11px] font-semibold px-2.5 py-1 border border-slate-400 bg-white hover:bg-slate-100 text-slate-700">
                                 PNG保存
                             </button>
                         </div>
-                        <div class="relative h-64 sm:h-72 w-full"><canvas id="ecoChartSoc"></canvas></div>
+                        <div class="p-3.5"><div class="relative h-64 sm:h-72 w-full"><canvas id="ecoChartSoc"></canvas></div></div>
                     </div>
 
-                    <div class="bg-white rounded-sm border border-slate-300 p-4 flex flex-col justify-between">
-                        <div class="flex items-start justify-between gap-2 mb-2">
-                            <h3 class="text-sm font-bold text-slate-800">② 1週間のエネルギー収支（需要・PV・V2H充放電）</h3>
+                    <div class="pane flex flex-col">
+                        <div class="pane-head">
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-800">図2. 1週間のエネルギー収支（需要・PV・V2H充放電）</h3>
                             <button type="button" onclick="EconomyApp.exportChart('ecoChartBalance', 'energy_balance')"
-                                class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-sm border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 transition">
+                                class="shrink-0 text-[11px] font-semibold px-2.5 py-1 border border-slate-400 bg-white hover:bg-slate-100 text-slate-700">
                                 PNG保存
                             </button>
                         </div>
-                        <div class="relative h-64 sm:h-72 w-full"><canvas id="ecoChartBalance"></canvas></div>
+                        <div class="p-3.5"><div class="relative h-64 sm:h-72 w-full"><canvas id="ecoChartBalance"></canvas></div></div>
                     </div>
 
-                    <div class="bg-white rounded-sm border border-slate-300 p-4 xl:col-span-2">
-                        <div class="flex items-start justify-between gap-2 mb-2">
-                            <h3 id="eco-breakdown-chart-title" class="text-sm font-bold text-slate-800">③ 3ヶ月の時間帯別コスト内訳比較（全項目合算＝実質合計）</h3>
+                    <div class="pane xl:col-span-2">
+                        <div class="pane-head">
+                            <h3 id="eco-breakdown-chart-title" class="text-xs sm:text-sm font-bold text-slate-800">図3. 3ヶ月の時間帯別コスト内訳比較（全項目合算＝実質合計）</h3>
                             <button type="button" onclick="EconomyApp.exportChart('ecoChartBreakdown', 'cost_breakdown')"
-                                class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-sm border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 transition">
+                                class="shrink-0 text-[11px] font-semibold px-2.5 py-1 border border-slate-400 bg-white hover:bg-slate-100 text-slate-700">
                                 PNG保存
                             </button>
                         </div>
-                        <div class="relative h-64 sm:h-72 w-full"><canvas id="ecoChartBreakdown"></canvas></div>
+                        <div class="p-3.5"><div class="relative h-64 sm:h-72 w-full"><canvas id="ecoChartBreakdown"></canvas></div></div>
                     </div>
                 </div>
 
                 <!-- Detailed Breakdown Table -->
-                <div class="bg-white rounded-sm border border-slate-300 p-4 sm:p-5">
+                <div class="pane p-4 sm:p-5">
                     <div class="flex flex-wrap items-center justify-between gap-1 mb-2.5">
                         <h3 class="text-sm md:text-base font-bold text-slate-800">時間帯別 買電量・電気代の詳細内訳（3ヶ月累計）</h3>
                         <span id="eco-standby-note" class="text-xs text-slate-500">待機電力ロス: --</span>
                     </div>
                     <p class="text-[11px] text-slate-400 mb-1.5 md:hidden">← 表は横にスクロールできます →</p>
                     <div class="overflow-x-auto -mx-1 px-1">
-                    <table class="w-full text-xs md:text-sm text-right border-collapse">
+                    <table class="w-full text-xs md:text-sm text-right border-collapse border border-slate-300 data-table">
                         <thead>
                             <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
                                 <th class="py-2.5 px-3 text-left font-bold sticky left-0 bg-slate-100 z-10 whitespace-nowrap">項目</th>
@@ -974,20 +1066,20 @@
                 </div>
 
                 <!-- 8-City Batch Comparison Card (Economy On-Demand Fetch) -->
-                <div class="bg-white rounded-sm border border-slate-300 p-5">
+                <div class="pane p-5">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <div>
                             <h3 class="text-sm md:text-base font-bold text-slate-800">同一条件での北海道8都市 一括経済性比較</h3>
                             <p id="eco-compare-subtitle" class="text-xs text-slate-500 mt-0.5">ボタンを押すと同年度の全8都市データを並列取得して横並び比較します（取得後はスライダー連動）</p>
                         </div>
                         <button id="eco-run-batch-compare-btn" type="button"
-                            class="px-3.5 py-2 rounded-sm text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition whitespace-nowrap">
+                            class="px-3.5 py-2 text-xs font-bold bg-slate-800 hover:bg-slate-900 border border-slate-900 text-white transition whitespace-nowrap">
                             全8都市を一括比較する
                         </button>
                     </div>
                     <p class="text-[11px] text-slate-400 mb-1.5 md:hidden">← 表は横にスクロールできます →</p>
                     <div class="overflow-x-auto -mx-1 px-1">
-                        <table class="w-full text-xs md:text-sm text-right border-collapse">
+                        <table class="w-full text-xs md:text-sm text-right border-collapse border border-slate-300 data-table">
                             <thead>
                                 <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
                                     <th class="py-2 px-2.5 text-left font-bold sticky left-0 bg-slate-100 z-10">都市</th>
@@ -1021,11 +1113,11 @@
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                     <button type="button" onclick="scrollToSection('eco-controls-anchor')"
-                        class="px-3 py-1.5 rounded-sm text-xs font-bold bg-slate-100 active:bg-slate-200 text-slate-700 border border-slate-200">
+                        class="px-3 py-1.5 text-xs font-bold bg-slate-100 active:bg-slate-200 text-slate-700 border border-slate-200">
                         条件
                     </button>
                     <button id="eco-mobile-jump-btn" type="button" onclick="scrollToSection('eco-results-anchor')"
-                        class="px-3 py-1.5 rounded-sm text-xs font-bold bg-blue-800 active:bg-sky-700 text-white">
+                        class="px-3 py-1.5 text-xs font-bold bg-blue-800 active:bg-sky-700 text-white">
                         結果・図
                     </button>
                 </div>
@@ -1325,10 +1417,10 @@
                     const btn = document.getElementById('nav-btn-' + v);
                     if (v === view) {
                         sec.classList.add('active');
-                        btn.className = 'px-2.5 sm:px-3 py-1.5 rounded-sm text-xs md:text-sm font-semibold transition whitespace-nowrap bg-blue-600 text-white ';
+                        btn.className = 'h-full px-3 sm:px-4 text-xs font-bold border-r border-slate-700 bg-slate-100 text-slate-900 whitespace-nowrap';
                     } else {
                         sec.classList.remove('active');
-                        btn.className = 'px-2.5 sm:px-3 py-1.5 rounded-sm text-xs md:text-sm font-semibold transition whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white';
+                        btn.className = 'h-full px-3 sm:px-4 text-xs font-medium border-r border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white whitespace-nowrap';
                     }
                 });
             }
@@ -1471,12 +1563,12 @@
                     document.getElementById('minBatEl').innerText = '最低バッテリー残量: --';
                     const resMsg = document.getElementById('resultMessage');
                     resMsg.innerText = '気象データを読み込めませんでした。';
-                    resMsg.className = 'mt-3 text-sm font-medium px-4 py-1.5 bg-red-50 text-red-700 rounded-sm inline-block mx-auto';
+                    resMsg.className = 'text-xs font-semibold text-red-800';
                     const batchBtnE = document.getElementById('runBatchCompareBtn');
                     if (batchBtnE) {
                         batchBtnE.disabled = true;
                         batchBtnE.innerText = 'データ読込エラー';
-                        batchBtnE.className = 'px-3.5 py-2 rounded-sm text-xs font-bold bg-slate-200 text-slate-500 cursor-not-allowed whitespace-nowrap';
+                        batchBtnE.className = 'px-3.5 py-2 text-xs font-bold bg-slate-200 text-slate-500 cursor-not-allowed whitespace-nowrap';
                     }
                     [upperChartInstance, lowerChartInstance].forEach(ch => {
                         if (!ch) return;
@@ -1775,8 +1867,8 @@
                         btn.disabled = isLoadingBatch;
                         btn.innerText = isLoadingBatch ? "8都市データ並列取得中..." : `${currentYearKey}年冬の全8都市を一括比較する`;
                         btn.className = isLoadingBatch
-                            ? "px-3.5 py-2 rounded-sm text-xs font-bold bg-blue-400 text-white cursor-wait whitespace-nowrap"
-                            : "px-3.5 py-2 rounded-sm text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white  transition whitespace-nowrap";
+                            ? "px-3.5 py-2  text-xs font-bold bg-slate-500 text-white cursor-wait whitespace-nowrap"
+                            : "px-3.5 py-2  text-xs font-bold bg-slate-800 hover:bg-slate-900 border border-slate-900 text-white  transition whitespace-nowrap";
                     }
                     tbody.innerHTML = `<tr>
                         <td colspan="6" class="py-6 text-center text-xs text-slate-400">
@@ -1791,7 +1883,7 @@
                 if (btn) {
                     btn.disabled = true;
                     btn.innerText = `${currentYearKey}年冬 8都市比較中`;
-                    btn.className = "px-3.5 py-2 rounded-sm text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-default whitespace-nowrap";
+                    btn.className = "px-3.5 py-2 text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-default whitespace-nowrap";
                 }
 
                 const rowsHtml = (mf.cities || []).map(cMeta => {
@@ -1814,19 +1906,19 @@
                         const d = Math.floor(Math.floor(rH) / 24);
                         const h = Math.floor(rH) % 24;
                         const badgeCls = rH >= 24 * 14 ? "text-orange-700 bg-orange-50" : "text-red-700 bg-red-50";
-                        survHtml = `<span class="px-2 py-0.5 rounded font-bold ${badgeCls}">${rH.toFixed(1)}h (${d}日${h}h)</span>`;
+                        survHtml = `<span class="px-2 py-0.5 font-bold ${badgeCls}">${rH.toFixed(1)}h (${d}日${h}h)</span>`;
                     } else {
                         const d = Math.floor(res.N / 24);
-                        survHtml = `<span class="px-2 py-0.5 rounded font-bold text-emerald-700 bg-emerald-50">${d}日間突破</span>`;
+                        survHtml = `<span class="px-2 py-0.5 font-bold text-emerald-700 bg-emerald-50">${d}日間突破</span>`;
                     }
                     const radBadge = parsed.hasRad
-                        ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold">実測</span>'
-                        : '<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">推定</span>';
+                        ? '<span class="text-[10px] px-1.5 py-0.5 bg-sky-100 text-sky-800 font-semibold">実測</span>'
+                        : '<span class="text-[10px] px-1.5 py-0.5 bg-slate-100 text-slate-600 font-semibold">推定</span>';
 
                     const stickyBg = isSelected ? "bg-blue-50" : "bg-white";
                     return `<tr class="${rowClass}" data-compare-city="${cMeta.id}">
                         <td class="py-2 px-2.5 text-left whitespace-nowrap sticky left-0 ${stickyBg} z-10 border-r border-slate-100">
-                            ${isSelected ? '▶ ' : ''}${parsed.cityName}
+                            ${isSelected ? '> ' : ''}${parsed.cityName}
                             <span class="text-[10px] text-slate-400 font-normal hidden sm:inline ml-1">${parsed.desc}</span>
                         </td>
                         <td class="py-2 px-2.5 whitespace-nowrap">${survHtml}</td>
@@ -1854,7 +1946,7 @@
                 if (btn) {
                     btn.disabled = true;
                     btn.innerText = "8都市データ並列取得中...";
-                    btn.className = "px-3.5 py-2 rounded-sm text-xs font-bold bg-blue-400 text-white cursor-wait whitespace-nowrap";
+                    btn.className = "px-3.5 py-2 text-xs font-bold bg-slate-500 text-white cursor-wait whitespace-nowrap";
                 }
                 try {
                     await WeatherStore.loadAllCitiesForYear("winter", reqYear);
@@ -1864,7 +1956,7 @@
                         if (btn) {
                             btn.disabled = false;
                             btn.innerText = "取得失敗（再試行）";
-                            btn.className = "px-3.5 py-2 rounded-sm text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white  transition whitespace-nowrap";
+                            btn.className = "px-3.5 py-2 text-xs font-bold bg-slate-800 hover:bg-slate-900 border border-slate-900 text-white transition whitespace-nowrap";
                         }
                         alert("8都市データの一括取得に失敗しました: " + err.message);
                     }
@@ -1878,7 +1970,7 @@
                     } else if (btn) {
                         btn.disabled = false;
                         btn.innerText = `${currentYearKey}年冬の全8都市を一括比較する`;
-                        btn.className = "px-3.5 py-2 rounded-sm text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white  transition whitespace-nowrap";
+                        btn.className = "px-3.5 py-2 text-xs font-bold bg-slate-800 hover:bg-slate-900 border border-slate-900 text-white transition whitespace-nowrap";
                     }
                 }
             }
@@ -1997,10 +2089,10 @@
 
                     if (roundedTotal >= 24 * 14) {
                         resultMessage.innerText = `【${currentMeta.cityName}】約 ${d} 日と ${h} 時間 (${roundedTotal.toFixed(1)}時間) 生存後に限界到達`;
-                        resultMessage.className = "mt-3 text-sm font-medium px-4 py-1.5 bg-orange-50 text-orange-700 rounded-sm inline-block mx-auto";
+                        resultMessage.className = "text-xs font-semibold text-amber-900";
                     } else {
                         resultMessage.innerText = `【${currentMeta.cityName}】約 ${d} 日と ${h} 時間 (${roundedTotal.toFixed(1)}時間) で限界到達。早期の避難が必要です。`;
-                        resultMessage.className = "mt-3 text-sm font-medium px-4 py-1.5 bg-red-50 text-red-700 rounded-sm inline-block mx-auto";
+                        resultMessage.className = "text-xs font-semibold text-red-800";
                     }
                 } else {
                     const maxH = N;
@@ -2011,7 +2103,7 @@
                     survivalHoursEl.innerText = h;
                     roomDeadTimeEl.innerText = `限界室温(0℃)到達: なし（無傷で突破）`;
                     resultMessage.innerText = `【${currentMeta.cityName}】対象期間（${d}日間）のブラックアウトを乗り切りました。`;
-                    resultMessage.className = "mt-3 text-sm font-medium px-4 py-1.5 bg-emerald-50 text-emerald-700 rounded-sm inline-block mx-auto";
+                    resultMessage.className = "text-xs font-semibold text-emerald-800";
 
                     const mobCity = document.getElementById('surv-mobile-city');
                     const mobRes = document.getElementById('surv-mobile-result');
@@ -2471,38 +2563,38 @@
 
                 if (isWinter) {
                     sec.classList.remove('season-summer');
-                    header.className = "bg-slate-800 border-b-2 border-blue-800 text-white py-3.5 px-4 md:py-4 md:px-6 mb-4 md:mb-6";
-                    badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-sm bg-blue-800 text-white";
+                    header.className = "bg-white border-b-2 border-slate-800 py-3 px-3 sm:px-4 mb-4";
+                    badge.className = "text-[11px] font-mono font-bold px-2 py-0.5 bg-slate-800 text-white";
                     badge.innerText = "冬期モデル";
                     sub.innerText = "寒冷地最適化制御（12〜2月・暖房20℃・パネル積雪滑落・損益分岐放電・自己診断付き）";
-                    btnW.className = "px-3 sm:px-4 py-2 rounded-sm text-xs md:text-sm font-bold transition bg-blue-800 text-white  text-center";
-                    btnS.className = "px-3 sm:px-4 py-2 rounded-sm text-xs md:text-sm font-bold transition text-slate-300 hover:text-white text-center";
+                    btnW.className = "px-3.5 py-1.5 text-xs font-bold bg-slate-800 text-white border-r border-slate-400";
+                    btnS.className = "px-3.5 py-1.5 text-xs font-medium bg-white text-slate-700 hover:bg-slate-100";
                     const mobJumpW = document.getElementById('eco-mobile-jump-btn');
-                    if (mobJumpW) mobJumpW.className = "px-3 py-1.5 rounded-sm text-xs font-bold bg-blue-800 active:bg-sky-700 text-white ";
-                    kpiBar.className = "absolute top-0 left-0 w-full h-1 bg-blue-900";
+                    if (mobJumpW) mobJumpW.className = "px-3 py-1.5 text-xs font-bold bg-slate-800 text-white";
+                    kpiBar.className = "h-0.5 w-full bg-slate-800";
 
                     document.getElementById('eco-hvac-section-title').innerText = "建物・暖房設定（冬期：ISO 13790 RC回路）";
                     document.getElementById('eco-target-temp-label').innerText = "暖房目標室温 (℃)";
                     document.getElementById('eco-base-cop-label').innerText = "基準暖房COP (外気7℃定格)";
                     document.getElementById('eco-metric-hvac-label').innerText = "暖房負荷 / 総需要";
-                    document.getElementById('eco-breakdown-chart-title').innerText = "③ 冬期3ヶ月の時間帯別コスト内訳比較（全項目合算＝実質合計）";
+                    document.getElementById('eco-breakdown-chart-title').innerText = "図3. 冬期3ヶ月の時間帯別コスト内訳比較（全項目合算＝実質合計）";
                 } else {
                     sec.classList.add('season-summer');
-                    header.className = "bg-slate-800 border-b-2 border-amber-700 text-white py-3.5 px-4 md:py-4 md:px-6 mb-4 md:mb-6";
-                    badge.className = "text-xs font-bold px-2.5 py-0.5 rounded-sm bg-amber-800 text-white";
+                    header.className = "bg-white border-b-2 border-amber-900 py-3 px-3 sm:px-4 mb-4";
+                    badge.className = "text-[11px] font-mono font-bold px-2 py-0.5 bg-amber-900 text-white";
                     badge.innerText = "夏期モデル";
                     sub.innerText = "夏期最適化制御（6〜8月・冷房26℃・PV余剰優先充電・損益分岐放電・自己診断付き）";
-                    btnS.className = "px-3 sm:px-4 py-2 rounded-sm text-xs md:text-sm font-bold transition bg-amber-800 text-white  text-center";
-                    btnW.className = "px-3 sm:px-4 py-2 rounded-sm text-xs md:text-sm font-bold transition text-slate-300 hover:text-white text-center";
+                    btnS.className = "px-3.5 py-1.5 text-xs font-bold bg-amber-900 text-white";
+                    btnW.className = "px-3.5 py-1.5 text-xs font-medium bg-white text-slate-700 hover:bg-slate-100 border-r border-slate-400";
                     const mobJumpS = document.getElementById('eco-mobile-jump-btn');
-                    if (mobJumpS) mobJumpS.className = "px-3 py-1.5 rounded-sm text-xs font-bold bg-amber-800 active:bg-orange-600 text-white ";
-                    kpiBar.className = "absolute top-0 left-0 w-full h-1 bg-amber-800";
+                    if (mobJumpS) mobJumpS.className = "px-3 py-1.5 text-xs font-bold bg-amber-900 text-white";
+                    kpiBar.className = "h-0.5 w-full bg-amber-900";
 
                     document.getElementById('eco-hvac-section-title').innerText = "建物・冷房設定（夏期：ISO 13790 RC回路）";
                     document.getElementById('eco-target-temp-label').innerText = "冷房目標室温 (℃)";
                     document.getElementById('eco-base-cop-label').innerText = "基準冷房COP (外気25℃以下)";
                     document.getElementById('eco-metric-hvac-label').innerText = "冷房負荷 / 総需要";
-                    document.getElementById('eco-breakdown-chart-title').innerText = "③ 夏期3ヶ月の時間帯別コスト内訳比較（全項目合算＝実質合計）";
+                    document.getElementById('eco-breakdown-chart-title').innerText = "図3. 夏期3ヶ月の時間帯別コスト内訳比較（全項目合算＝実質合計）";
                 }
 
                 updateDatasetSelectors();
@@ -2551,7 +2643,7 @@
                     statusEl.innerText = `読込エラー: ${err.message}`;
                     statusEl.className = "text-xs text-red-600 font-bold leading-snug";
                     badgeEl.innerText = "読込エラー";
-                    badgeEl.className = "text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-800";
+                    badgeEl.className = "text-[11px] font-bold px-2 py-0.5 bg-red-100 text-red-800";
                     warnEl.innerText = "data/manifest.json と対象JSONファイルの配置を確認してください（ローカル直開きの場合はLive ServerまたはGitHub Pages経由で開いてください）。";
                     warnEl.classList.remove('hidden');
                     document.getElementById('eco-result-title').innerText = `${cityLabel} ${selectedYear}年${sLabel}：データ読込エラー`;
@@ -2566,13 +2658,13 @@
                     const ecoDbgBadgeE = document.getElementById('eco-debug-badge');
                     if (ecoDbgBadgeE) {
                         ecoDbgBadgeE.innerText = '未実行';
-                        ecoDbgBadgeE.className = 'text-xs font-bold px-2.5 py-0.5 rounded-sm bg-slate-200 text-slate-600';
+                        ecoDbgBadgeE.className = 'text-xs font-bold px-2.5 py-0.5 bg-slate-200 text-slate-600';
                     }
                     const ecoBatchBtnE = document.getElementById('eco-run-batch-compare-btn');
                     if (ecoBatchBtnE) {
                         ecoBatchBtnE.disabled = true;
                         ecoBatchBtnE.innerText = 'データ読込エラー';
-                        ecoBatchBtnE.className = 'px-3.5 py-2 rounded-sm text-xs font-bold bg-slate-200 text-slate-500 cursor-not-allowed whitespace-nowrap';
+                        ecoBatchBtnE.className = 'px-3.5 py-2 text-xs font-bold bg-slate-200 text-slate-500 cursor-not-allowed whitespace-nowrap';
                     }
                     Object.values(charts).forEach(ch => {
                         if (!ch) return;
@@ -2592,7 +2684,7 @@
                 statusEl.innerText = `現在: ${loadedLabel}`;
                 statusEl.className = "text-xs text-emerald-800 font-bold leading-snug";
                 badgeEl.innerText = "内蔵実測データ";
-                badgeEl.className = "text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800";
+                badgeEl.className = "text-[11px] font-bold px-2 py-0.5 bg-emerald-100 text-emerald-800";
                 warnEl.classList.add('hidden');
 
                 // 週スライダー上限更新
@@ -3277,14 +3369,14 @@
 
                 if (isCombinedReal) {
                     badgeEl.innerText = `${selectedYear}年 冬・夏実測合算`;
-                    badgeEl.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-sm bg-emerald-100 text-emerald-800";
+                    badgeEl.className = "text-[11px] font-bold px-2.5 py-0.5 bg-emerald-100 text-emerald-800";
                     noteEl.innerText = `同都市・同年度の冬3ヶ月・夏3ヶ月を実測計算し、中間期6ヶ月を両季節の平均と仮定して年間節約額を (冬+夏)×2 で推計しています`;
                     seasonsEl.innerText = `冬 ${fmtYen(winterSaving)}円 / 夏 ${fmtYen(summerSaving)}円`;
                     annualSubEl.innerText = `(冬+夏)×2 の通年推計`;
                 } else {
                     const sText = res.isWinter ? '冬期' : '夏期';
                     badgeEl.innerText = `${sText}単季×4 参考推計`;
-                    badgeEl.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-sm bg-amber-100 text-amber-800";
+                    badgeEl.className = "text-[11px] font-bold px-2.5 py-0.5 bg-amber-100 text-amber-800";
                     noteEl.innerText = `反対季節データの読込待ち・未収録のため、${sText}3ヶ月の節約額×4で参考表示しています`;
                     seasonsEl.innerText = res.isWinter
                         ? `冬 ${fmtYen(winterSaving)}円 / 夏 --`
@@ -3294,19 +3386,19 @@
 
                 annualEl.innerText = `${annualSaving > 0 ? '+' : ''}${fmtYen(annualSaving)} 円/年`;
                 annualEl.className = annualSaving >= 0
-                    ? "text-base md:text-lg font-bold text-emerald-700 mt-1"
-                    : "text-base md:text-lg font-bold text-rose-600 mt-1";
+                    ? "text-sm font-bold text-emerald-800"
+                    : "text-sm font-bold text-rose-800";
 
                 if (annualSaving > 1.0) {
                     const years = initCostYen / annualSaving;
                     yearsEl.innerText = `${years.toFixed(1)} 年`;
                     yearsEl.className = years <= 15.0
-                        ? "text-base md:text-lg font-bold text-emerald-700 mt-1"
-                        : "text-base md:text-lg font-bold text-blue-700 mt-1";
+                        ? "text-sm font-bold text-emerald-800"
+                        : "text-sm font-bold text-slate-900";
                     yearsSubEl.innerText = `初期費用 ${initCostMan}万円 ÷ 年節約額`;
                 } else {
                     yearsEl.innerText = "回収不可";
-                    yearsEl.className = "text-base md:text-lg font-bold text-rose-600 mt-1";
+                    yearsEl.className = "text-sm font-bold text-rose-800";
                     yearsSubEl.innerText = "年間節約額がプラスになりません";
                 }
             }
@@ -3335,11 +3427,11 @@
                         btn.innerText = isLoadingBatch ? "8都市データ並列取得中..." : `${selectedYear}年${sLabel}の全8都市を一括比較する`;
                         btn.className = isLoadingBatch
                             ? (isWinter
-                                ? "px-3.5 py-2 rounded-sm text-xs font-bold bg-blue-400 text-white cursor-wait whitespace-nowrap"
-                                : "px-3.5 py-2 rounded-sm text-xs font-bold bg-amber-600 text-white cursor-wait whitespace-nowrap")
+                                ? "px-3.5 py-2  text-xs font-bold bg-slate-500 text-white cursor-wait whitespace-nowrap"
+                                : "px-3.5 py-2  text-xs font-bold bg-amber-600 text-white cursor-wait whitespace-nowrap")
                             : (isWinter
-                                ? "px-3.5 py-2 rounded-sm text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white  transition whitespace-nowrap"
-                                : "px-3.5 py-2 rounded-sm text-xs font-bold bg-amber-800 hover:bg-amber-900 text-white  transition whitespace-nowrap");
+                                ? "px-3.5 py-2  text-xs font-bold bg-slate-800 hover:bg-slate-900 border border-slate-900 text-white  transition whitespace-nowrap"
+                                : "px-3.5 py-2  text-xs font-bold bg-amber-900 hover:bg-amber-950 border border-amber-950 text-white  transition whitespace-nowrap");
                     }
                     tbody.innerHTML = `<tr>
                         <td colspan="6" class="py-6 text-center text-xs text-slate-400">
@@ -3353,7 +3445,7 @@
                 if (btn) {
                     btn.disabled = true;
                     btn.innerText = `${selectedYear}年${sLabel} 8都市比較中`;
-                    btn.className = "px-3.5 py-2 rounded-sm text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-default whitespace-nowrap";
+                    btn.className = "px-3.5 py-2 text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-default whitespace-nowrap";
                 }
 
                 const rowsHtml = (mf.cities || []).map(cMeta => {
@@ -3374,13 +3466,13 @@
                     const ecoStickyBg = isSelected ? (isWinter ? "bg-blue-50" : "bg-orange-50") : "bg-white";
                     return `<tr class="${rowClass}" data-eco-compare-city="${cMeta.id}">
                         <td class="py-2 px-2.5 text-left whitespace-nowrap sticky left-0 ${ecoStickyBg} z-10 border-r border-slate-100">
-                            ${isSelected ? '▶ ' : ''}${parsed.cityName}
+                            ${isSelected ? '> ' : ''}${parsed.cityName}
                             <span class="text-[10px] text-slate-400 font-normal hidden sm:inline ml-1">${parsed.desc}</span>
                         </td>
                         <td class="py-2 px-2.5 whitespace-nowrap">${fmtYen(cRes.totalBase)} 円</td>
                         <td class="py-2 px-2.5 whitespace-nowrap">${fmtYen(cRes.adjV2hCost)} 円</td>
                         <td class="py-2 px-2.5 whitespace-nowrap">
-                            <span class="px-2 py-0.5 rounded font-bold ${savingCls}">${fmtYen(cRes.adjSaving)} 円 (${cRes.adjRate !== null ? cRes.adjRate.toFixed(1) + '%' : '黒字'})</span>
+                            <span class="px-2 py-0.5 font-bold ${savingCls}">${fmtYen(cRes.adjSaving)} 円 (${cRes.adjRate !== null ? cRes.adjRate.toFixed(1) + '%' : '黒字'})</span>
                         </td>
                         <td class="py-2 px-2.5 whitespace-nowrap">${cRes.baseSelfCons.toFixed(1)}% → ${cRes.v2hSelfCons.toFixed(1)}%</td>
                         <td class="py-2 px-2.5 whitespace-nowrap">${cRes.avgTemp.toFixed(1)}℃ / ${extTemp.toFixed(1)}℃</td>
@@ -3412,8 +3504,8 @@
                     btn.disabled = true;
                     btn.innerText = "8都市データ並列取得中...";
                     btn.className = isW
-                        ? "px-3.5 py-2 rounded-sm text-xs font-bold bg-blue-400 text-white cursor-wait whitespace-nowrap"
-                        : "px-3.5 py-2 rounded-sm text-xs font-bold bg-amber-600 text-white cursor-wait whitespace-nowrap";
+                        ? "px-3.5 py-2  text-xs font-bold bg-slate-500 text-white cursor-wait whitespace-nowrap"
+                        : "px-3.5 py-2  text-xs font-bold bg-amber-600 text-white cursor-wait whitespace-nowrap";
                 }
                 try {
                     await WeatherStore.loadAllCitiesForYear(reqSeason, reqYear);
@@ -3424,8 +3516,8 @@
                             btn.disabled = false;
                             btn.innerText = "取得失敗（再試行）";
                             btn.className = isW
-                                ? "px-3.5 py-2 rounded-sm text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white  transition whitespace-nowrap"
-                                : "px-3.5 py-2 rounded-sm text-xs font-bold bg-amber-800 hover:bg-amber-900 text-white  transition whitespace-nowrap";
+                                ? "px-3.5 py-2  text-xs font-bold bg-slate-800 hover:bg-slate-900 border border-slate-900 text-white  transition whitespace-nowrap"
+                                : "px-3.5 py-2  text-xs font-bold bg-amber-900 hover:bg-amber-950 border border-amber-950 text-white  transition whitespace-nowrap";
                         }
                         alert("8都市データの一括取得に失敗しました: " + err.message);
                     }
@@ -3440,8 +3532,8 @@
                         btn.disabled = false;
                         btn.innerText = `${reqYear}年${isW ? '冬' : '夏'}の全8都市を一括比較する`;
                         btn.className = isW
-                            ? "px-3.5 py-2 rounded-sm text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white  transition whitespace-nowrap"
-                            : "px-3.5 py-2 rounded-sm text-xs font-bold bg-amber-800 hover:bg-amber-900 text-white  transition whitespace-nowrap";
+                            ? "px-3.5 py-2  text-xs font-bold bg-slate-800 hover:bg-slate-900 border border-slate-900 text-white  transition whitespace-nowrap"
+                            : "px-3.5 py-2  text-xs font-bold bg-amber-900 hover:bg-amber-950 border border-amber-950 text-white  transition whitespace-nowrap";
                     }
                 }
             }
@@ -3465,18 +3557,16 @@
                     `表面 ${fmtYen(res.totalV2h)}円 / SOC清算 ${res.socAdjYen >= 0 ? '+' : ''}${fmtYen(res.socAdjYen)}円`;
 
                 const isPosSaving = res.adjSaving >= 0;
-                document.getElementById('eco-kpi-saving-card').className = isPosSaving
-                    ? "p-3.5 rounded-sm bg-white border border-slate-300 border-l-4 border-l-emerald-700"
-                    : "p-3.5 rounded-sm bg-white border border-slate-300 border-l-4 border-l-rose-700";
-                document.getElementById('eco-kpi-saving-title').className = "text-[11px] font-semibold text-slate-700";
+                document.getElementById('eco-kpi-saving-card').className = "p-3.5 border-r border-slate-200 bg-slate-50";
+                document.getElementById('eco-kpi-saving-title').className = "text-[11px] font-semibold text-slate-600";
                 const savEl = document.getElementById('eco-kpi-saving');
                 const rateEl = document.getElementById('eco-kpi-rate');
                 savEl.className = isPosSaving
-                    ? "text-xl md:text-2xl font-bold text-emerald-800 mt-1 tabular-nums"
-                    : "text-xl md:text-2xl font-bold text-rose-800 mt-1 tabular-nums";
+                    ? "text-lg md:text-xl font-bold font-mono text-emerald-800 mt-1 tabular-nums"
+                    : "text-lg md:text-xl font-bold font-mono text-rose-800 mt-1 tabular-nums";
                 rateEl.className = isPosSaving
-                    ? "text-xs font-semibold text-emerald-700 mt-0.5 tabular-nums"
-                    : "text-xs font-semibold text-rose-700 mt-0.5 tabular-nums";
+                    ? "text-[11px] font-semibold text-emerald-700 mt-0.5 tabular-nums"
+                    : "text-[11px] font-semibold text-rose-700 mt-0.5 tabular-nums";
                 savEl.innerText = `${res.adjSaving > 0 ? '+' : ''}${fmtYen(res.adjSaving)} 円`;
                 rateEl.innerText = (res.adjRate !== null)
                     ? (isPosSaving ? `${sLabel} ${res.adjRate.toFixed(1)}% 削減` : `${sLabel} ${Math.abs(res.adjRate).toFixed(1)}% 増加（赤字）`)
@@ -3515,10 +3605,10 @@
                 const dBadge = document.getElementById('eco-debug-badge');
                 if (dbg.allOk) {
                     dBadge.innerText = "ALL PASSED";
-                    dBadge.className = "text-xs font-bold px-2.5 py-0.5 rounded-sm bg-emerald-100 text-emerald-800";
+                    dBadge.className = "text-xs font-bold px-2.5 py-0.5 bg-emerald-100 text-emerald-800";
                 } else {
                     dBadge.innerText = "ERROR DETECTED";
-                    dBadge.className = "text-xs font-bold px-2.5 py-0.5 rounded-sm bg-red-100 text-red-800";
+                    dBadge.className = "text-xs font-bold px-2.5 py-0.5 bg-red-100 text-red-800";
                 }
                 document.getElementById('eco-debug-body').innerHTML = `
                     <div>DC保存則誤差 : なし ${dbg.baseDcErr.toExponential(1)} / あり ${dbg.v2hDcErr.toExponential(1)} kWh</div>
@@ -3592,7 +3682,7 @@
                 const ecoMob = isMobileViewport();
                 const ecoXMaxTicks = ecoMob ? 4 : 7;
 
-                // ① EVバッテリー残量・実効上限・外気温
+                // 図1. EVバッテリー残量・実効上限・外気温
                 const v2hLabel = res.isWinter
                     ? `V2Hあり(${Math.round(res.cfg.night_target_weekday*100)}%/${Math.round(res.cfg.night_target_weekend*100)}%)`
                     : `V2Hあり(平日${Math.round(res.cfg.night_target_weekday*100)}%/休日${Math.round(res.cfg.night_target_weekend*100)}%)`;
@@ -3637,7 +3727,7 @@
                     });
                 }
 
-                // ③ 3ヶ月コスト内訳棒グラフ（週スライダーのみの移動時はスキップ）
+                // 図3. 3ヶ月コスト内訳棒グラフ（週スライダーのみの移動時はスキップ）
                 if (!weekOnly || !charts.breakdown) {
                     const bdBase = [
                         res.breakdown.night.baseYen,
@@ -3699,7 +3789,7 @@
                     }
                 }
 
-                // ② 1週間のエネルギー収支（折れ線は個別stackで棒グラフと分離）
+                // 図2. 1週間のエネルギー収支（折れ線は個別stackで棒グラフと分離）
                 if (charts.balance) {
                     charts.balance.data.labels = labels;
                     charts.balance.data.datasets[0].data = demandPlot;
