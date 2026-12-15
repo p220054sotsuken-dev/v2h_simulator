@@ -148,103 +148,129 @@
          VIEW 1: トップページ（1ページ目：モード選択セクション）
     ========================================================= -->
     <section id="view-home" class="view-section active flex-1">
-        <!-- Workspace Header Toolbar (Aligned with Simulator Views) -->
-        <header class="bg-white border-b-2 border-slate-800 py-3 px-3 sm:px-4 mb-5">
-            <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-                <div class="flex items-start gap-2.5">
-                    <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 bg-slate-800 text-white mt-0.5">HOME</span>
-                    <div>
-                        <h1 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 tracking-tight leading-snug">
-                            寒冷地 V2H 物理・経済シミュレーション
-                        </h1>
-                        <p class="text-[11px] text-slate-500 mt-0.5">
-                            気象庁1時間値実測データ（道内8都市 × 2020〜2025年）による停電レジリエンス・平常時経済性評価
-                        </p>
-                    </div>
+        <!-- Compact Workspace Header Strip -->
+        <header class="bg-white border-b border-slate-300 py-2.5 px-3 sm:px-4">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 bg-slate-800 text-white shrink-0">HOME</span>
+                    <h1 class="text-sm sm:text-base font-bold text-slate-900 tracking-tight truncate">
+                        シミュレーション選択
+                    </h1>
+                    <span class="text-xs text-slate-500 hidden md:inline">
+                        — 気象庁1時間値実測データ（北海道8都市 × 2020〜2025年）
+                    </span>
                 </div>
-                <div class="text-[11px] font-mono text-slate-700 bg-slate-100 border border-slate-300 px-2.5 py-1 self-start whitespace-nowrap">
-                    8 CITIES x 6 YRS / 96 SEASONS
+                <div class="text-[11px] font-mono text-slate-600 bg-slate-100 border border-slate-300 px-2 py-0.5 whitespace-nowrap">
+                    8 CITIES x 6 YRS (96 SEASONS)
                 </div>
             </div>
         </header>
 
-        <div class="max-w-7xl mx-auto px-3 sm:px-4 pb-12 space-y-6">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-6 pb-14 space-y-8">
 
-            <!-- Mode Selection Panes (2-Column, Unified Workbench Style) -->
+            <!-- Main Mode Selection Panes (Tall, Prominent Launch Area) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-                <!-- Pane 1: Survival Simulator -->
-                <div class="pane border-t-2 border-t-slate-800 flex flex-col">
+                <!-- Pane 1: M-01 Survival Simulator -->
+                <div class="pane border-t-2 border-t-slate-800 flex flex-col md:min-h-[430px]">
                     <div class="pane-head">
                         <div class="flex items-center gap-2 min-w-0">
                             <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 bg-slate-800 text-white shrink-0">M-01</span>
-                            <h2 class="text-xs sm:text-sm font-bold text-slate-900 truncate">災害時ブラックアウト・サバイバル</h2>
+                            <h2 class="text-sm sm:text-base font-bold text-slate-900 truncate">災害時ブラックアウト・サバイバル</h2>
                         </div>
                         <span class="text-[11px] font-mono text-slate-600 bg-white border border-slate-300 px-2 py-0.5 shrink-0">冬期 48季</span>
                     </div>
-                    <div class="p-4 sm:p-5 flex-1 flex flex-col">
-                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4">
-                            真冬の北海道8都市で大規模停電が発生した際、EVバッテリーと太陽光発電のみで暖房（13㎡〜125㎡）を継続し、室温が限界0℃に達するまでの連続生存時間を算出・比較します。
+
+                    <div class="p-5 sm:p-6 flex-1 flex flex-col">
+                        <p class="text-sm text-slate-700 leading-relaxed mb-5">
+                            厳冬期に大規模停電が発生した際、EVバッテリーと太陽光発電のみで暖房（13〜125㎡）を維持し、室温が限界0℃に達するまでの連続生存時間を算出・比較します。
                         </p>
 
-                        <!-- Quick Guide -->
-                        <div class="bg-slate-50 border border-slate-300 p-3.5 mb-5">
-                            <div class="text-[11px] font-mono font-bold text-slate-700 uppercase tracking-wider pb-1.5 mb-2 border-b border-slate-200">
+                        <!-- Meta Strip -->
+                        <div class="grid grid-cols-2 border border-slate-300 bg-white text-xs mb-5">
+                            <div class="px-3 py-2 border-r border-slate-200">
+                                <span class="block text-[10px] font-mono text-slate-500">対象データ</span>
+                                <span class="font-bold text-slate-800">冬期 12〜2月（8都市×6年）</span>
+                            </div>
+                            <div class="px-3 py-2">
+                                <span class="block text-[10px] font-mono text-slate-500">主な出力</span>
+                                <span class="font-bold text-slate-800">連続生存時間 / 室温・SOC推移</span>
+                            </div>
+                        </div>
+
+                        <!-- Compact Quick Guide -->
+                        <div class="bg-slate-50 border border-slate-300 p-4 mb-6">
+                            <div class="text-[11px] font-mono font-bold text-slate-700 tracking-wider pb-1.5 mb-2 border-b border-slate-200">
                                 簡単な使い方
                             </div>
                             <ol class="space-y-1.5 text-xs text-slate-700 list-decimal list-inside leading-relaxed">
-                                <li>左欄のプルダウンから対象<strong>都市・年度</strong>を選択する</li>
-                                <li>EV容量・初期SOC・PV・目標室温・暖房面積・COPをスライダーで調整（詳細設定で停電開始日・換気回数も変更可）</li>
-                                <li>連続生存時間と2段グラフを確認し、必要に応じ<strong>全8都市一括比較</strong>や<strong>PNG保存</strong>を実行する</li>
+                                <li>左欄で対象<strong>都市・年度</strong>を選択</li>
+                                <li>EV容量・初期SOC・PV・目標室温・暖房面積・COPを調整</li>
+                                <li>生存時間と2段グラフを確認（全8都市比較・PNG保存対応）</li>
                             </ol>
                         </div>
 
-                        <div class="mt-auto">
+                        <!-- Prominent Launch Action Area -->
+                        <div class="mt-auto pt-4 border-t border-slate-200">
                             <button type="button" onclick="AppRouter.navigate('survival')"
-                                class="w-full py-2.5 px-4 bg-slate-800 hover:bg-slate-900 border border-slate-900 text-white font-bold text-xs sm:text-sm flex items-center justify-between">
+                                class="w-full py-4 px-5 bg-slate-800 hover:bg-slate-900 border border-slate-900 text-white font-bold text-sm sm:text-base flex items-center justify-between">
                                 <span>サバイバルシミュレーションを開く</span>
-                                <span class="font-mono">→</span>
+                                <span class="font-mono text-base">→</span>
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Pane 2: Economy Simulator -->
-                <div class="pane border-t-2 border-t-amber-900 flex flex-col">
+                <!-- Pane 2: M-02 Economy Simulator -->
+                <div class="pane border-t-2 border-t-amber-900 flex flex-col md:min-h-[430px]">
                     <div class="pane-head">
                         <div class="flex items-center gap-2 min-w-0">
                             <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 bg-amber-900 text-white shrink-0">M-02</span>
-                            <h2 class="text-xs sm:text-sm font-bold text-slate-900 truncate">平常時 V2H 経済性シミュレーション</h2>
+                            <h2 class="text-sm sm:text-base font-bold text-slate-900 truncate">平常時 V2H 経済性シミュレーション</h2>
                         </div>
                         <span class="text-[11px] font-mono text-slate-600 bg-white border border-slate-300 px-2 py-0.5 shrink-0">冬/夏 96季</span>
                     </div>
-                    <div class="p-4 sm:p-5 flex-1 flex flex-col">
-                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4">
-                            ほくでん改定単価（夜間29.52円・昼/夕38.30円・売電8円）を基準に、V2H導入有無の3ヶ月電気代差額・PV自家消費率・通年単純回収年数を冬期／夏期で評価します。
+
+                    <div class="p-5 sm:p-6 flex-1 flex flex-col">
+                        <p class="text-sm text-slate-700 leading-relaxed mb-5">
+                            ほくでん改定単価（夜間29.52円・昼/夕38.30円・売電8円）を基準に、V2H導入有無の3ヶ月電気代差額・PV自家消費率・通年単純回収年数を評価します。
                         </p>
 
-                        <!-- Quick Guide -->
-                        <div class="bg-slate-50 border border-slate-300 p-3.5 mb-5">
-                            <div class="text-[11px] font-mono font-bold text-slate-700 uppercase tracking-wider pb-1.5 mb-2 border-b border-slate-200">
+                        <!-- Meta Strip -->
+                        <div class="grid grid-cols-2 border border-slate-300 bg-white text-xs mb-5">
+                            <div class="px-3 py-2 border-r border-slate-200">
+                                <span class="block text-[10px] font-mono text-slate-500">対象データ</span>
+                                <span class="font-bold text-slate-800">冬期・夏期（8都市×6年）</span>
+                            </div>
+                            <div class="px-3 py-2">
+                                <span class="block text-[10px] font-mono text-slate-500">主な出力</span>
+                                <span class="font-bold text-slate-800">実質節約額 / 回収年数 / 内訳表</span>
+                            </div>
+                        </div>
+
+                        <!-- Compact Quick Guide -->
+                        <div class="bg-slate-50 border border-slate-300 p-4 mb-6">
+                            <div class="text-[11px] font-mono font-bold text-slate-700 tracking-wider pb-1.5 mb-2 border-b border-slate-200">
                                 簡単な使い方
                             </div>
                             <ol class="space-y-1.5 text-xs text-slate-700 list-decimal list-inside leading-relaxed">
-                                <li>下のボタン（または画面上部）で<strong>冬期／夏期</strong>と<strong>都市・年度</strong>を選択する</li>
-                                <li>PV・EV容量・目標室温・世帯構成・平日EV在宅パターンを調整（詳細設定で単価・備蓄下限・COPも変更可）</li>
-                                <li>実質節約額・回収年数・3グラフ・時間帯別内訳を確認し、週表示移動や<strong>全8都市一括比較</strong>・<strong>PNG保存</strong>を実行する</li>
+                                <li>下のボタンで<strong>冬期／夏期</strong>を開き、都市・年度を選択</li>
+                                <li>PV・EV容量・目標室温・世帯構成・EV在宅パターンを調整</li>
+                                <li>節約額・回収年数・3グラフを確認（8都市比較・PNG保存対応）</li>
                             </ol>
                         </div>
 
-                        <div class="mt-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <!-- Prominent Launch Action Area -->
+                        <div class="mt-auto pt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <button type="button" onclick="AppRouter.navigate('economy', 'winter')"
-                                class="py-2.5 px-4 bg-slate-800 hover:bg-slate-900 border border-slate-900 text-white font-bold text-xs sm:text-sm flex items-center justify-between">
+                                class="py-4 px-4 bg-slate-800 hover:bg-slate-900 border border-slate-900 text-white font-bold text-sm sm:text-base flex items-center justify-between">
                                 <span>冬期モードを開く</span>
-                                <span class="font-mono">→</span>
+                                <span class="font-mono text-base">→</span>
                             </button>
                             <button type="button" onclick="AppRouter.navigate('economy', 'summer')"
-                                class="py-2.5 px-4 bg-amber-900 hover:bg-amber-950 border border-amber-950 text-white font-bold text-xs sm:text-sm flex items-center justify-between">
+                                class="py-4 px-4 bg-amber-900 hover:bg-amber-950 border border-amber-950 text-white font-bold text-sm sm:text-base flex items-center justify-between">
                                 <span>夏期モードを開く</span>
-                                <span class="font-mono">→</span>
+                                <span class="font-mono text-base">→</span>
                             </button>
                         </div>
                     </div>
@@ -252,103 +278,36 @@
 
             </div>
 
-            <!-- Common Physical Parameters Table -->
+            <!-- Concise Model Overview Table (Below the Fold) -->
             <div class="pane">
                 <div class="pane-head">
-                    <span class="text-xs font-bold text-slate-800">共通物理パラメータ・データソース</span>
-                    <span class="text-[11px] font-mono text-slate-500">COMMON PARAMETERS</span>
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-xs text-left border-collapse data-table">
-                        <thead>
-                            <tr class="bg-slate-50 text-slate-700">
-                                <th class="py-2 px-3 font-bold whitespace-nowrap w-44">区分</th>
-                                <th class="py-2 px-3 font-bold whitespace-nowrap w-64">設定値・定数</th>
-                                <th class="py-2 px-3 font-bold">適用範囲・備考</th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-white text-slate-700">
-                            <tr>
-                                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap align-top">建物外皮・熱容量</td>
-                                <td class="py-2.5 px-3 font-mono text-[11px] text-slate-900 align-top">外皮 280㎡ / UA 0.46 / 気積 300㎥<br>C_th = 1.26 kWh/K (125㎡)</td>
-                                <td class="py-2.5 px-3 align-top">ISO 13790 RC 連続指数積分を両モデルで共有。サバイバル側は 10〜125㎡で熱損失・C_th を面積連動（13㎡時 C_th = 0.40 kWh/K、換気 0.20回/h基準の時定数 約8.5h）。</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap align-top">EV・V2H 充放電特性</td>
-                                <td class="py-2.5 px-3 font-mono text-[11px] text-slate-900 align-top">基準片道効率 92% (25℃定格)<br>最大出力 6.0 kW / Ea = 6,000 J/mol</td>
-                                <td class="py-2.5 px-3 align-top">外気温に応じたアレニウス式で低温時の実効充電上限と片道変換効率を補正（両モデル同一関数）。</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap align-top">補機・待機電力</td>
-                                <td class="py-2.5 px-3 font-mono text-[11px] text-slate-900 align-top">常時待機 0.04 kW + 動作補機 0.14 kW<br>（動作中合計 0.18 kW）</td>
-                                <td class="py-2.5 px-3 align-top">サバイバル側は連続放電前提で 0.18 kW。経済性側は常時 0.04 kW、充放電起動中のみ +0.14 kW（V2Hなし普通充電にも充電中 0.14 kW を対称計上）。</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap align-top">太陽光発電・積雪</td>
-                                <td class="py-2.5 px-3 font-mono text-[11px] text-slate-900 align-top">傾斜 40° / 真南 / システム係数 0.80<br>温度係数 -0.29%/℃ / NOCT 41℃</td>
-                                <td class="py-2.5 px-3 align-top">都市別の緯度・経度と均時差を反映した4サブステップ傾斜面日射量計算、および冬期パネル積雪・融雪滑落モデルを搭載。</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap align-top">気象データソース</td>
-                                <td class="py-2.5 px-3 font-mono text-[11px] text-slate-900 align-top">気象庁 1時間値実測データ<br>2020–2025年（冬48 / 夏48）</td>
-                                <td class="py-2.5 px-3 align-top">釧路・札幌・旭川・帯広・稚内・網走・苫小牧・函館の8都市。外気温・降雪量・日照時間（および収録都市の全天日射量実測値）を使用。</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Model Overview & Individual Specifications Table -->
-            <div class="pane">
-                <div class="pane-head">
-                    <span class="text-xs font-bold text-slate-800">搭載モデル概要・個別仕様</span>
-                    <span class="text-[11px] font-mono text-slate-500">MODEL SPECIFICATIONS</span>
+                    <span class="text-xs font-bold text-slate-800">搭載モデル概要・収録データ</span>
+                    <span class="text-[11px] font-mono text-slate-500">MODEL OVERVIEW</span>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-xs text-left border-collapse data-table">
                         <thead>
                             <tr class="bg-slate-50 text-slate-700">
                                 <th class="py-2 px-3 font-bold whitespace-nowrap w-44">モデル</th>
-                                <th class="py-2 px-3 font-bold">対象空間・空調・負荷条件</th>
-                                <th class="py-2 px-3 font-bold">制御ロジック・評価指標</th>
+                                <th class="py-2 px-3 font-bold">概要・主な特徴</th>
+                                <th class="py-2 px-3 font-bold whitespace-nowrap">収録データ</th>
                             </tr>
                         </thead>
                         <tbody class="bg-white text-slate-700">
                             <tr>
-                                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap align-top">
-                                    1. サバイバルモデル
-                                    <span class="block text-[10px] font-mono font-normal text-slate-500 mt-0.5">M-01 / 冬期 12–2月</span>
-                                </td>
-                                <td class="py-2.5 px-3 align-top">
-                                    暖房面積 10〜125㎡可変（初期 13㎡・約8畳）・目標室温 18℃（初期 20℃・限界 0℃）・定格 COP 1.0〜4.0（外気温連動）・停電時節電生活負荷（5.9 kWh/日）・換気 0.20回/h・窓パッシブ日射取得（標準 0.35㎡）。
-                                </td>
-                                <td class="py-2.5 px-3 align-top">
-                                    停電発生日から1時間刻み（バッテリー枯渇ステップは連続サブステップ積分）で室温推移を追跡し、0℃到達までの連続生存時間・バッテリー停止時刻・最低残量を評価。8都市一括比較に対応。
-                                </td>
+                                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap align-top">1. サバイバルモデル (M-01)</td>
+                                <td class="py-2.5 px-3 align-top">暖房面積10〜125㎡可変（初期13㎡）・RC連続サブステップ積分・外気温連動COP・低温効率補正・パネル積雪滑落・窓パッシブ日射熱連成。</td>
+                                <td class="py-2.5 px-3 font-mono text-[11px] text-slate-600 whitespace-nowrap align-top">道内8都市 × 2020–2025年 冬</td>
                             </tr>
                             <tr>
-                                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap align-top">
-                                    2. 経済性・冬期モデル
-                                    <span class="block text-[10px] font-mono font-normal text-slate-500 mt-0.5">M-02 / 冬期 12–2月</span>
-                                </td>
-                                <td class="py-2.5 px-3 align-top">
-                                    住宅全体（125㎡）・暖房 20℃（就寝 23–6時および平日不在時は 16℃へ自動節電）・換気 0.5回/h・定格暖房 COP 3.0・生活電力（空調・給湯除）平日 9.0 / 休日 11.0 kWh/日・EV走行 平日 7 / 休日 6 kWh。
-                                </td>
-                                <td class="py-2.5 px-3 align-top">
-                                    ほくでん改定単価（夜間 29.52円 / 昼・夕 38.30円 / 売電 8円）のもと、PV余剰優先充電（DC 0.5 kWh起動閾値）・補機ロス込の損益分岐放電制御（常時有効）・夜間タイマー充電（平日 95% / 休日 75%）を実行。期末 SOC 清算後の3ヶ月実質差額とAC/DC保存則自己診断を出力。
-                                </td>
+                                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap align-top">2. 経済性・冬期モデル (M-02)</td>
+                                <td class="py-2.5 px-3 align-top">住宅全体（125㎡）・暖房20℃（就寝/不在16℃自動節電）・PV余剰優先充電・補機ロス込の損益分岐放電制御・期末SOC清算・物理自己診断。</td>
+                                <td class="py-2.5 px-3 font-mono text-[11px] text-slate-600 whitespace-nowrap align-top">道内8都市 × 2020–2025年 冬</td>
                             </tr>
                             <tr>
-                                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap align-top">
-                                    3. 経済性・夏期モデル
-                                    <span class="block text-[10px] font-mono font-normal text-slate-500 mt-0.5">M-02 / 夏期 6–8月</span>
-                                </td>
-                                <td class="py-2.5 px-3 align-top">
-                                    住宅全体（125㎡）・冷房 26℃（セットバックなし）・換気 0.5回/h・定格冷房 COP 4.0（外気 25℃超で低下）・生活電力および EV走行スケジュールは冬期と共通。
-                                </td>
-                                <td class="py-2.5 px-3 align-top">
-                                    夜間充電目標を抑制（平日 75% / 休日 55%）して昼間の PV 余剰受入余地を確保。同都市・同年度の冬期／夏期実測結果を合算し、年間節約額 (冬+夏)×2 と初期費用に対する単純回収年数を推計。
-                                </td>
+                                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap align-top">3. 経済性・夏期モデル (M-02)</td>
+                                <td class="py-2.5 px-3 align-top">住宅全体（125㎡）・冷房26℃・夜間充電抑制によるPV余剰受入優先・同年度の冬期結果と合算した通年単純回収年数の推計。</td>
+                                <td class="py-2.5 px-3 font-mono text-[11px] text-slate-600 whitespace-nowrap align-top">道内8都市 × 2020–2025年 夏</td>
                             </tr>
                         </tbody>
                     </table>
